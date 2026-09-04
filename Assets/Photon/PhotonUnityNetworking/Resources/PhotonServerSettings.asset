@@ -53,6 +53,47 @@ MonoBehaviour:
   - OnPlayerFinishMove
   - SyncAnimationState
   - SyncAnimationSpeed
+  - RPC_SetTool
+  - RPC_SetTaken
+  - RPC_SetDoorOpen
+  - RPC_LightTorch
+  - RPC_OpenDoor
+  - RPC_ApplyWorldState
+  - RPC_RequestDrop
+  - RPC_RequestPickup
+  - RPC_SetRevealed
+  - RPC_PlayPulse
+  - RPC_ReportScanResult
+  - RPC_RequestScan
+  - RPC_PlaySwing
+  - RPC_RequestSwordAttack
+  - RPC_SetSelectedSlot
+  - RPC_SetSlot
+  - RPC_PlaySwordAttackAnimation
+  - RPC_RequestSwordImpact
+  - RPC_PlayDamageTakenSound
+  - RPC_SetCurrentHealth
+  - RPC_PlayDamageSound
+  - RPC_OpenDoorState
+  - RPC_PlayOpenFeedback
+  - RPC_PlaySwitchSound
+  - RPC_SetActivated
+  - RPC_OpenChest
+  - RPC_PlayTransientReveal
+  - RPC_RequestOpenChest
+  - RPC_RequestUnlock
+  - RPC_RequestUsePotion
+  - RPC_SetOpenState
+  - RPC_SetPlayerHealth
+  - RPC_ShowNotification
+  - RPC_Configure
+  - RPC_OwnerTeleportToSpawn
+  - RPC_PlayHurtReaction
+  - RPC_SetDeadLock
+  - RPC_SetStatuses
+  - RPC_SetWeakPoint
+  - RPC_TeleportVisual
+  - RPC_PlayLockedRattle
   DisableAutoOpenWizard: 1
   ShowSettings: 1
   DevRegionSetOnce: 1

@@ -1,400 +1,393 @@
-using System;
-using System.Collections;
-using Photon.Pun;
-using Rewired;
+﻿using Photon.Pun;
 using UnityEngine;
-using System.Linq;
+using Unoth.DemoGameplay.Interactables;
 
 namespace Behaviors
 {
+    [System.Flags]
+    public enum PlayerMovementLockReason
+    {
+        None = 0,
+        LegacyAction = 1 << 0,
+        Webbed = 1 << 1,
+        Stunned = 1 << 2,
+        Dead = 1 << 3,
+        Cutscene = 1 << 4
+    }
+
     public class PlayerActionsBehaviour : MonoBehaviourPunCallbacks
     {
+        [Header("Movement")]
+        [SerializeField] public int playerId;
+        [SerializeField] public float moveSpeed = 15f;
 
-        [SerializeField]
-        public int playerId = 0; // rewired player Id of this character
-        [SerializeField] 
-        public float moveSpeed = 15.0f;
-        [SerializeField]
-        public GameObject beltPrefab;
-        [SerializeField]
-        public GameObject itemsEquippedUI;
-        [SerializeField]
-        public Camera camera;
-        [SerializeField]
-        public Camera miniCamera;
-        [SerializeField]
-        public GameObject canvas;
+        [Header("Pushing")]
+        [Min(0.05f)]
+        [SerializeField] private float pushMoveSpeed = 1.1f;
 
-        private Player _player;
-        private Vector3 _moveVector;
-        private Rigidbody _playerRigidBody;
-        private PhotonView _viewPlayer;
-        private Animator _animator;
-        private GameObject _itemToPickUp;
+        [Header("Player Cameras")]
+        [SerializeField] public Camera camera;
+        [SerializeField] public Camera miniCamera;
+        [SerializeField] public GameObject canvas;
 
-        /*Animations assigned as const*/
-        private const string WALKLEFT = "walkLeft";
-        private const string WALKRIGHT = "walkRight";
-        private const string WALKUP = "walkUp";
-        private const string WALKDOWN = "walkDown";
-        private const string ISIDDLE = "isIddle";
-        
-        /*regular consts*/
-        private const string PICK_UP_ITEM_TAG = "PickUpItem";
-        private const float CUT_JUMP = 0.5f;
-        private const string ACTION_BUTTON = "Action";
-        
+        [Header("Legacy References")]
+        [SerializeField] public GameObject beltPrefab;
+        [SerializeField] public GameObject itemsEquippedUI;
 
-        #region MonoBehaviour Functions from unity
-        private void Start()
+        private static readonly int WalkLeft =
+            Animator.StringToHash("walkLeft");
+
+        private static readonly int WalkRight =
+            Animator.StringToHash("walkRight");
+
+        private static readonly int WalkUp =
+            Animator.StringToHash("walkUp");
+
+        private static readonly int WalkDown =
+            Animator.StringToHash("walkDown");
+
+        // Se conserva el nombre mal escrito porque as� est� creado
+        // actualmente en tu Animator.
+        private static readonly int IsIdle =
+            Animator.StringToHash("isIddle");
+
+        private static readonly int FacingDirectionParameter =
+            Animator.StringToHash("facingDirection");
+
+        private Rigidbody playerRigidbody;
+        private Animator playerAnimator;
+
+        private Vector3 moveVector;
+
+        private PlayerMovementLockReason movementLocks;
+        private PushableObject touchingPushable;
+
+        public Vector3 CurrentMoveDirection => moveVector;
+
+        public Vector3 LastFacingWorldDirection
         {
-            _animator = GetComponent<Animator>();
-            _player = ReInput.players.GetPlayer(playerId);
-            _playerRigidBody = GetComponent<Rigidbody>();
-            _viewPlayer = GetComponent<PhotonView>();
-
-            if (!_viewPlayer.IsMine)
+            get
             {
-                camera.enabled = false;
-                miniCamera.enabled = false;
-            }
-
-            var spawnPlayers = GameObject.Find("SpawnPlayers");
-            if (spawnPlayers)
-            {
-                transform.parent = spawnPlayers.transform;
-            }
-            
-        }
-
-        private void FixedUpdate()
-        {
-            if (_viewPlayer && _viewPlayer.IsMine)
-            {
-                if (_moveVector != Vector3.zero)
+                switch (lastFacingDirection)
                 {
-                    ProcessMovementInput();
+                    case FacingDirection.Up:
+                        return Vector3.forward;
+
+                    case FacingDirection.Down:
+                        return Vector3.back;
+
+                    case FacingDirection.Left:
+                        return Vector3.left;
+
+                    case FacingDirection.Right:
+                        return Vector3.right;
+
+                    default:
+                        return Vector3.back;
                 }
             }
+        }
+
+        public void SetMovementLocked(bool locked)
+        {
+            SetMovementLock(PlayerMovementLockReason.LegacyAction, locked);
+        }
+
+        public void SetMovementLock(PlayerMovementLockReason reason, bool locked)
+        {
+            if (reason == PlayerMovementLockReason.None)
+                return;
+
+            if (locked)
+                movementLocks |= reason;
+            else
+                movementLocks &= ~reason;
+
+            if (!IsMovementLocked)
+                return;
+
+            moveVector = Vector3.zero;
+            currentAnimation = MovementAnimation.Idle;
+            ApplyAnimationState(MovementAnimation.Idle);
+        }
+
+        public bool IsMovementLocked => movementLocks != PlayerMovementLockReason.None;
+        public PlayerMovementLockReason ActiveMovementLocks => movementLocks;
+
+        private MovementAnimation currentAnimation =
+            MovementAnimation.Unknown;
+
+        private FacingDirection lastFacingDirection =
+            FacingDirection.Down;
+
+        private enum MovementAnimation
+        {
+            Unknown,
+            Idle,
+            Left,
+            Right,
+            Up,
+            Down
+        }
+
+        private enum FacingDirection
+        {
+            Down = 0,
+            Up = 1,
+            Left = 2,
+            Right = 3
+        }
+
+        private void Awake()
+        {
+            playerRigidbody = GetComponent<Rigidbody>();
+            playerAnimator = GetComponent<Animator>();
+        }
+
+        private void Start()
+        {
+            ConfigureNetworkAuthority();
+
+            if (!photonView.IsMine)
+            {
+                if (camera != null)
+                    camera.enabled = false;
+
+                if (miniCamera != null)
+                    miniCamera.enabled = false;
+
+                return;
+            }
+
+            // El personaje comienza quieto mirando hacia abajo.
+            lastFacingDirection = FacingDirection.Down;
+            currentAnimation = MovementAnimation.Idle;
+
+            ApplyAnimationState(MovementAnimation.Idle);
         }
 
         private void Update()
         {
-            if (_viewPlayer && _viewPlayer.IsMine)
+            if (!photonView.IsMine)
+                return;
+
+            if (IsMovementLocked)
             {
-                CheckInputMovement();
-                //CheckJump();
-                CheckToGrabItem();
-            }
-        }
-        
-        private void OnTriggerStay(Collider other)
-        {
-            if (other.gameObject.CompareTag(PICK_UP_ITEM_TAG))
-            {
-                _itemToPickUp = other.gameObject;
-            }
-        }
-
-        private void OnTriggerEnter(Collider other)
-        {
-            if (other.gameObject.CompareTag(PICK_UP_ITEM_TAG))
-            {
-                _itemToPickUp = other.gameObject;
-            }
-        }
-
-        private void OnTriggerExit(Collider other)
-        {
-            if (other.gameObject.CompareTag(PICK_UP_ITEM_TAG))
-            {
-                _itemToPickUp = null;
-            }
-        }
-
-        #endregion
-
-
-        #region PUN FUNCTIONS
-        [PunRPC]
-        private void RPC_PlayerGrabItemBroadCast(string itemToShowUIName, int itemToPickUpID, int playerID)
-        {
-            var player = PhotonView.Find(playerID).gameObject;
-            var itemToShowUI = player.transform.Find("Canvas").GetChild(0).GetChild(0).GetChild(0);
-            var itemToPickUp = PhotonView.Find(itemToPickUpID).gameObject;
- 
-            if (player.transform.GetChild(0).transform)
-            {
-                itemToPickUp.transform.SetParent(player.transform.GetChild(0).transform, true);
-                itemToPickUp.transform.position = new Vector3(itemToPickUp.transform.position.x, 2.5f,transform.position.z+1.5f);   
-            }
-            
-            itemToShowUI.GetComponent<SpriteRenderer>().sprite = itemToPickUp.GetComponent<SpriteRenderer>().sprite;
-            itemToPickUp.GetComponent<SpriteRenderer>().sprite = null;
-            _itemToPickUp = null;
-        }
-
-        [PunRPC]
-        private void RPC_PlayerLeaveItemBroadCast(int playerName)
-        {
-            var player = PhotonView.Find(playerName).gameObject;
-            ChangeItemSpriteForPlayer(player);
-            //ChangeItemSpriteForPlayer(gameObject, itemEquipped);
-        }
-
-        private void ChangeItemSpriteForPlayer(GameObject player)
-        {
-            var itemEquipped = player.transform.Find("Canvas").GetChild(0).GetChild(0).GetChild(0);
-            var itemsInBelt = player.transform.Find("ItemsBelt");
-
-            if (itemsInBelt.childCount > 0)
-            {
-                var itemEquippedSpriteRenderComponent = itemEquipped.GetComponent<SpriteRenderer>();
-                var itemToDrop = itemsInBelt.GetChild(0).transform;
-                ApplyBehaviourFromItem(itemToDrop.gameObject);
-                itemToDrop.SetParent(null);
-                itemToDrop.localPosition = new Vector3(transform.position.x, transform.position.y, transform.position.z);
-
-                itemToDrop.GetComponent<SpriteRenderer>().sprite =
-                    itemEquippedSpriteRenderComponent.sprite;
-                itemEquippedSpriteRenderComponent.sprite = null;
-            }
-        }
-
-        [PunRPC]
-        private void OnPlayerFinishMove(int playerName)
-        {
-            var player = PhotonView.Find(playerName).gameObject;
-            var playerAnimator = player.transform.GetComponent<Animator>();
-            playerAnimator.SetBool(ISIDDLE, true);
-
-            // Call an RPC to notify other players about the animation change
-            photonView.RPC("SyncAnimationState", RpcTarget.Others, playerName, ISIDDLE, true);
-            photonView.RPC("SyncAnimationSpeed", RpcTarget.Others, playerName, 0);
-
-            // Call SyncAnimationState for the local player
-            SyncAnimationState(playerName, ISIDDLE, true);
-        }
-
-        [PunRPC]
-        private void SyncAnimationState(int playerName, string paramName, bool paramValue)
-        {
-            var player = PhotonView.Find(playerName).gameObject;
-            var playerAnimator = player.transform.GetComponent<Animator>();
-            playerAnimator.SetBool(paramName, paramValue);
-        }
-
-        [PunRPC]
-        private void SyncAnimationSpeed(int playerName, int speed)
-        {
-            var player = PhotonView.Find(playerName).gameObject;
-            var playerAnimator = player.transform.GetComponent<Animator>();
-            playerAnimator.speed = speed;
-        }
-
-
-        #endregion
-
-        #region Functions created for the actions of the player
-
-        // Called when the player finishes their move
-        public void FinishMove()
-        {
-            // Call an RPC to notify other players that this player has finished their move
-            photonView.RPC("OnPlayerFinishMove", RpcTarget.AllBufferedViaServer, _viewPlayer.ViewID);
-        }
-
-        private void LeaveItemBehind()
-        {
-            if(_player.GetButtonDown(ACTION_BUTTON))
-            {
-                if (beltPrefab.transform.childCount > 0)
-                {
-                    photonView.RPC("RPC_PlayerLeaveItemBroadCast", RpcTarget.AllBufferedViaServer, _viewPlayer.ViewID);
-                }
-            }
-        }
-        
-        private void ApplyBehaviourFromItem(GameObject itemObject)
-        {
-            if (_viewPlayer && _viewPlayer.IsMine)
-            {
-                if (itemObject.name.Equals("MapRadar(Clone)"))
-                {
-                    var radarCanvas = canvas.transform.Find("Border");
-                    if (radarCanvas)
-                    {
-                        radarCanvas.gameObject.SetActive(!radarCanvas.gameObject.activeSelf);
-                    }
-                }
-            }
-        }
-        private void PickItemAction(GameObject itemToPickUp)
-        {
-            if(_player.GetButtonDown(ACTION_BUTTON))
-            {
-                var photonViewComponentItemPickUp = itemToPickUp.GetComponent<PhotonView>();
-                ApplyBehaviourFromItem(itemToPickUp);
-                foreach (Transform itemToShowUI in itemsEquippedUI.transform)
-                {
-                    
-                    var spriteItemUIComponent = itemToShowUI.gameObject.GetComponent<SpriteRenderer>();
-                    if (spriteItemUIComponent.sprite is null || spriteItemUIComponent.sprite == null)
-                    {
-                        try
-                        {
-                            //Due to size limitations and staying optimized for networking traffic, Photon RPCs don't allow you to pass something like an entire GameObject ): 
-                            photonView.RPC("RPC_PlayerGrabItemBroadCast", RpcTarget.AllBufferedViaServer,
-                                itemToShowUI.name,
-                                photonViewComponentItemPickUp.ViewID,
-                               _viewPlayer.ViewID);
-                            break;
-                        }
-                        catch(Exception e)
-                        {
-                           Debug.LogException(e);   
-                        }
-                       
-                    }
-
-                }
-            }
-        }
-
-        private void CheckToGrabItem()
-        {
-            var checkButton = _player.GetButtonDown("Jump");
-            if (checkButton && _itemToPickUp != null)
-            {
-                PickItemAction(_itemToPickUp);
-            }
-            else if(_itemToPickUp == null)
-            {
-                LeaveItemBehind();
+                moveVector = Vector3.zero;
+                return;
             }
 
+            ReadMovementInput();
+            UpdateMovementAnimation();
         }
 
-        private void CheckInputMovement()
+        private void FixedUpdate()
         {
+            if (!photonView.IsMine || playerRigidbody == null)
+                return;
 
-            _moveVector = Vector3.zero;
-            _moveVector.x = Input.GetAxis("Horizontal");
-            _moveVector.z = Input.GetAxis("Vertical");
+            if (IsMovementLocked)
+                return;
 
-            if (_moveVector.x == 0 && _moveVector.z == 0)
+            if (moveVector.sqrMagnitude <= 0.0001f)
+                return;
+
+            Vector3 movementDirection = moveVector;
+            float activeMoveSpeed = moveSpeed;
+
+            if (
+                touchingPushable != null &&
+                touchingPushable.TryPush(
+                    this,
+                    moveVector,
+                    Time.fixedDeltaTime,
+                    out Vector3 pushDirection
+                )
+            )
             {
-                FinishMove();
-                _animator.SetBool(ISIDDLE, true);
+                movementDirection = pushDirection;
+                activeMoveSpeed = pushMoveSpeed;
+            }
+
+            Vector3 targetPosition =
+                playerRigidbody.position +
+                movementDirection * activeMoveSpeed * Time.fixedDeltaTime;
+
+            playerRigidbody.MovePosition(targetPosition);
+        }
+
+
+        private void OnCollisionEnter(Collision collision)
+        {
+            CachePushableFromCollision(collision);
+        }
+
+        private void OnCollisionStay(Collision collision)
+        {
+            CachePushableFromCollision(collision);
+        }
+
+        private void OnCollisionExit(Collision collision)
+        {
+            if (touchingPushable == null || collision == null)
+                return;
+
+            PushableObject exitedPushable =
+                collision.collider.GetComponentInParent<PushableObject>();
+
+            if (exitedPushable == touchingPushable)
+                touchingPushable = null;
+        }
+
+        private void CachePushableFromCollision(Collision collision)
+        {
+            if (collision == null)
+                return;
+
+            PushableObject pushable = null;
+
+            if (collision.rigidbody != null)
+                pushable = collision.rigidbody.GetComponent<PushableObject>();
+
+            if (pushable == null)
+                pushable = collision.collider.GetComponentInParent<PushableObject>();
+
+            if (pushable != null)
+                touchingPushable = pushable;
+        }
+
+        private void ConfigureNetworkAuthority()
+        {
+            if (playerRigidbody == null)
+                return;
+
+            playerRigidbody.constraints =
+                RigidbodyConstraints.FreezeRotationX |
+                RigidbodyConstraints.FreezeRotationY |
+                RigidbodyConstraints.FreezeRotationZ;
+
+            bool ownsPlayer =
+                !PhotonNetwork.InRoom || photonView.IsMine;
+
+            if (ownsPlayer)
+            {
+                // The player controlled on this computer uses real physics.
+                playerRigidbody.isKinematic = false;
+                playerRigidbody.useGravity = true;
+
+                playerRigidbody.interpolation =
+                    RigidbodyInterpolation.Interpolate;
+
+                playerRigidbody.collisionDetectionMode =
+                    CollisionDetectionMode.ContinuousDynamic;
             }
             else
             {
-                _animator.SetBool(ISIDDLE, false);
+                // Remote copies are positioned by PhotonTransformViewClassic.
+                playerRigidbody.isKinematic = true;
+                playerRigidbody.useGravity = false;
 
-                // Call an RPC to notify other players about the animation speed
-                photonView.RPC("SyncAnimationSpeed", RpcTarget.Others, _viewPlayer.ViewID, 1);
+                playerRigidbody.interpolation =
+                    RigidbodyInterpolation.None;
+
+                playerRigidbody.collisionDetectionMode =
+                    CollisionDetectionMode.Discrete;
             }
-
-            switch (_moveVector.x)
-            {
-                case > 0 when _moveVector.z is 0: // movimiento horizontal
-                    _animator.speed = 1;
-                    _animator.SetBool(WALKRIGHT, true);
-                    _animator.SetBool(WALKDOWN, false);
-                    _animator.SetBool(WALKLEFT, false);
-                    _animator.SetBool(WALKUP, false);
-                    //ChangeAnimationState(WALKRIGHT);
-                    break;
-                case < 0 when _moveVector.z is 0: // movimiento horizontal
-                    _animator.speed = 1;
-                    _animator.SetBool(WALKLEFT, true);
-                    _animator.SetBool(WALKDOWN, false);
-                    _animator.SetBool(WALKRIGHT, false);
-                    _animator.SetBool(WALKUP, false);
-                    //ChangeAnimationState(WALKLEFT);
-                    break;
-                case > 0 when _moveVector.z is > 0: // movimiento vertical/ horizontal derecha direccion arriba
-                    _animator.speed = 1;
-                    _animator.SetBool(WALKUP, true);
-                    _animator.SetBool(WALKDOWN, false);
-                    _animator.SetBool(WALKRIGHT, false);
-                    _animator.SetBool(WALKLEFT, false);
-                    // ChangeAnimationState(WALKUP);
-                    break;
-                case < 0 when _moveVector.z is > 0: // movimiento vertical/ horizontal izquierda direccion arriba
-                    _animator.speed = 1;
-                    _animator.SetBool(WALKUP, true);
-                    _animator.SetBool(WALKDOWN, false);
-                    _animator.SetBool(WALKRIGHT, false);
-                    _animator.SetBool(WALKLEFT, false);
-                    // ChangeAnimationState(WALKUP);
-                    break;
-                case > 0 when _moveVector.z is < 0: // movimiento vertical/ horizontal derecha direccion abajo
-                    _animator.speed = 1;
-                    _animator.SetBool(WALKRIGHT, true);
-                    _animator.SetBool(WALKDOWN, false);
-                    _animator.SetBool(WALKUP, false);
-                    _animator.SetBool(WALKLEFT, false);
-                    // ChangeAnimationState(WALKRIGHT);
-                    break;
-                case < 0 when _moveVector.z is < 0: // movimiento vertical/ horizontal derecha direccion abajo
-                    _animator.speed = 1;
-                    _animator.SetBool(WALKLEFT, true);
-                    _animator.SetBool(WALKDOWN, false);
-                    _animator.SetBool(WALKUP, false);
-                    _animator.SetBool(WALKRIGHT, false);
-                    //ChangeAnimationState(WALKLEFT);
-                    break;
-                default:
-                    switch (_moveVector.z)
-                    {
-                        case > 0 when _moveVector.x is 0: // movimiento arriba
-                            _animator.speed = 1;
-                            _animator.SetBool(WALKUP, true);
-                            _animator.SetBool(WALKDOWN, false);
-                            _animator.SetBool(WALKLEFT, false);
-                            _animator.SetBool(WALKRIGHT, false);
-                            // ChangeAnimationState(WALKUP);
-                            break;
-                        case < 0 when _moveVector.x is 0: // movimiento abajo
-                            _animator.speed = 1;
-                            _animator.SetBool(WALKDOWN, true);
-                            _animator.SetBool(WALKUP, false);
-                            _animator.SetBool(WALKLEFT, false);
-                            _animator.SetBool(WALKRIGHT, false);
-                            //ChangeAnimationState(WALKDOWN);
-                            break;
-                        default:
-                            _animator.speed = 0;
-                            break;
-                    }
-
-                    break;
-            }
-      
         }
 
-        private void ProcessMovementInput()
+        private void ReadMovementInput()
         {
-            _playerRigidBody.MovePosition(
-                transform.position + _moveVector * (moveSpeed * Time.deltaTime));
+            moveVector = new Vector3(
+                Input.GetAxisRaw("Horizontal"),
+                0f,
+                Input.GetAxisRaw("Vertical")
+            );
+
+            if (moveVector.sqrMagnitude > 1f)
+                moveVector.Normalize();
         }
 
-        private void CheckJump()
+        private void UpdateMovementAnimation()
         {
-            //if player release de jump button
-            if(_player.GetButtonUp(PICK_UP_ITEM_TAG))
+            MovementAnimation nextAnimation;
+
+            if (moveVector.sqrMagnitude <= 0.0001f)
             {
-                if (_playerRigidBody.velocity.y > 0) // and is still going up
+                nextAnimation = MovementAnimation.Idle;
+            }
+            else if (
+                Mathf.Abs(moveVector.x) >
+                Mathf.Abs(moveVector.z)
+            )
+            {
+                if (moveVector.x > 0f)
                 {
-                    // we cut the force by half to not jump so high
-                    var velocity = _playerRigidBody.velocity;
-                    velocity = new Vector2(velocity.x, velocity.y * CUT_JUMP);
-                    _playerRigidBody.velocity = velocity;
+                    nextAnimation = MovementAnimation.Right;
+                    lastFacingDirection = FacingDirection.Right;
+                }
+                else
+                {
+                    nextAnimation = MovementAnimation.Left;
+                    lastFacingDirection = FacingDirection.Left;
                 }
             }
+            else
+            {
+                if (moveVector.z > 0f)
+                {
+                    nextAnimation = MovementAnimation.Up;
+                    lastFacingDirection = FacingDirection.Up;
+                }
+                else
+                {
+                    nextAnimation = MovementAnimation.Down;
+                    lastFacingDirection = FacingDirection.Down;
+                }
+            }
+
+            if (nextAnimation == currentAnimation)
+                return;
+
+            currentAnimation = nextAnimation;
+            ApplyAnimationState(nextAnimation);
         }
-        
-        #endregion
+
+        private void ApplyAnimationState(MovementAnimation animation)
+        {
+            if (playerAnimator == null)
+                return;
+
+            bool isIdle =
+                animation == MovementAnimation.Idle;
+
+            // Siempre conserva la �ltima direcci�n v�lida.
+            playerAnimator.SetInteger(
+                FacingDirectionParameter,
+                (int)lastFacingDirection
+            );
+
+            playerAnimator.SetBool(IsIdle, isIdle);
+
+            // Al estar en idle, todas las variables walk quedan apagadas.
+            playerAnimator.SetBool(
+                WalkLeft,
+                animation == MovementAnimation.Left
+            );
+
+            playerAnimator.SetBool(
+                WalkRight,
+                animation == MovementAnimation.Right
+            );
+
+            playerAnimator.SetBool(
+                WalkUp,
+                animation == MovementAnimation.Up
+            );
+
+            playerAnimator.SetBool(
+                WalkDown,
+                animation == MovementAnimation.Down
+            );
+        }
     }
 }

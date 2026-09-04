@@ -13,14 +13,14 @@ TagManager:
   - Water
   - UI
   - Dungeon
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Interactable
+  - RadarHidden
+  - MinimapOnly
+  - Damageable
+  - CombatBlocker
+  - JumpBlocker
   - Ground
-  - 
+  - Walls
   - 
   - 
   - 
