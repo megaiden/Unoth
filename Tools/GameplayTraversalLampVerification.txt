@@ -1,0 +1,109 @@
+UNOTH - Final jump traversal / persistent prompts / free Lamp verification
+Date: 2026-10-30
+
+Recovery
+- The interrupted PlayerJumpAbility.cs edit WAS saved: airHits,
+  CanTravelAirborne and the FixedUpdate clearance gate were present.
+- Recompiled and tested that exact production implementation. No further
+  production rewrite was needed in this resume. Extended only focused tests.
+- No scene, prefab, art, audio, input binding or PushableObject changes in this
+  continuation. No commit/push. Earlier worktree modifications were preserved.
+
+Root cause and final behavior
+- Jump originally applied planar velocity only at launch. Side contact removed
+  it, while the Jump movement lock prevented normal movement from restoring it.
+- Movement Update now reads steering during the Jump-only lock; jump FixedUpdate
+  applies planar drive without overwriting vertical velocity. No-input jumps
+  retain their launch direction, as before.
+- Driving the rounded capsule into a ledge without clearance made it climb:
+  an intermediate test reached 2.055938 vertically and landed on a 2-unit cube.
+- The final gate sweeps the bounds calculated from the actual scaled/rotated
+  collider at the Rigidbody's physical pose. It waits for foot clearance before
+  driving across the ledge. Solid obstacles, ignored collision pairs/layers and
+  triggers retain their existing meaning. No transform teleport, added upward
+  force, collider disabling or changes to jumpHeight/jumpDistance.
+- Original ground material is restored on landing. Upright presentation remains.
+
+Final Unity physics measurements (units; dt=0.02; actual Naika capsule geometry)
+Scenario                   Planar travel   Peak rise   Final rise
+Open                       2.166730        1.544458    ~0
+Reachable 1-unit cube       1.181853        1.544458     1.000000
+  Same result: right/left/up/down, standing launch, two reachable cubes,
+  and immediately after releasing a real Glove grip.
+Too-tall 2-unit cube        ~0              1.544458    ~0
+  Verified all four directions; numerical planar drift <0.000001.
+Near-limit 1.6-unit cube     0               1.544458    ~0
+Ordinary solid wall         ~0              1.544458    ~0
+Travel parallel to cube     2.166730        1.544458    ~0
+Overhead ceiling            ~0              0.589939     0
+- All unobstructed vertical arcs retain the open-space peak within 0.01 units.
+- No measured upward velocity increase during ascent on any case.
+- Before continuous air control: reachable cube planar travel was -0.038402
+  (right), -0.038401 (left/down), -0.025683 (up); final rise ~0, no top landing.
+- The unscaled PushableCube prefab is 2 units high. With the unchanged 1.6
+  configured jump (measured apex 1.544458), it remains legitimately impassable
+  from equal floor height. Reachable test cubes are 1 unit high. This is not a
+  claim that Naika can jump onto every existing Orgate cube.
+
+Inventory, contextual prompts and Lamp
+- Inventory keycap visibility now depends on carried actionable items, not
+  selection or nearby targets. F / compact Spacebar / E / R / T / G persist;
+  temporary unavailability dims the keycap. Passive/automatic/empty slots have
+  no fake controls. Existing controller labels are preserved.
+- World prompts use the live interactor eligibility query every LateUpdate.
+  Approach with Glove already selected shows cube E without reselection;
+  grip hides world E, release restores it, leaving range hides it. Inventory E
+  remains visible. Chest E and eligible torch R use the same existing overlay.
+- The reported need to reselect Glove was not reproduced on this current
+  worktree. Do not infer a new cache bug: the live query was already present.
+  The confirmed remaining defect was exposing the actively gripped target as
+  a world prompt; TryGetWorldPrompt now excludes active grip.
+- Lamp dispatch can play the existing weapon-free gesture without a torch.
+  An eligible torch additionally uses the existing validated ignition path;
+  an already-lit torch remains lit without re-ignition. The short pose lock
+  rejects repeated actions; input uses presses, not held-key repetition.
+- Switching to Glove cancels the obsolete Lamp gesture immediately. Cosmetic
+  gesture replication validates the owner; ignition remains Master-validated.
+
+Files carrying this targeted implementation (relative to repository root)
+Assets/Scripts/Behaviors/PlayerActionsBehaviour.cs
+Assets/Scripts/DemoGameplay/Player/PlayerJumpAbility.cs
+Assets/Scripts/DemoGameplay/Player/PlayerToolUI.cs
+Assets/Scripts/DemoGameplay/Player/PlayerInteractor.cs
+Assets/Scripts/DemoGameplay/Player/PlayerActionPresentation.cs
+Assets/Scripts/DemoGameplay/Interactables/TorchInteractable.cs
+Tools/UnityPolishIntegrationTests.cs
+Tools/GameplayTraversalLampVerification.txt
+- This resume only extended the test file and added this report; production
+  changes above were recovered from the interrupted implementation.
+- No new Inspector assignments required. Existing Naika jump presentation
+  reference 990200001 and airborne material GUID
+  b72d102766b9d0a488741f35d61713c5 are retained. Static reference checks passed.
+
+Validation AFTER final edge-clearance correction
+- Gameplay assembly compilation: PASS, 0 errors; 3 existing compiler warnings
+  (two hidden camera members and one unused exception variable).
+- UnityPolishIntegrationTests.VerifyTraversal: 98 assertions PASS, 16 layouts.
+  Replaces the initial 50-assertion exploratory run with sustained input,
+  four-direction tall obstacles, near-limit cube and vertical-velocity checks.
+- UnityPolishIntegrationTests.Run: 230 assertions PASS, run once on final code.
+  Includes inventory/world UI, free Lamp in four facings, immediate switching,
+  held grip/release, cardinal cube collision, pressure plates and imported art.
+- UnityPolishIntegrationTests.VerifyRelease: 7 assertions PASS (existing release
+  checks, now callable without rendering). Stun/web/death/disconnect release,
+  competing simulated authority lease and request timeout.
+- ValidateGameplayPolish.py: 12 tests PASS, including prefab references.
+- Logs: Temp/GameplayPolish/TraversalAfter.log, IntegrationTests.log,
+  ReleaseFinal.log; previous measurement: TraversalBefore.log.
+- git diff --check: scoped production code clean. Full dirty worktree reports
+  8 PREEXISTING trailing-space YAML lines in Naika and BackpackPickup; preserved.
+- Orgate SHA256 equals the prior regression snapshot:
+  44C43E7AD927C83C4187F5D810E5E947D3D6AAED246368DBDF3B7534B66AE07F
+
+Remaining acceptance
+- Real Orgate playthrough and visual HUD placement with actual keyboard/gamepad.
+- Two live Photon clients: replicated jump/gesture, contested grip, torch
+  request/selection ordering, disconnect and master migration. The authority
+  tests above simulate lease state; they do NOT validate live transport.
+- Tests run in isolated Unity 2021.2.0f1 with the real compiled gameplay assembly
+  and Naika art/collider geometry, not the full Orgate scene or main Play Mode.

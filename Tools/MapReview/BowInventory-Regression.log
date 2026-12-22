@@ -1,0 +1,182 @@
+PASS: Pickup prefab exists: Prefabs/DynamicItems/BowPickup
+PASS: User sequence picks up Bow
+PASS: Recognized Bow edges fire before Lamp pickup
+PASS: Actual Lamp pickup after Bow
+PASS: Both carried, Lamp selected by actual pickup lifecycle
+PASS: Bow input works while Lamp remains selected
+PASS: Release fires exactly once without selecting Bow
+PASS: Temporary Bow presentation returns to selected Lamp
+PASS: R works after temporary Bow action
+PASS: Pickup prefab exists: Prefabs/DynamicItems/BackpackPickup
+PASS: Backpack provides slots for full tools matrix
+PASS: Pickup prefab exists: Prefabs/DynamicItems/SwordPickup
+PASS: Sword joins owned Bow and Lamp
+PASS: Pickup prefab exists: Prefabs/DynamicItems/GlovePickup
+PASS: Glove joins inventory
+PASS: Matrix draw while Glove selected 0
+PASS: Matrix single release preserves slot 0
+PASS: Matrix F works 0
+PASS: Matrix R works 0
+PASS: Matrix E grip 0
+PASS: Actual grip excludes incompatible Bow 0
+PASS: Matrix release E 0
+PASS: Matrix draw while Glove selected 1
+PASS: Matrix single release preserves slot 1
+PASS: Matrix F works 1
+PASS: Matrix R works 1
+PASS: Matrix E grip 1
+PASS: Actual grip excludes incompatible Bow 1
+PASS: Matrix release E 1
+PASS: Matrix draw while Glove selected 2
+PASS: Matrix single release preserves slot 2
+PASS: Matrix F works 2
+PASS: Matrix R works 2
+PASS: Matrix E grip 2
+PASS: Actual grip excludes incompatible Bow 2
+PASS: Matrix release E 2
+PASS: Matrix draw while Glove selected 3
+PASS: Matrix single release preserves slot 3
+PASS: Matrix F works 3
+PASS: Matrix R works 3
+PASS: Matrix E grip 3
+PASS: Actual grip excludes incompatible Bow 3
+PASS: Matrix release E 3
+PASS: Matrix draw while Glove selected 4
+PASS: Matrix single release preserves slot 4
+PASS: Matrix F works 4
+PASS: Matrix R works 4
+PASS: Matrix E grip 4
+PASS: Actual grip excludes incompatible Bow 4
+PASS: Matrix release E 4
+PASS: Matrix draw while Glove selected 5
+PASS: Matrix single release preserves slot 5
+PASS: Matrix F works 5
+PASS: Matrix R works 5
+PASS: Matrix E grip 5
+PASS: Actual grip excludes incompatible Bow 5
+PASS: Matrix release E 5
+PASS: Matrix draw while Glove selected 6
+PASS: Matrix single release preserves slot 6
+PASS: Matrix F works 6
+PASS: Matrix R works 6
+PASS: Matrix E grip 6
+PASS: Actual grip excludes incompatible Bow 6
+PASS: Matrix release E 6
+PASS: Matrix draw while Glove selected 7
+PASS: Matrix single release preserves slot 7
+PASS: Matrix F works 7
+PASS: Matrix R works 7
+PASS: Matrix E grip 7
+PASS: Actual grip excludes incompatible Bow 7
+PASS: Matrix release E 7
+PASS: Matrix draw while Glove selected 8
+PASS: Matrix single release preserves slot 8
+PASS: Matrix F works 8
+PASS: Matrix R works 8
+PASS: Matrix E grip 8
+PASS: Actual grip excludes incompatible Bow 8
+PASS: Matrix release E 8
+PASS: Matrix draw while Glove selected 9
+PASS: Matrix single release preserves slot 9
+PASS: Matrix F works 9
+PASS: Matrix R works 9
+PASS: Matrix E grip 9
+PASS: Actual grip excludes incompatible Bow 9
+PASS: Matrix release E 9
+PASS: Matrix draw while Glove selected 10
+PASS: Matrix single release preserves slot 10
+PASS: Matrix F works 10
+PASS: Matrix R works 10
+PASS: Matrix E grip 10
+PASS: Actual grip excludes incompatible Bow 10
+PASS: Matrix release E 10
+PASS: Matrix draw while Glove selected 11
+PASS: Matrix single release preserves slot 11
+PASS: Matrix F works 11
+PASS: Matrix R works 11
+PASS: Matrix E grip 11
+PASS: Actual grip excludes incompatible Bow 11
+PASS: Matrix release E 11
+PASS: Matrix draw while Glove selected 12
+PASS: Matrix single release preserves slot 12
+PASS: Matrix F works 12
+PASS: Matrix R works 12
+PASS: Matrix E grip 12
+PASS: Actual grip excludes incompatible Bow 12
+PASS: Matrix release E 12
+PASS: Matrix draw while Glove selected 13
+PASS: Matrix single release preserves slot 13
+PASS: Matrix F works 13
+PASS: Matrix R works 13
+PASS: Matrix E grip 13
+PASS: Actual grip excludes incompatible Bow 13
+PASS: Matrix release E 13
+PASS: Matrix draw while Glove selected 14
+PASS: Matrix single release preserves slot 14
+PASS: Matrix F works 14
+PASS: Matrix R works 14
+PASS: Matrix E grip 14
+PASS: Actual grip excludes incompatible Bow 14
+PASS: Matrix release E 14
+PASS: Matrix draw while Glove selected 15
+PASS: Matrix single release preserves slot 15
+PASS: Matrix F works 15
+PASS: Matrix R works 15
+PASS: Matrix E grip 15
+PASS: Actual grip excludes incompatible Bow 15
+PASS: Matrix release E 15
+PASS: Matrix draw while Glove selected 16
+PASS: Matrix single release preserves slot 16
+PASS: Matrix F works 16
+PASS: Matrix R works 16
+PASS: Matrix E grip 16
+PASS: Actual grip excludes incompatible Bow 16
+PASS: Matrix release E 16
+PASS: Matrix draw while Glove selected 17
+PASS: Matrix single release preserves slot 17
+PASS: Matrix F works 17
+PASS: Matrix R works 17
+PASS: Matrix E grip 17
+PASS: Actual grip excludes incompatible Bow 17
+PASS: Matrix release E 17
+PASS: Matrix draw while Glove selected 18
+PASS: Matrix single release preserves slot 18
+PASS: Matrix F works 18
+PASS: Matrix R works 18
+PASS: Matrix E grip 18
+PASS: Actual grip excludes incompatible Bow 18
+PASS: Matrix release E 18
+PASS: Matrix draw while Glove selected 19
+PASS: Matrix single release preserves slot 19
+PASS: Matrix F works 19
+PASS: Matrix R works 19
+PASS: Matrix E grip 19
+PASS: Actual grip excludes incompatible Bow 19
+PASS: Matrix release E 19
+PASS: Measured physical movement selected multiplier=1 step=0.06
+PASS: Base speed unchanged selected
+PASS: Enter aiming for aim
+PASS: Measured physical movement aim multiplier=0.5 step=0.03
+PASS: Base speed unchanged aim
+PASS: Measured physical movement heldMax multiplier=0.5 step=0.03
+PASS: Base speed unchanged heldMax
+PASS: Measured physical movement released multiplier=1 step=0.05999999
+PASS: Base speed unchanged released
+PASS: Measured physical movement ice multiplier=0.45 step=0.027
+PASS: Base speed unchanged ice
+PASS: Enter aiming for iceAim
+PASS: Measured physical movement iceAim multiplier=0.225 step=0.01350001
+PASS: Base speed unchanged iceAim
+PASS: Measured physical movement iceEnds multiplier=0.5 step=0.03
+PASS: Base speed unchanged iceEnds
+PASS: Measured physical movement cancel multiplier=1 step=0.06
+PASS: Base speed unchanged cancel
+PASS: Drop Bow
+PASS: No owned Bow rejects LMB
+PASS: Recollect Bow
+PASS: Recollected Bow immediately accepts fresh input
+PASS: Drop Lamp
+PASS: No owned Lamp rejects R
+PASS: Recollected Lamp immediately accepts R
+PASS: Bow still accepts LMB after recollected Lamp R
+COMBAT_PLAYER_LIFECYCLE_PASS 181

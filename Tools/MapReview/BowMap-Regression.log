@@ -1,0 +1,38 @@
+PASS: Pickup prefab exists: Prefabs/DynamicItems/BowPickup
+PASS: Map actual Bow pickup
+PASS: Map actual Lamp pickup
+PASS: Actual minimap Rect follows Bow movement 0 expected=-180 actual=180 viewport=(0.50, 0.50, 50.00)
+PASS: Minimap keeps idle facing 0 expected=-180 actual=180 viewport=(0.50, 0.50, 50.00)
+PASS: Minimap follows precise charged aim 0 expected=-196.699 actual=163.301 viewport=(0.50, 0.50, 50.00)
+PASS: Minimap follows release direction 0 expected=-196.699 actual=163.301 viewport=(0.50, 0.50, 50.00)
+PASS: Minimap returns to movement after recovery 0 expected=-180 actual=180 viewport=(0.50, 0.50, 50.00)
+PASS: Immediate Lamp selection uses movement direction 0 expected=3.555031E-06 actual=3.55503E-06 viewport=(0.50, 0.50, 50.00)
+PASS: Carried Bow works during Lamp-selected map test 0
+PASS: Lamp-selected temporary Bow aim updates marker 0 expected=-180 actual=180 viewport=(0.50, 0.50, 50.00)
+PASS: Actual minimap Rect follows Bow movement 1 expected=3.555031E-06 actual=3.55503E-06 viewport=(0.50, 0.50, 50.00)
+PASS: Minimap keeps idle facing 1 expected=3.555031E-06 actual=3.55503E-06 viewport=(0.50, 0.50, 50.00)
+PASS: Minimap follows precise charged aim 1 expected=-16.69898 actual=343.301 viewport=(0.50, 0.50, 50.00)
+PASS: Minimap follows release direction 1 expected=-16.69898 actual=343.301 viewport=(0.50, 0.50, 50.00)
+PASS: Minimap returns to movement after recovery 1 expected=3.555031E-06 actual=3.55503E-06 viewport=(0.50, 0.50, 50.00)
+PASS: Immediate Lamp selection uses movement direction 1 expected=90.00001 actual=90.00001 viewport=(0.50, 0.50, 50.00)
+PASS: Carried Bow works during Lamp-selected map test 1
+PASS: Lamp-selected temporary Bow aim updates marker 1 expected=3.555031E-06 actual=3.55503E-06 viewport=(0.50, 0.50, 50.00)
+PASS: Actual minimap Rect follows Bow movement 2 expected=90.00001 actual=90.00001 viewport=(0.50, 0.50, 50.00)
+PASS: Minimap keeps idle facing 2 expected=90.00001 actual=90.00001 viewport=(0.50, 0.50, 50.00)
+PASS: Minimap follows precise charged aim 2 expected=-253.301 actual=106.699 viewport=(0.50, 0.50, 50.00)
+PASS: Minimap follows release direction 2 expected=-253.301 actual=106.699 viewport=(0.50, 0.50, 50.00)
+PASS: Minimap returns to movement after recovery 2 expected=90.00001 actual=90.00001 viewport=(0.50, 0.50, 50.00)
+PASS: Immediate Lamp selection uses movement direction 2 expected=-90 actual=270 viewport=(0.50, 0.50, 50.00)
+PASS: Carried Bow works during Lamp-selected map test 2
+PASS: Lamp-selected temporary Bow aim updates marker 2 expected=90.00001 actual=90.00001 viewport=(0.50, 0.50, 50.00)
+PASS: Actual minimap Rect follows Bow movement 3 expected=-90 actual=270 viewport=(0.50, 0.50, 50.00)
+PASS: Minimap keeps idle facing 3 expected=-90 actual=270 viewport=(0.50, 0.50, 50.00)
+PASS: Minimap follows precise charged aim 3 expected=-73.30102 actual=286.699 viewport=(0.50, 0.50, 50.00)
+PASS: Minimap follows release direction 3 expected=-73.30102 actual=286.699 viewport=(0.50, 0.50, 50.00)
+PASS: Minimap returns to movement after recovery 3 expected=-90 actual=270 viewport=(0.50, 0.50, 50.00)
+PASS: Immediate Lamp selection uses movement direction 3 expected=-180 actual=180 viewport=(0.50, 0.50, 50.00)
+PASS: Carried Bow works during Lamp-selected map test 3
+PASS: Lamp-selected temporary Bow aim updates marker 3 expected=-90 actual=270 viewport=(0.50, 0.50, 50.00)
+PASS: PUN packet roundtrip preserves moving Left
+PASS: Bow stream contains state,aim,clocks,phase and locomotion
+COMBAT_PLAYER_LIFECYCLE_PASS 37

@@ -1,0 +1,628 @@
+[LicensingClient] Error "0x8000000a" attempting to connect to the Licensing Client on pipe: "LicenseClient-Mishael"
+[Licensing::Module] Error: Failed to connect to channel: "LicenseClient-Mishael"
+[LicensingClient] Error "0x8000000a" attempting to connect to the Licensing Client on pipe: "LicenseClient-Mishael-2021.2.0"
+[Licensing::Module] Error: Failed to connect to channel: "LicenseClient-Mishael-2021.2.0"
+IPC channel to LicensingClient doesn't exist; falling back to Legacy licensing
+
+LICENSE SYSTEM [20261119 20:47:1] Next license update check is after 2026-11-14T03:18:33
+
+
+LICENSE SYSTEM [20261119 20:47:1] Current license is already valid and activated. Skipping license activation process (Provided username/password will be ignored).
+Built from '2021.2/release' branch; Version is '2021.2.0f1 (4bf1ec4b23c9) revision 4977132'; Using compiler version '192829333'; Build Type 'Release'
+OS: 'Windows 10 Pro; OS build 19045.6466; Version 2009; 64bit' Language: 'en' Physical Memory: 16295 MB
+BatchMode: 0, IsHumanControllingUs: 1, StartBugReporterOnCrash: 1, Is64bit: 1, IsPro: 0
+[Package Manager] Server::Start -- Port 58984 was selected
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\2021.2.0f1\Editor\Unity.exe
+-force-d3d11
+-projectPath
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\NativeAcceptance\Project
+-executeMethod
+UnityMap22NativeTests.Run
+-logFile
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\Map22NativeAfter.log
+Successfully changed project path to: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\NativeAcceptance\Project
+C:/Users/Mishael/Documents/GitHub/InterdimensionalDungeon/Unoth/Temp/NativeAcceptance/Project
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+[Package Manager] Restoring resolved packages state from cache
+[Package Manager] 
+Registered 13 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.modules.physics@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\NativeAcceptance\Project\Library\PackageCache\com.unity.modules.physics@1.0.0)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\NativeAcceptance\Project\Library\PackageCache\com.unity.modules.physics2d@1.0.0)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\NativeAcceptance\Project\Library\PackageCache\com.unity.modules.audio@1.0.0)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\NativeAcceptance\Project\Library\PackageCache\com.unity.modules.animation@1.0.0)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\NativeAcceptance\Project\Library\PackageCache\com.unity.modules.imgui@1.0.0)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\NativeAcceptance\Project\Library\PackageCache\com.unity.modules.ui@1.0.0)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\NativeAcceptance\Project\Library\PackageCache\com.unity.modules.particlesystem@1.0.0)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\NativeAcceptance\Project\Library\PackageCache\com.unity.modules.jsonserialize@1.0.0)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\NativeAcceptance\Project\Library\PackageCache\com.unity.modules.terrain@1.0.0)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\NativeAcceptance\Project\Library\PackageCache\com.unity.modules.terrainphysics@1.0.0)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\NativeAcceptance\Project\Library\PackageCache\com.unity.modules.ai@1.0.0)
+    com.unity.modules.video@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\NativeAcceptance\Project\Library\PackageCache\com.unity.modules.video@1.0.0)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\NativeAcceptance\Project\Library\PackageCache\com.unity.modules.unitywebrequest@1.0.0)
+
+[Subsystems] No new subsystems found in resolved package list.
+Package Manager log level set to [2]
+[Package Manager] Done registering packages in 0.20s seconds
+Refreshing native plugins compatible for Editor in 3.56 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 2021.2.0f1 (4bf1ec4b23c9)
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/Mishael/Documents/GitHub/InterdimensionalDungeon/Unoth/Temp/NativeAcceptance/Project/Assets
+Forcing GfxDevice: Direct3D 11
+GfxDevice: creating device client; threaded=1; jobified=0
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3080 (ID=0x2206)
+    Vendor:   NVIDIA
+    VRAM:     10053 MB
+    Driver:   32.0.15.9159
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56492
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.010599 seconds.
+Native extension for WindowsStandalone target not found
+Native extension for Android target not found
+Native extension for WebGL target not found
+Refreshing native plugins compatible for Editor in 0.49 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Mono: successfully reloaded assembly
+- Completed reload, in  1.539 seconds
+Domain Reload Profiling:
+	ReloadAssembly (1540ms)
+		BeginReloadAssembly (95ms)
+			ExecutionOrderSort (0ms)
+			DisableScriptedObjects (0ms)
+			BackupInstance (0ms)
+			ReleaseScriptingObjects (0ms)
+			CreateAndSetChildDomain (1ms)
+		EndReloadAssembly (385ms)
+			LoadAssemblies (91ms)
+			RebuildTransferFunctionScriptingTraits (0ms)
+			SetupTypeCache (92ms)
+			ReleaseScriptCaches (0ms)
+			RebuildScriptCaches (27ms)
+			SetupLoadedEditorAssemblies (218ms)
+				LogAssemblyErrors (0ms)
+				InitializePlatformSupportModulesInManaged (50ms)
+				SetLoadedEditorAssemblies (0ms)
+				RefreshPlugins (1ms)
+				BeforeProcessingInitializeOnLoad (4ms)
+				ProcessInitializeOnLoadAttributes (99ms)
+				ProcessInitializeOnLoadMethodAttributes (63ms)
+				AfterProcessingInitializeOnLoad (0ms)
+				EditorAssembliesLoaded (0ms)
+			ExecutionOrderSort2 (0ms)
+			AwakeInstancesAfterBackupRestoration (0ms)
+Platform modules already initialized, skipping
+Application.AssetDatabase Initial Refresh Start
+Start importing Assets/Plugins/UnothGameplay.dll using Guid(6ff126be3adb13b42b88ceeb201f0109) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'bb0eef5070fb3e3d646af62320b37839') in 0.264089 seconds 
+Registering precompiled user dll's ...
+Registered in 0.006128 seconds.
+[API Updater] Processing imported assemblies took 70 ms (1/1 assembly(ies)).
+Filename: "C:\Program Files\Unity\Hub\Editor\2021.2.0f1\Editor\Data\MonoBleedingEdge\bin/mono.exe"
+Arguments: "C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/UnothGameplay.dll" --output "C:/Users/Mishael/AppData/Local/Temp/tmp5cd2af6a.tmp" --api-version 2021.2.0f1  -s "C:\Program Files\Unity\Hub\Editor\2021.2.0f1\Editor\Data\Managed;+C:/Users/Mishael/Documents/GitHub/InterdimensionalDungeon/Unoth/Temp/NativeAcceptance/Project/Assets;+C:\Program Files\Unity\Hub\Editor\2021.2.0f1\Editor\Data\Managed\UnityEngine;+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\NativeAcceptance\Project\Assets\Plugins" "C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/Managed/UnityEngine/UnityEngine.CoreModule.dll" "C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/Managed/UnityEngine/UnityEngine.PhysicsModule.dll" "C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/Managed/UnityEngine/UnityEditor.CoreModule.dll" "C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/Managed/UnityEngine/UnityEngine.IMGUIModule.dll" "C:/Users/Mishael/Documents/GitHub/InterdimensionalDungeon/Unoth/Temp/NativeAcceptance/Project/Assets/Plugins/UnityEngine.UI.dll" "C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/Managed/UnityEngine/UnityEngine.Physics2DModule.dll" "C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/Managed/UnityEngine/UnityEngine.UIModule.dll" "C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/Managed/UnityEngine/UnityEngine.ParticleSystemModule.dll" "C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/Managed/UnityEngine/UnityEngine.AudioModule.dll" "C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/Managed/UnityEngine/UnityEngine.TextRenderingModule.dll" "C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/Managed/UnityEngine/UnityEngine.AnimationModule.dll" "C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/Managed/UnityEngine/UnityEngine.AIModule.dll" "C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/Managed/UnityEngine/UnityEngine.InputLegacyModule.dll" "C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/Managed/UnityEngine/UnityEngine.JSONSerializeModule.dll"
+Android Extension - Scanning For ADB Devices 4513 ms
+[API Updater] Update finished with success in 4138 ms (0/1 assembly(ies) updated).
+Assembly Updater Post Process Assets time: 4.216609s
+[ScriptCompilation] Requested script compilation because: Assetdatabase observed changes in script compilation related files
+Starting: C:\Program Files\Unity\Hub\Editor\2021.2.0f1\Editor\Data\bee_backend.exe --profile="Library/Bee/backend_profiler0.traceevents" --stdin-canary --dagfile="Library/Bee/1900b0aEDbg.dag" --continue-on-failure ScriptAssemblies
+WorkingDir: C:/Users/Mishael/Documents/GitHub/InterdimensionalDungeon/Unoth/Temp/NativeAcceptance/Project
+ExitCode: 0 Duration: 1s383ms
+[95/99      1s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp-Editor.dll (+2 others)
+Assets\Editor\UnityGoblinStaffTests.cs(162,15): warning CS0252: Possible unintended reference comparison; to get a value comparison, cast the left hand side to type 'Object'
+
+Assets\Editor\UnityGoblinStaffTests.cs(172,15): warning CS0252: Possible unintended reference comparison; to get a value comparison, cast the left hand side to type 'Object'
+[96/99      0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[97/99      0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (1.35 seconds), 3 items updated, 99 evaluated
+Assets\Editor\UnityGoblinStaffTests.cs(162,15): warning CS0252: Possible unintended reference comparison; to get a value comparison, cast the left hand side to type 'Object'
+Assets\Editor\UnityGoblinStaffTests.cs(172,15): warning CS0252: Possible unintended reference comparison; to get a value comparison, cast the left hand side to type 'Object'
+AssetDatabase: script compilation time: 1.602774s
+Begin MonoManager ReloadAssembly
+Native extension for WindowsStandalone target not found
+Native extension for Android target not found
+Native extension for WebGL target not found
+Refreshing native plugins compatible for Editor in 0.17 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Mono: successfully reloaded assembly
+- Completed reload, in  1.152 seconds
+Domain Reload Profiling:
+	ReloadAssembly (1153ms)
+		BeginReloadAssembly (202ms)
+			ExecutionOrderSort (0ms)
+			DisableScriptedObjects (6ms)
+			BackupInstance (0ms)
+			ReleaseScriptingObjects (0ms)
+			CreateAndSetChildDomain (35ms)
+		EndReloadAssembly (858ms)
+			LoadAssemblies (444ms)
+			RebuildTransferFunctionScriptingTraits (0ms)
+			SetupTypeCache (122ms)
+			ReleaseScriptCaches (0ms)
+			RebuildScriptCaches (36ms)
+			SetupLoadedEditorAssemblies (179ms)
+				LogAssemblyErrors (0ms)
+				InitializePlatformSupportModulesInManaged (17ms)
+				SetLoadedEditorAssemblies (0ms)
+				RefreshPlugins (0ms)
+				BeforeProcessingInitializeOnLoad (22ms)
+				ProcessInitializeOnLoadAttributes (105ms)
+				ProcessInitializeOnLoadMethodAttributes (24ms)
+				AfterProcessingInitializeOnLoad (10ms)
+				EditorAssembliesLoaded (0ms)
+			ExecutionOrderSort2 (0ms)
+			AwakeInstancesAfterBackupRestoration (6ms)
+Platform modules already initialized, skipping
+Start importing Assets/Scenes/Multiplayer/Orgate.unity using Guid(2cda990e2423bbf4892e6590ba056729) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '20459e062d972689fdab9f0d63533bab') in 0.004482 seconds 
+Refreshing native plugins compatible for Editor in 0.20 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh: Total: 7.852 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	Summary:
+		Imports: total=26 (actual=2, local cache=24, cache server=0)
+		Asset DB Process Time: managed=4 ms, native=727 ms
+		Asset DB Callback time: managed=59 ms, native=4 ms
+		Scripting: domain reloads=1, domain reload time=1182 ms, compile time=5821 ms, other=52 ms
+		Project Asset Count: scripts=204, non-scripts=812
+		Asset File Changes: new=0, changed=2, moved=0, deleted=0
+		Scan Filter Count: 1
+	InvokeBeforeRefreshCallbacks: 0.977ms
+	ApplyChangesToAssetFolders: 0.029ms
+	Scan: 396.572ms
+	OnSourceAssetsModified: 0.873ms
+	InitializeImportedAssetsSnapshot: 1.057ms
+	GetAllGuidsForCategorization: 0.126ms
+	CategorizeAssets: 16.371ms
+	ImportOutOfDateAssets: 7345.395ms (1235.513ms without children)
+		ImportManagerImport: 288.215ms (16.241ms without children)
+			ImportInProcess: 271.943ms
+			UpdateCategorizedAssets: 0.031ms
+		CompileScripts: 5820.926ms
+		ReloadImportedAssets: 0.347ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.146ms
+		InitializingProgressBar: 0.052ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.097ms
+		OnDemandSchedulerStart: 0.099ms
+	ReloadSourceAssets: 0.142ms
+	UnloadImportedAssets: 0.300ms
+	PostProcessAllAssets: 61.467ms
+	Hotreload: 0.820ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.000ms
+	UnloadStreamsBegin: 0.374ms
+	LoadedImportedAssetsSnapshotReleaseGCHandles: 0.013ms
+	GetLoadedSourceAssetsIDs: 0.120ms
+	GetLoadedSourceAssetsSnapshot: 0.100ms
+	PersistCurrentRevisions: 0.082ms
+	UnloadStreamsEnd: 0.001ms
+	GenerateScriptTypeHashes: 0.500ms
+	Untracked: 88.904ms
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.04 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.04 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.04 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.04 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.04 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.04 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.04 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.04 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.04 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.04 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.04 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.04 seconds
+Scanning for USB devices : 11.504ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Project
+Unloading 29 Unused Serialized files (Serialized files now loaded: 0)
+ProgressiveSceneManager::Cancel()
+Loaded scene 'Assets/Scenes/Multiplayer/Orgate.unity'
+	Deserialize:            342.692 ms
+	Integration:            590.187 ms
+	Integration of assets:  1.711 ms
+	Thread Wait Time:       -0.031 ms
+	Total Operation Time:   934.559 ms
+Unloading 55 unused Assets / (468.2 KB). Loaded Objects now: 24207.
+Memory consumption went from 156.1 MB to 155.6 MB.
+Total: 5.098700 ms (FindLiveObjects: 1.723500 ms CreateObjectMapping: 0.284900 ms MarkObjects: 2.817200 ms  DeleteObjects: 0.272300 ms)
+
+[LAYOUT] About to load UserSettings\Layouts\default-2021.dwlt, keepMainWindow=False
+<RI> Initialized touch support.
+<RI> Initialized touch support.
+<RI> Initialized touch support.
+<RI> Initialized touch support.
+<RI> Initialized touch support.
+<RI> Initialized touch support.
+[MODES] ModeService[default].InitializeCurrentMode
+[MODES] ModeService[default].RaiseModeChanged(default, default)
+Start importing Assets/Scenes/Multiplayer/Orgate.unity using Guid(2cda990e2423bbf4892e6590ba056729) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '51c2f2c52998cf4f70fe81b4be5dfc19') in 0.000740 seconds 
+Refreshing native plugins compatible for Editor in 0.19 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh: Total: 0.058 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Opening scene 'Assets/Scenes/Multiplayer/Orgate.unity'
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/Scenes/Multiplayer/Orgate.unity'
+	Deserialize:            419.611 ms
+	Integration:            103.923 ms
+	Integration of assets:  1.404 ms
+	Thread Wait Time:       0.012 ms
+	Total Operation Time:   524.951 ms
+Unloading 27 unused Assets / (0 B). Loaded Objects now: 24374.
+Memory consumption went from 144.8 MB to 144.8 MB.
+Total: 5.506400 ms (FindLiveObjects: 1.574400 ms CreateObjectMapping: 0.229000 ms MarkObjects: 3.657300 ms  DeleteObjects: 0.045100 ms)
+
+Asset 'NaikaAnimController': Transition 'AnyState -> spellCastDown' in state 'AnyState' doesn't have an Exit Time or any condition, transition will be ignored
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.PrefabUtility:InstantiatePrefab_internal (UnityEngine.Object,UnityEngine.SceneManagement.Scene,UnityEngine.Transform)
+UnityEditor.PrefabUtility:InstantiatePrefab (UnityEngine.Object)
+UnityOrgateMapTests:Run () (at Assets/Editor/UnityOrgateMapTests.cs:47)
+UnityMap22NativeTests:Run () (at Assets/Editor/UnityMap22NativeTests.cs:16)
+
+[Assets/Editor/UnityOrgateMapTests.cs line 47]
+
+Start importing Assets/Scenes/Multiplayer/Orgate.unity using Guid(2cda990e2423bbf4892e6590ba056729) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e0ecd3f8eabbdb473c3c70edb1897fb8') in 0.000902 seconds 
+Refreshing native plugins compatible for Editor in 0.17 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh: Total: 0.029 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+IsTimeToCheckForNewEditor: Update time 1795121326 current 1795139238
+<RI> Initializing input.
+<RI> Input initialized.
+[Project] Loading completed in 17.318 seconds
+	Project init time: 				0.000 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		0.000 seconds
+		Asset Database init time: 		0.000 seconds
+		Global illumination init time: 	0.000 seconds
+		Assemblies load time: 			0.000 seconds
+		Unity extensions init time: 	0.000 seconds
+		Asset Database refresh time: 	0.000 seconds
+	Scene opening time: 			0.000 seconds
+Reloading assemblies for play mode.
+Reloading assemblies after forced synchronous recompile.
+Begin MonoManager ReloadAssembly
+Native extension for WindowsStandalone target not found
+Native extension for Android target not found
+Native extension for WebGL target not found
+Refreshing native plugins compatible for Editor in 0.18 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Project
+Mono: successfully reloaded assembly
+- Completed reload, in  1.347 seconds
+Domain Reload Profiling:
+	ReloadAssembly (1348ms)
+		BeginReloadAssembly (222ms)
+			ExecutionOrderSort (0ms)
+			DisableScriptedObjects (62ms)
+			BackupInstance (0ms)
+			ReleaseScriptingObjects (1ms)
+			CreateAndSetChildDomain (47ms)
+		EndReloadAssembly (1013ms)
+			LoadAssemblies (84ms)
+			RebuildTransferFunctionScriptingTraits (0ms)
+			SetupTypeCache (122ms)
+			ReleaseScriptCaches (0ms)
+			RebuildScriptCaches (39ms)
+			SetupLoadedEditorAssemblies (162ms)
+				LogAssemblyErrors (0ms)
+				InitializePlatformSupportModulesInManaged (19ms)
+				SetLoadedEditorAssemblies (0ms)
+				RefreshPlugins (0ms)
+				BeforeProcessingInitializeOnLoad (21ms)
+				ProcessInitializeOnLoadAttributes (82ms)
+				ProcessInitializeOnLoadMethodAttributes (27ms)
+				AfterProcessingInitializeOnLoad (12ms)
+				EditorAssembliesLoaded (0ms)
+			ExecutionOrderSort2 (0ms)
+			AwakeInstancesAfterBackupRestoration (342ms)
+Platform modules already initialized, skipping
+Asset Pipeline Refresh: Total: 1.384 seconds - Initiated by StopAssetImportingV2(ForceSynchronousImport | ForceDomainReload)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=17 ms
+		Asset DB Callback time: managed=2 ms, native=0 ms
+		Scripting: domain reloads=1, domain reload time=1362 ms, compile time=1 ms, other=0 ms
+		Project Asset Count: scripts=204, non-scripts=812
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeBeforeRefreshCallbacks: 0.718ms
+	ApplyChangesToAssetFolders: 0.024ms
+	Scan: 0.000ms
+	OnSourceAssetsModified: 0.000ms
+	InitializeImportedAssetsSnapshot: 3.622ms
+	GetAllGuidsForCategorization: 0.156ms
+	CategorizeAssets: 6.584ms
+	ImportOutOfDateAssets: 1365.893ms (1364.477ms without children)
+		CompileScripts: 1.164ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.138ms
+		InitializingProgressBar: 0.000ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.064ms
+		OnDemandSchedulerStart: 0.050ms
+	ReloadSourceAssets: 1.885ms
+	UnloadImportedAssets: 0.099ms
+	PostProcessAllAssets: 2.426ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.027ms
+	UnloadStreamsBegin: 0.288ms
+	LoadedImportedAssetsSnapshotReleaseGCHandles: 0.132ms
+	GetLoadedSourceAssetsSnapshot: 1.535ms
+	PersistCurrentRevisions: 0.028ms
+	UnloadStreamsEnd: 0.003ms
+	GenerateScriptTypeHashes: 0.502ms
+	Untracked: 3.148ms
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script on this Behaviour (Game Object 'CamRotation') is missing!
+The referenced script on this Behaviour (Game Object 'CamRotation') is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script on this Behaviour (Game Object 'TextItems') is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script on this Behaviour (Game Object 'CAM_topDownDiagonal') is missing!
+The referenced script on this Behaviour (Game Object 'CAM_topDownDiagonal') is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script on this Behaviour (Game Object 'TextItems') is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script on this Behaviour (Game Object 'CAM_topDown') is missing!
+The referenced script on this Behaviour (Game Object 'CAM_topDown') is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script on this Behaviour (Game Object 'CamMain') is missing!
+The referenced script on this Behaviour (Game Object 'CamMain') is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script on this Behaviour (Game Object '<null>') is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script on this Behaviour (Game Object '<null>') is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script on this Behaviour (Game Object '<null>') is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script on this Behaviour (Game Object '<null>') is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script on this Behaviour (Game Object '<null>') is missing!
+The referenced script on this Behaviour (Game Object '<null>') is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script on this Behaviour (Game Object 'TextItems') is missing!
+Refreshing native plugins compatible for Editor in 0.17 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+The referenced script on this Behaviour (Game Object 'TextItems') is missing!
+The referenced script on this Behaviour (Game Object 'TextItems') is missing!
+The referenced script on this Behaviour (Game Object 'TextItems') is missing!
+The referenced script on this Behaviour (Game Object 'TextItems') is missing!
+SendMessage cannot be called during Awake, CheckConsistency, or OnValidate
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Object:Instantiate (UnityEngine.Object,UnityEngine.Transform,bool)
+UnityEngine.Object:Instantiate<UnityEngine.GameObject> (UnityEngine.GameObject,UnityEngine.Transform,bool)
+UnityEngine.Object:Instantiate<UnityEngine.GameObject> (UnityEngine.GameObject,UnityEngine.Transform)
+Unoth.DemoGameplay.Player.PlayerToolUI:CreateMissingRuntimeSlots ()
+Unoth.DemoGameplay.Player.PlayerToolUI:OnValidate ()
+
+[C:\buildslave\unity\build\Runtime\BaseClasses\GameObject.cpp line 1273]
+
+SendMessage cannot be called during Awake, CheckConsistency, or OnValidate
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Object:Instantiate (UnityEngine.Object,UnityEngine.Transform,bool)
+UnityEngine.Object:Instantiate<UnityEngine.GameObject> (UnityEngine.GameObject,UnityEngine.Transform,bool)
+UnityEngine.Object:Instantiate<UnityEngine.GameObject> (UnityEngine.GameObject,UnityEngine.Transform)
+Unoth.DemoGameplay.Player.PlayerToolUI:CreateMissingRuntimeSlots ()
+Unoth.DemoGameplay.Player.PlayerToolUI:OnValidate ()
+
+[C:\buildslave\unity\build\Runtime\BaseClasses\GameObject.cpp line 1273]
+
+SendMessage cannot be called during Awake, CheckConsistency, or OnValidate
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Object:Instantiate (UnityEngine.Object,UnityEngine.Transform,bool)
+UnityEngine.Object:Instantiate<UnityEngine.GameObject> (UnityEngine.GameObject,UnityEngine.Transform,bool)
+UnityEngine.Object:Instantiate<UnityEngine.GameObject> (UnityEngine.GameObject,UnityEngine.Transform)
+Unoth.DemoGameplay.Player.PlayerToolUI:CreateMissingRuntimeSlots ()
+Unoth.DemoGameplay.Player.PlayerToolUI:OnValidate ()
+
+[C:\buildslave\unity\build\Runtime\BaseClasses\GameObject.cpp line 1273]
+
+SendMessage cannot be called during Awake, CheckConsistency, or OnValidate
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Object:Instantiate (UnityEngine.Object,UnityEngine.Transform,bool)
+UnityEngine.Object:Instantiate<UnityEngine.GameObject> (UnityEngine.GameObject,UnityEngine.Transform,bool)
+UnityEngine.Object:Instantiate<UnityEngine.GameObject> (UnityEngine.GameObject,UnityEngine.Transform)
+Unoth.DemoGameplay.Player.PlayerToolUI:CreateMissingRuntimeSlots ()
+Unoth.DemoGameplay.Player.PlayerToolUI:OnValidate ()
+
+[C:\buildslave\unity\build\Runtime\BaseClasses\GameObject.cpp line 1273]
+
+Tilemap component deleted: Component belongs to a disabled built-in package.
+TilemapRenderer component deleted: Component belongs to a disabled built-in package.
+TilemapRenderer component deleted: Component belongs to a disabled built-in package.
+Tilemap component deleted: Component belongs to a disabled built-in package.
+Tilemap component deleted: Component belongs to a disabled built-in package.
+PlayableDirector component deleted: Component belongs to a disabled built-in package.
+PlayableDirector component deleted: Component belongs to a disabled built-in package.
+TilemapRenderer component deleted: Component belongs to a disabled built-in package.
+PlayableDirector component deleted: Component belongs to a disabled built-in package.
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            111.257 ms
+	Integration:            186.819 ms
+	Integration of assets:  2.960 ms
+	Thread Wait Time:       -0.038 ms
+	Total Operation Time:   300.998 ms
+MapAcceptanceNaika inventory slot 1: Backpack, pickup: 35
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Unoth.DemoGameplay.Player.PlayerToolHolder:SetSlotLocally (int,Unoth.DemoGameplay.Core.ToolType,int)
+Unoth.DemoGameplay.Player.PlayerToolHolder:MasterEquipFromPickup (Unoth.DemoGameplay.Core.ToolType,int)
+Unoth.DemoGameplay.Tools.ToolPickup:MasterTryAssignToHolder (Unoth.DemoGameplay.Player.PlayerToolHolder,int)
+Unoth.DemoGameplay.Tools.ToolPickup:CompletePickupOffline (Unoth.DemoGameplay.Player.PlayerToolHolder)
+Unoth.DemoGameplay.Tools.ToolPickup:TryRequestPickup (UnityEngine.Collider)
+Unoth.DemoGameplay.Tools.ToolPickup:OnTriggerEnter (UnityEngine.Collider)
+
+Failed to connect to local IPC Unknown
+EditorUpdateCheck: Failed The requested URL returned error: 410
+MapAcceptanceNaika inventory slot 2: Radar, pickup: 9
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Unoth.DemoGameplay.Player.PlayerToolHolder:SetSlotLocally (int,Unoth.DemoGameplay.Core.ToolType,int)
+Unoth.DemoGameplay.Player.PlayerToolHolder:MasterEquipFromPickup (Unoth.DemoGameplay.Core.ToolType,int)
+Unoth.DemoGameplay.Tools.ToolPickup:MasterTryAssignToHolder (Unoth.DemoGameplay.Player.PlayerToolHolder,int)
+Map22NativeObserver:Start () (at Assets/Editor/UnityMap22NativeTests.cs:39)
+
+(Filename: Assets/Editor/UnityMap22NativeTests.cs Line: 39)
+
+MAP_NATIVE_PICKUP Radar True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Map22NativeObserver:Start () (at Assets/Editor/UnityMap22NativeTests.cs:39)
+
+(Filename: Assets/Editor/UnityMap22NativeTests.cs Line: 39)
+
+MapAcceptanceNaika inventory slot 3: Lamp, pickup: 6
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Unoth.DemoGameplay.Player.PlayerToolHolder:SetSlotLocally (int,Unoth.DemoGameplay.Core.ToolType,int)
+Unoth.DemoGameplay.Player.PlayerToolHolder:MasterEquipFromPickup (Unoth.DemoGameplay.Core.ToolType,int)
+Unoth.DemoGameplay.Tools.ToolPickup:MasterTryAssignToHolder (Unoth.DemoGameplay.Player.PlayerToolHolder,int)
+Map22NativeObserver:Start () (at Assets/Editor/UnityMap22NativeTests.cs:39)
+
+(Filename: Assets/Editor/UnityMap22NativeTests.cs Line: 39)
+
+MAP_NATIVE_PICKUP Lamp True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Map22NativeObserver:Start () (at Assets/Editor/UnityMap22NativeTests.cs:39)
+
+(Filename: Assets/Editor/UnityMap22NativeTests.cs Line: 39)
+
+MAP_NATIVE_READY radarComponents=1 selected=Lamp access=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Map22NativeObserver:Start () (at Assets/Editor/UnityMap22NativeTests.cs:41)
+
+(Filename: Assets/Editor/UnityMap22NativeTests.cs Line: 41)
+
+Created GICache directory at C:/Users/Mishael/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.028s, timestamps: [30.594 - 30.623]
+Setting up 6 worker threads for Enlighten.
+MAP_NATIVE_T 1 selected=Lamp
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Map22NativeObserver:Update () (at Assets/Editor/UnityMap22NativeTests.cs:43)
+
+(Filename: Assets/Editor/UnityMap22NativeTests.cs Line: 43)
+
+MAP_NATIVE_TRANSITION 1 expanded=True selected=Lamp
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Map22NativeObserver:LateUpdate () (at Assets/Editor/UnityMap22NativeTests.cs:45)
+
+(Filename: Assets/Editor/UnityMap22NativeTests.cs Line: 45)
+
+TrimDiskCacheJob: Current cache size 776mb
+MAP_NATIVE_T 2 selected=Lamp
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Map22NativeObserver:Update () (at Assets/Editor/UnityMap22NativeTests.cs:43)
+
+(Filename: Assets/Editor/UnityMap22NativeTests.cs Line: 43)
+
+MAP_NATIVE_TRANSITION 2 expanded=False selected=Lamp
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Map22NativeObserver:LateUpdate () (at Assets/Editor/UnityMap22NativeTests.cs:45)
+
+(Filename: Assets/Editor/UnityMap22NativeTests.cs Line: 45)
+
+MAP_NATIVE_T 3 selected=Lamp
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Map22NativeObserver:Update () (at Assets/Editor/UnityMap22NativeTests.cs:43)
+
+(Filename: Assets/Editor/UnityMap22NativeTests.cs Line: 43)
+
+MAP_NATIVE_TRANSITION 3 expanded=True selected=Lamp
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Map22NativeObserver:LateUpdate () (at Assets/Editor/UnityMap22NativeTests.cs:45)
+
+(Filename: Assets/Editor/UnityMap22NativeTests.cs Line: 45)
+
+MAP_NATIVE_T 4 selected=Lamp
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Map22NativeObserver:Update () (at Assets/Editor/UnityMap22NativeTests.cs:43)
+
+(Filename: Assets/Editor/UnityMap22NativeTests.cs Line: 43)
+
+MAP_NATIVE_TRANSITION 4 expanded=False selected=Lamp
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Map22NativeObserver:LateUpdate () (at Assets/Editor/UnityMap22NativeTests.cs:45)
+
+(Filename: Assets/Editor/UnityMap22NativeTests.cs Line: 45)
+

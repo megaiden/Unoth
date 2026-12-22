@@ -1,0 +1,203 @@
+UNOTH — MAP 2.2 / ROBO DE OBJETOS — VERIFICACIÓN 2026-11-21
+
+ESTADO FINAL
+Informe finalizado y cambios guardados. Compilación final correcta: cero errores y
+cuatro advertencias existentes. No quedan defectos bloqueantes de código reproducidos
+en las pruebas ejecutadas. No se afirma cobertura de los escenarios pendientes.
+Se conservaron 77 comprobaciones locales y 37 comprobaciones de Photon real aprobadas;
+las cinco verificaciones adicionales de dimensiones elevan las aserciones a 119.
+No se repitieron las suites en este cierre: se revisaron sus logs y las capturas ya generadas.
+Por instrucción explícita del usuario, la interacción física T/Page Up en su propio
+Editor queda a su verificación manual. Se terminó el intento de automatizar foco,
+teclado y captura externa: no es una prueba aprobada ni un defecto de juego demostrado.
+El registro anterior Map22-Native-Input-First.log conserva cuatro pulsaciones T y cuatro
+transiciones con Lamp seleccionado; se identifica como evidencia histórica.
+
+ALCANCE DE ESTA CONTINUACIÓN
+Se preservaron las 13 zonas y 14 conexiones, la escena Orgate, los prefabs y todos
+los cambios existentes. No hubo commit, push, reset, reconstrucción del mapa ni arte nuevo.
+Los directorios temporales de la ejecución anterior habían desaparecido. Se reutilizaron
+las herramientas guardadas para preparar copias aisladas de la escena real y sus assets.
+Las pruebas colocan actores y provocan eventos controlados; no son una partida libre
+completa ni una prueba de dos personas con mandos físicos.
+
+CORRECCIÓN DE COFRES GLOBALES
+El flujo antiguo enumeraba ChestInteractable.ActiveChests, registro poblado por OnEnable
+y eliminado por OnDisable. Un cofre/jerarquía inactivo quedaba fuera antes del filtro de
+visibilidad. Además, CanShowMapMarker rechazaba posiciones sin RoomAt antes de aceptar
+los cofres, y showChests podía desactivar la capacidad del mapa de dungeon.
+La regla de exploración ya estaba separada en el checkpoint; no se inventó otro filtro
+por distancia. No se pudo recuperar la sesión exacta donde el usuario observó el fallo:
+los cuatro cofres de la escena de prueba actual estaban activos y cerrados inicialmente.
+
+Ahora DungeonChests enumera componentes reales en las raíces de la escena del jugador,
+incluyendo jerarquías inactivas, con caché de un segundo. No enumera prefabs del proyecto
+ni cofres de otras escenas. Usa la identidad real y el estado IsOpen actualizado por
+Photon; no revela contenidos ni crea marcadores duplicados.
+El mapa de dungeon muestra los cofres normales independientemente de showChests,
+exploración, escaneo o proximidad. Conserva el filtro de piso y la protección secreta.
+La misma proyección convierte las posiciones reales a iconos. Abrir un cofre retira
+su icono; reactivar su objeto no lo duplica. Sólo el dueño del Map físico tiene acceso.
+
+COFRES REALES INSPECCIONADOS
+(87.99, 2.00, 31.54): 2F, normal.
+(55.10, 4.00, -4.72): 2F, normal.
+(65.40, 1.99, 12.78): 2F, normal.
+(10.10, 0.00, -33.25): 1F, secreto sur.
+Esta escena no contiene un cofre normal cerrado en 1F: no se afirma haber probado un
+caso authored inexistente. La regla global es común a los pisos; el cofre secreto de
+1F se oculta antes de descubrirlo y aparece tras entrar legítimamente en la sala.
+La captura Unexplored-Treasures muestra los tres cofres de 2F con sus salas ocultas.
+La geometría superior de la sala de entrada ya descubierta puede verse: el conocimiento
+geométrico sigue siendo por zona, no una nueva visita separada por cada altura.
+
+FALLO PENDIENTE DE PASILLOS
+El test esperaba 1.1 segundos de tiempo de juego, mientras el descubrimiento se limita
+por Time.unscaledTime. Con captureFramerate, esa espera podía terminar antes del segundo
+real requerido. Se corrigió la espera de la prueba, no la velocidad del descubrimiento.
+La hipótesis de una plataforma superior sobre (-2,.5,7) se descartó al inspeccionar los
+datos: no hay superficie authored en ese punto. El cambio experimental de FloorAt se
+retiró; el código de clasificación de pisos del checkpoint quedó preservado.
+La prueba confirma ahora 1F y persistencia del pasillo en el objeto Map físico.
+
+T, CONTROLES E INVENTARIO (IMPLEMENTACIÓN CONSERVADA)
+La causa original de T era la ausencia de PlayerRadarAbility en el prefab real Naika.
+El router tenía la acción, pero faltaba el componente Update que la consumía. El prefab
+ya contiene exactamente uno, con sus referencias; DisallowMultipleComponent evita duplicación.
+T / Xbox View / PlayStation Share abre y cierra el mapa, incluso con Lamp seleccionado.
+Page Up / Page Down, RB / LB y botones 1F/2F cambian el piso.
+F / botón de espada configurado realiza el escaneo explícito con el mapa abierto.
+Abrir no escanea ni pausa Time.timeScale. Cerrar o perder el Map libera el bloqueo de movimiento.
+Los mandos usan Rewired center1 y bumpers; existe fallback de joystick. No hubo mando físico.
+
+MAPA CONSERVADO
+Sólo 1F y 2F, sin B1 inventado. Alturas reales 1.78/2/4 m pertenecen a plataformas
+superiores; el desnivel de -0.4 m permanece en 1F. Se conserva la geometría extraída de
+Orgate y sus 13 zonas. El piso del jugador se basa en el soporte físico y no en el sprite
+ni en el ápice del salto. Abrir selecciona su piso actual.
+Las salas y conexiones se dibujan según descubrimiento; éste viaja con el Map físico.
+El secreto sur y su acceso no se revelan por cofres, escaneo ni un enemigo que entra allí.
+Los enemigos detectados se siguen fuera del radio inicial; cambian de piso/posición en
+vivo, desaparecen al morir y una nueva vida de un objeto reutilizado tiene identidad nueva.
+No se transmite una posición adicional por frame para el mapa.
+Iconos: cofre dorado, calavera roja normal, naranja especial, demonio con cuernos para
+jefe, violeta/dorado para portador y cian para objeto. Jugador cian y aliado verde.
+Tamaño nominal 14 px, jugador 16 px. Se conserva la máscara y el CanvasRenderer correcto.
+Cinco mediciones del panel: aproximadamente 1459.20 x 820.80 sobre 1920 x 1080 (76%).
+No se cambió el Canvas general ni se añadió otro sistema de Canvas.
+
+ROBO, POTENCIACIÓN Y RECUPERACIÓN (IMPLEMENTACIÓN CONSERVADA)
+Muere el jugador: pierde UN objeto elegible aleatorio. Mochila y llaves se conservan.
+La fuente letal se propaga desde melee, proyectil y estados; el goblin arquero, no su
+proyectil, puede recibir el objeto. La autoridad Master transfiere su identidad física,
+lo quita del inventario y oculta el pickup mientras lo lleva el enemigo.
+El portador recibe una sola vez +35% de vida máxima y +20% de velocidad ordinaria.
+Se conserva el porcentaje de lesión incluyendo daño fraccional (3 HP -> 4.05 HP), sin
+apilar el bonus por varios objetos ni cambiar daño/cooldown de ataques.
+Pulso inicial de 0.65 s y aura persistente violeta/dorada independiente del SpriteRenderer.
+No sustituye sprites ni usa su tint como fuente del estado de portador.
+Muerte, destrucción inesperada o posición inaccesible del portador recuperan el objeto
+original, sin duplicación. Se conserva descubrimiento y seguimiento del Map.
+La colocación usa soporte real, huella, altura, espacio libre y ruta accesible; el borde
+inferior del renderer se coloca sobre el suelo. Se usa ancla segura/checkpoint si hace falta.
+No se borra el equipo si no puede obtenerse una colocación segura. El salto tiene protección
+adicional para no quedar atrapado tras un obstáculo que exige precisamente ese objeto.
+
+PRUEBAS ACTUALES
+Suite local UnityMap22Tests: 77 comprobaciones aprobadas, 0 fallos finales.
+Incluye iconos Image reales (no sólo elegibilidad), tres cofres lejanos, desactivar/reactivar
+un cofre real, sin duplicados, sin escaneo, secreto, pisos, pasillo, seguimiento, muerte,
+reutilización, robo Spider/proyectil Goblin, 35% exacto, no apilamiento, pulso/aura,
+recuperación y recogida, muerte ambiental, soporte de 2 m, portador inaccesible y Destroy.
+Abrir un cofre real deja exactamente dos iconos normales en 2F.
+Además: 5 comprobaciones compartidas de dimensiones renderizadas aprobadas.
+Photon real, dos procesos Unity: cliente A 17 y B 20 comprobaciones aprobadas (37 total).
+Total de esta ejecución final: 119 aserciones aprobadas (77 + 5 + 37), 0 fallidas.
+Dos intentos locales intermedios fallaron por la espera del pasillo; están resueltos.
+No se suman iteraciones repetidas a la cifra anterior.
+Regresiones anteriores conservadas, no reejecutadas innecesariamente: Bow/inventario 181;
+orientación del minimapa y serialización 37. Sus logs están en Tools/MapReview.
+Pendientes explícitos: entrada física/captura Game (verificación manual del usuario), mando
+físico y migración de MasterClient. No se cuentan como aprobados.
+
+PHOTON REAL
+Conexión de dos clientes a una sala privada; posesión exclusiva, descubrimiento y tracking;
+robo al dueño, pérdida inmediata de UI/inventario, aura y HP coherentes en ambos clientes;
+desconexión/reconexión del observador mientras el enemigo lleva el Map; reconstrucción
+mediante snapshots del portador, aura, descubrimiento e identidades de enemigos;
+muerte del portador, liberación única, rechazo del segundo release; recogida por RPC del
+segundo jugador, transferencia de conocimiento, tres cofres de 2F visibles sin visitarlos;
+cierre libera movimiento; muerte elimina tracking; desconexión del nuevo dueño devuelve
+el Map original conservando descubrimiento. Sin Map duplicado.
+La reconexión probada es la del cliente no-Master, con Master vivo. No demuestra migración
+de host ni recuperación tras caída de todos los clientes. Esos casos quedan sin verificar.
+
+UNITY / CONSOLA
+Compilación de producción: 0 errores, 4 advertencias existentes (dos camera, variable e,
+postRespawnPickupGrace). Suite local: 0 LogType.Error/Exception durante las comprobaciones.
+Photon: 0 excepciones Play Mode. No MissingComponentException ni nuevas excepciones UI.
+Los logs completos NO son totalmente limpios: avisos de scripts de cámaras de ejemplo
+en las copias aisladas, listeners de audio de actores de prueba, inicialización de licencia,
+y error al cerrar Photon por referencia TextMeshProUGUI ausente en la copia de Naika.
+Se corrigió PrepareCombatExpansionProject.py para incorporar las referencias de scripts
+TMP del PackageCache al remapeo. La ejecución nativa usa esa referencia; no se quitó el
+componente ni se modificó el prefab de producción para ocultar el aviso.
+El cierre Photon tras esa corrección de la infraestructura no se reejecutó. Sus 37
+aserciones habían terminado antes del aviso de cierre. No se afirma consola global limpia.
+
+REVISIÓN VISUAL
+Se revisaron las imágenes nuevas de Camera.Render de la escena real en Play Mode:
+Map22-Unexplored-Treasures.png: tres cofres dorados en 2F sin geometría de sus salas.
+Map22-Small-Icon-Review.png: minimapa, calaveras normal/especial/jefe/portador y objetos.
+Map22-Activation-Pulse.png: pulso inicial diferenciado.
+Map22-Empowered-Spider.png: sólo aura persistente, sprite reconocible, vida fraccional.
+Map22-Recovered-Map.png: objeto recuperable junto al enemigo muerto, aura retirada.
+Map22-Upper-Recovery.png: recuperación sobre terraza real de 2 m.
+Map22-Secret-Discovered.png: sala secreta descubierta; su cofre puede coincidir con la flecha.
+Map22-Upper-Treasury.png: piso 2F, jugador y tesoros a alturas correctas.
+Las capturas Camera.Render no se presentan como capturas abiertas mediante T real.
+La captura de Game abierta mediante T real queda como validación manual del usuario.
+Las capturas revisadas provienen de Unity Camera.Render en Play Mode, no de la herramienta externa.
+
+ARCHIVOS MODIFICADOS EN ESTA CONTINUACIÓN
+Producción:
+Assets/Scripts/DemoGameplay/Player/PlayerMapDisplay.cs
+Assets/Scripts/DemoGameplay/Player/PlayerMapDisplay.Dungeon.cs
+Pruebas:
+Tools/UnityMap22Tests.cs
+Tools/UnityMap22PhotonTests.cs
+Tools/UnityMap22NativeTests.cs
+Tools/UnityOrgateMapTests.cs
+Tools/PrepareCombatExpansionProject.py
+Informes, logs y capturas: Tools/MapReview/Map22*, Tools/MapReview/Map22/.
+No se editó un prefab ni Orgate.unity en esta continuación. El catálogo de archivos del
+checkpoint Map2.2/robo se adjunta en IMPLEMENTATION-FILES.txt; no confundirlo con cambios
+nuevos de esta sesión ni con todos los cambios anteriores ajenos del worktree.
+
+VERIFICACIONES MANUALES RESTANTES
+El usuario verificará T / Page Up en su propio Editor con Map recién adquirido y Lamp
+seleccionada: tres cofres de 2F antes de visitar sus salas, sin escaneo; cerrar devuelve
+movimiento. No requiere repetir las suites ni reconstruir el mapa.
+También sin verificar: mando físico y migración real de MasterClient.
+La reconexión del cliente no-Master sí está probada con transporte Photon real.
+No se cambió código de producción durante este cierre documental.
+
+EVIDENCIA Y TRAZABILIDAD
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\MapReview\Map22-PlayMode-Final.log
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\MapReview\Map22-Photon-A.log
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\MapReview\Map22-Photon-B.log
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\MapReview\Map22\Compilation-Final.log
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\MapReview\Map22\Saved-State-SHA256.txt
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\MapReview\Map22-Native-Input-First.log
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\MapReview\BowInventory-Regression.log
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\MapReview\BowMap-Regression.log
+
+CAPTURAS REVISADAS (rutas absolutas)
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\MapReview\Map22\Map22-Unexplored-Treasures.png
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\MapReview\Map22\Map22-Small-Icon-Review.png
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\MapReview\Map22\Map22-Activation-Pulse.png
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\MapReview\Map22\Map22-Empowered-Spider.png
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\MapReview\Map22\Map22-Recovered-Map.png
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\MapReview\Map22\Map22-Upper-Recovery.png
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\MapReview\Map22\Map22-Secret-Discovered.png
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\MapReview\Map22\Map22-Upper-Treasury.png

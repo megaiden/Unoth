@@ -1,0 +1,49 @@
+PASS: Real graphics device available
+PASS: Fade shader compiles on actual graphics device
+PASS: Silhouette shader compiles
+PASS: Actual Orgate wall shader inspected
+PASS: Visible player has no faded geometry
+PASS: Head torso feet detect obstructing section
+PASS: Original material intact outside camera scope
+PASS: Local camera uses deliberate material variant
+PASS: Target coverage is 30 percent
+PASS: Texture and tint preserved
+PASS: Collision and object activity unchanged
+PASS: Other camera restores opaque originals
+PASS: After render restores originals
+PASS: Actual gameplay camera render differs from opaque secondary camera
+PASS: Alternating camera order produces stable pixels and opaque secondary rendering
+PASS: Orthographic minimap unaffected after gameplay render
+PASS: Interrupted main render restored before minimap without post-render callback
+PASS: Multiple sections are detected
+PASS: Disable restores every overlapping occluder
+PASS: Nearby nonobstructing wall remains opaque
+PASS: Leaving occlusion restores and releases local materials
+PASS: 25 enter/exit cycles dispose local materials without accumulating instances
+PASS: Fade interpolates rather than snapping
+PASS: Rapid camera relocation clears old sections
+PASS: Disable restores an applied fade
+PASS: Combined mesh stays opaque and uses silhouette
+PASS: Silhouette submitted only to owning camera
+PASS: Other camera has no silhouette
+PASS: Silhouette command removed after camera
+PASS: Silhouette disappears when character becomes visible
+PASS: Trigger excluded
+PASS: Ground layer excluded
+PASS: Wall reentry restores fade capability
+PASS: Death clears wall presentation
+PASS: Respawn reacquires visibility target
+PASS: Disabled camera cleans materials
+PASS: Reenabled camera resumes detection
+PASS: Scene unload restores a live fade
+PASS: Destroying active camera restores scoped material overrides
+PASS: Replacement camera resumes fading after destruction
+PASS: Destroyed renderer releases material cache
+PASS: Replacement uses explicit player camera reference
+PASS: Remote player rejected even in a room
+PASS: Controller of an ownerless view is not treated as the local character
+PASS: Locally controlled player accepted without a MasterClient requirement
+PASS: Component has no RPCs or observed synchronization
+PASS: Scene unload clears presentation state
+PASS: Missing ownership reference never selects first player
+UNOTH_OCCLUSION_PASS 48

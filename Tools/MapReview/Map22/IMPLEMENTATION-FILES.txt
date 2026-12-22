@@ -1,0 +1,54 @@
+CATÁLOGO DEL CHECKPOINT MAP 2.2 / ROBO DE OBJETOS
+Estos archivos ya contenían la implementación al recuperar el checkpoint.
+No es una atribución de todos sus diffs a esta sesión. No incluye cambios ajenos.
+La última corrección de producción sólo tocó PlayerMapDisplay.cs y PlayerMapDisplay.Dungeon.cs.
+El cierre documental no modificó código, escenas ni prefabs.
+
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Resources\Maps\OrgateMap.json
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scenes\Multiplayer\Resources\Characters\Resources\Naika.prefab
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Radar\DungeonMapDefinition.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Radar\DungeonMapGraphic.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Player\PlayerMapDisplay.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Player\PlayerMapDisplay.Dungeon.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Player\GameplayInputRouter.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Player\PlayerRadarAbility.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Player\PlayerHealth.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Player\PlayerDeathRespawn.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Player\PlayerToolHolder.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Player\PlayerStatusController.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Player\EnemyHealthBarUI.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Combat\NetworkHealth.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Tools\ToolPickup.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Tools\ToolPickup.Map.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Tools\ToolPickup.Carrier.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Tools\ToolPickup.Tracking.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\World\ItemGroundPlacement.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Enemies\EnemyLootCarrier.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Enemies\EnemyAIController.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Enemies\EnemyProjectile.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Enemies\EnemyRangedAttack.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Enemies\CyclopsSmash.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Enemies\SpikesDemonCharge.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Enemies\WhiteSpiderAbilities.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Enemies\GoblinStaffHealer.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scenes\Multiplayer\Resources\Characters\Resources\Prefabs\Enemies\BattleShip_SpikesDemon.prefab
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scenes\Multiplayer\Resources\Characters\Resources\Prefabs\Enemies\Cyclops.prefab
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scenes\Multiplayer\Resources\Characters\Resources\Prefabs\Enemies\Goblin_Bow.prefab
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scenes\Multiplayer\Resources\Characters\Resources\Prefabs\Enemies\Goblin_Staff.prefab
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scenes\Multiplayer\Resources\Characters\Resources\Prefabs\Enemies\Goblin_Sword.prefab
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scenes\Multiplayer\Resources\Characters\Resources\Prefabs\Enemies\SpiderEnemy.prefab
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scenes\Multiplayer\Resources\Characters\Resources\Prefabs\Enemies\Spider_Brown.prefab
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scenes\Multiplayer\Resources\Characters\Resources\Prefabs\Enemies\Spider_Green.prefab
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scenes\Multiplayer\Resources\Characters\Resources\Prefabs\Enemies\Spider_Mother.prefab
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scenes\Multiplayer\Resources\Characters\Resources\Prefabs\Enemies\Spider_RedBlack.prefab
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scenes\Multiplayer\Resources\Characters\Resources\Prefabs\Enemies\Spider_White.prefab
+
+Los archivos nuevos de Unity conservan sus .meta correspondientes.
+Herramientas de implementación/verificación:
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\AuthorOrgateMap22Floors.py
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\UnityOrgateMapTests.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\UnityMap22Tests.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\UnityMap22NativeTests.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\UnityMap22PhotonTests.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\PrepareCombatExpansionProject.py
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\RunCombatExpansionChecks.ps1

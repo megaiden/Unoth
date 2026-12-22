@@ -1,0 +1,196 @@
+PASS: Real Naika references authored Orgate definition
+PASS: 13 stable zones, exactly one southern secret
+PASS: All 14 authored connections reference valid rooms
+PASS: No physical Map means no small or expanded map
+PASS: Actual Orgate Map pickup assigned through inventory authority
+PASS: Pickup grants small map only
+PASS: Carrier's actual room discovered on physical item
+PASS: Southern secret absent before discovery
+PASS: Hidden secret does not affect map framing
+PASS: Expand owned map
+MAP_CAPTURE_DIMENSIONS B-Expanded-Map 1459.20x820.80 on 1920x1080
+PASS: Rendered overlay dimensions: B-Expanded-Map
+MAP_CAPTURE_DIMENSIONS D-Secret-Hidden 1459.20x820.80 on 1920x1080
+PASS: Rendered overlay dimensions: D-Secret-Hidden
+PASS: Overlay height is 76 percent
+MAP_DIMENSIONS width=1459.199 camera=1920 panel=(x:-729.60, y:-410.40, width:1459.20, height:820.80) scale=(0.000353, 0.000353, 1.000000) canvas=(x:-674.62, y:-379.47, width:1349.24, height:758.95) cameraMatch=True
+PASS: Exactly one CanvasRenderer: Image
+PASS: Exactly one CanvasRenderer: Image (1)
+PASS: Exactly one CanvasRenderer: Image (2)
+PASS: Exactly one CanvasRenderer: Prompt1
+PASS: Exactly one CanvasRenderer: ActionPrompt
+PASS: Exactly one CanvasRenderer: Spacebar
+PASS: Exactly one CanvasRenderer: Prompt2
+PASS: Exactly one CanvasRenderer: ActionPrompt
+PASS: Exactly one CanvasRenderer: Spacebar
+PASS: Exactly one CanvasRenderer: Prompt3
+PASS: Exactly one CanvasRenderer: ActionPrompt
+PASS: Exactly one CanvasRenderer: Spacebar
+PASS: Exactly one CanvasRenderer: Prompt4
+PASS: Exactly one CanvasRenderer: ActionPrompt
+PASS: Exactly one CanvasRenderer: Spacebar
+PASS: Exactly one CanvasRenderer: Prompt5
+PASS: Exactly one CanvasRenderer: ActionPrompt
+PASS: Exactly one CanvasRenderer: Spacebar
+PASS: Exactly one CanvasRenderer: WorldActionPrompt
+PASS: Exactly one CanvasRenderer: ActionPrompt
+PASS: Exactly one CanvasRenderer: Spacebar
+PASS: Exactly one CanvasRenderer: AdventureNotification
+PASS: Exactly one CanvasRenderer: Message
+PASS: Exactly one CanvasRenderer: Border
+PASS: Exactly one CanvasRenderer: Minimap
+PASS: Exactly one CanvasRenderer: DungeonSmall
+PASS: Exactly one CanvasRenderer: MapHint
+PASS: Exactly one CanvasRenderer: DungeonMapExpanded
+PASS: Exactly one CanvasRenderer: Title
+PASS: Exactly one CanvasRenderer: Room
+PASS: Exactly one CanvasRenderer: DungeonPlan
+PASS: Exactly one CanvasRenderer: RadarMarker_Item
+PASS: Exactly one CanvasRenderer: RadarMarker_Item
+PASS: Exactly one CanvasRenderer: RadarMarker_Item
+PASS: Exactly one CanvasRenderer: RadarMarker_LocalPlayer
+PASS: Exactly one CanvasRenderer: Legend
+PASS: Exactly one CanvasRenderer: Close
+PASS: Overlay occupies 76 percent of existing canvas projection
+PASS: No extra Canvas created
+PASS: Map focuses local movement without pausing time
+PASS: Map blocks gameplay action Sword
+PASS: Map blocks gameplay action Jump
+PASS: Map blocks gameplay action Lamp
+PASS: Map blocks gameplay action Glove
+PASS: Map blocks gameplay action Bow
+PASS: Map blocks gameplay action DropSelected
+PASS: Map blocks gameplay action Interact
+PASS: Map blocks gameplay action PreviousSlot
+PASS: Map blocks held fire and inventory controls
+PASS: Map close remains available
+PASS: Map binding label KeyboardMouse = T
+PASS: Map binding label Xbox = View
+PASS: Map binding label PlayStation = Share
+PASS: Closing preserves independent stun lock
+PASS: Map lock removed without stale movement lock
+PASS: Reopen cycle 0
+PASS: Authority drop cycle 0
+PASS: Loss clears UI/focus cycle 0
+PASS: Re-pick physical map cycle 0
+PASS: Discovery survives cycle 0
+PASS: Reopen cycle 1
+PASS: Authority drop cycle 1
+PASS: Loss clears UI/focus cycle 1
+PASS: Re-pick physical map cycle 1
+PASS: Discovery survives cycle 1
+PASS: Reopen cycle 2
+PASS: Authority drop cycle 2
+PASS: Loss clears UI/focus cycle 2
+PASS: Re-pick physical map cycle 2
+PASS: Discovery survives cycle 2
+PASS: Reopen cycle 3
+PASS: Authority drop cycle 3
+PASS: Loss clears UI/focus cycle 3
+PASS: Re-pick physical map cycle 3
+PASS: Discovery survives cycle 3
+PASS: Reopen cycle 4
+PASS: Authority drop cycle 4
+PASS: Loss clears UI/focus cycle 4
+PASS: Re-pick physical map cycle 4
+PASS: Discovery survives cycle 4
+PASS: Reopen cycle 5
+PASS: Authority drop cycle 5
+PASS: Loss clears UI/focus cycle 5
+PASS: Re-pick physical map cycle 5
+PASS: Discovery survives cycle 5
+PASS: Reopen cycle 6
+PASS: Authority drop cycle 6
+PASS: Loss clears UI/focus cycle 6
+PASS: Re-pick physical map cycle 6
+PASS: Discovery survives cycle 6
+PASS: Reopen cycle 7
+PASS: Authority drop cycle 7
+PASS: Loss clears UI/focus cycle 7
+PASS: Re-pick physical map cycle 7
+PASS: Discovery survives cycle 7
+PASS: Reopen cycle 8
+PASS: Authority drop cycle 8
+PASS: Loss clears UI/focus cycle 8
+PASS: Re-pick physical map cycle 8
+PASS: Discovery survives cycle 8
+PASS: Reopen cycle 9
+PASS: Authority drop cycle 9
+PASS: Loss clears UI/focus cycle 9
+PASS: Re-pick physical map cycle 9
+PASS: Discovery survives cycle 9
+PASS: Reopen cycle 10
+PASS: Authority drop cycle 10
+PASS: Loss clears UI/focus cycle 10
+PASS: Re-pick physical map cycle 10
+PASS: Discovery survives cycle 10
+PASS: Reopen cycle 11
+PASS: Authority drop cycle 11
+PASS: Loss clears UI/focus cycle 11
+PASS: Re-pick physical map cycle 11
+PASS: Discovery survives cycle 11
+PASS: Reopen cycle 12
+PASS: Authority drop cycle 12
+PASS: Loss clears UI/focus cycle 12
+PASS: Re-pick physical map cycle 12
+PASS: Discovery survives cycle 12
+PASS: Reopen cycle 13
+PASS: Authority drop cycle 13
+PASS: Loss clears UI/focus cycle 13
+PASS: Re-pick physical map cycle 13
+PASS: Discovery survives cycle 13
+PASS: Reopen cycle 14
+PASS: Authority drop cycle 14
+PASS: Loss clears UI/focus cycle 14
+PASS: Re-pick physical map cycle 14
+PASS: Discovery survives cycle 14
+PASS: Reopen cycle 15
+PASS: Authority drop cycle 15
+PASS: Loss clears UI/focus cycle 15
+PASS: Re-pick physical map cycle 15
+PASS: Discovery survives cycle 15
+PASS: Reopen cycle 16
+PASS: Authority drop cycle 16
+PASS: Loss clears UI/focus cycle 16
+PASS: Re-pick physical map cycle 16
+PASS: Discovery survives cycle 16
+PASS: Reopen cycle 17
+PASS: Authority drop cycle 17
+PASS: Loss clears UI/focus cycle 17
+PASS: Re-pick physical map cycle 17
+PASS: Discovery survives cycle 17
+PASS: Reopen cycle 18
+PASS: Authority drop cycle 18
+PASS: Loss clears UI/focus cycle 18
+PASS: Re-pick physical map cycle 18
+PASS: Discovery survives cycle 18
+PASS: Reopen cycle 19
+PASS: Authority drop cycle 19
+PASS: Loss clears UI/focus cycle 19
+PASS: Re-pick physical map cycle 19
+PASS: Discovery survives cycle 19
+PASS: Distant room uses actual world coordinates
+PASS: Open in distant room
+PASS: Distant local arrow matches room world coordinates
+MAP_CAPTURE_DIMENSIONS C-Distant-Room 1459.21x820.80 on 1920x1080
+PASS: Rendered overlay dimensions: C-Distant-Room
+MAP_CAPTURE_DIMENSIONS C-Distant-1280 972.80x547.20 on 1280x720
+PASS: Rendered overlay dimensions: C-Distant-1280
+PASS: Walking secret approach does not discover treasury early
+PASS: Entering southern treasury legitimately discovers it
+PASS: Discovered secret included in framing
+PASS: Open discovered secret
+MAP_CAPTURE_DIMENSIONS E-Secret-Discovered 1459.19x820.80 on 1920x1080
+PASS: Rendered overlay dimensions: E-Secret-Discovered
+PASS: Discovered nearby secret chest receives marker
+PASS: Transfer: original owner drops Map
+PASS: Transfer: second player receives SAME physical Map
+PASS: Exclusive transfer access
+PASS: Transfer retains original discovery set
+PASS: New carrier can expand transferred Map
+MAP_CAPTURE_DIMENSIONS G-Transferred-Map-Offline 1459.21x820.81 on 1920x1080
+PASS: Rendered overlay dimensions: G-Transferred-Map-Offline
+PASS: Death immediately clears map presentation
+PASS: Death cleanup preserves death status
+PASS: Zero Play Mode exceptions / UI errors: 
+COMBAT_ORGATE_MAP_PASS 188
