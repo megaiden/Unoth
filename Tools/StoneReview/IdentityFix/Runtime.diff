@@ -1,0 +1,164 @@
+--- Before component
++++ After component
+@@ -2,15 +2,14 @@
+ using Photon.Realtime;
+ using UnityEngine;
+ using UnityEngine.Audio;
+-using Hashtable = ExitGames.Client.Photon.Hashtable;
+ 
+ namespace Unoth.DemoGameplay.Combat
+ {
+     // Opt-in structural target. Sword swing deduplication remains owned by PlayerSwordCombat.
+     [DisallowMultipleComponent]
++    [RequireComponent(typeof(PhotonView))]
+     public sealed class DestructibleStoneStructure : MonoBehaviourPunCallbacks, ISwordDamageable
+     {
+-        [SerializeField] private string structureId = "";
+         [Min(1)] [SerializeField] private int maxStructuralHealth = 4;
+         [Min(1)] [SerializeField] private int swordStructuralDamage = 1;
+         [Min(1)] [SerializeField] private int bossChargeDamage = 2;
+@@ -26,26 +25,25 @@
+         [Range(0,1)] [SerializeField] private float soundVolume = .7f;
+         [Min(.2f)] [SerializeField] private float debrisLifetime = 2.8f;
+         private int health, revision;
++        private bool initialized;
+         private Material[][] originalMaterials, damageMaterials;
+         private AudioSource audioSource;
+         private Bounds localBounds;
++        private Matrix4x4 crackProjection;
+         public int CurrentHealth => health;
+         public int DamageStage => health <= 0 ? 4 : Mathf.Clamp(Mathf.CeilToInt(4f * (maxStructuralHealth-health)/maxStructuralHealth),0,3);
+         public int PresentedImpactCount { get; private set; }
+         public bool IsDestroyed => health <= 0;
+-        public int DamageTargetId => GetInstanceID();
++        public int DamageTargetId => photonView.ViewID != 0 ? photonView.ViewID : GetInstanceID();
+         public Transform DamageTransform => transform;
+         public Object DamageDebugContext => this;
+         public string DamageDisplayName => name;
+-        private string StateKey => "stone:" + structureId;
+         private bool Authority => !PhotonNetwork.InRoom || PhotonNetwork.IsMasterClient;
+ 
+         private void Awake()
+         {
+             health = maxStructuralHealth;
+-            if (stoneRenderers == null || stoneRenderers.Length == 0) stoneRenderers = GetComponentsInChildren<MeshRenderer>(true);
+-            if (blockingColliders == null || blockingColliders.Length == 0) blockingColliders = GetComponentsInChildren<Collider>(true);
+-            if (lodGroup == null) lodGroup = GetComponent<LODGroup>();
++            RepairLocalReferences();
+             originalMaterials = new Material[stoneRenderers.Length][];
+             damageMaterials = new Material[stoneRenderers.Length][];
+             bool first = true;
+@@ -66,28 +64,53 @@
+             audioSource.playOnAwake=false; audioSource.spatialBlend=1; audioSource.rolloffMode=AudioRolloffMode.Logarithmic;
+             audioSource.minDistance=3; audioSource.maxDistance=28; audioSource.outputAudioMixerGroup=fxMixer;
+             audioSource.volume=soundVolume;
++            initialized=true;
+         }
+ 
+-        private void Start() { RestoreRoomState(); }
+-        public override void OnJoinedRoom() { RestoreRoomState(); }
+-        public override void OnMasterClientSwitched(Photon.Realtime.Player newMasterClient) { RestoreRoomState(); }
+-        private void RestoreRoomState()
++        private void OnValidate() { RepairLocalReferences(); }
++        private void RepairLocalReferences()
+         {
+-            if(PhotonNetwork.InRoom && PhotonNetwork.CurrentRoom.CustomProperties.TryGetValue(StateKey,out var state)) ApplySnapshot(state,false);
++            // Prefab Apply can clear references that previously pointed to scene-only objects.
++            // Rebind only invalid arrays, always to this instance's own hierarchy.
++            if(stoneRenderers==null || stoneRenderers.Length==0 || System.Array.Exists(stoneRenderers,r=>r==null || !r.transform.IsChildOf(transform)))
++                stoneRenderers=GetComponentsInChildren<MeshRenderer>(true);
++            if(blockingColliders==null || blockingColliders.Length==0 || System.Array.Exists(blockingColliders,c=>c==null || !c.transform.IsChildOf(transform)))
++                blockingColliders=GetComponentsInChildren<Collider>(true);
++            if(lodGroup==null || !lodGroup.transform.IsChildOf(transform))lodGroup=GetComponent<LODGroup>();
+         }
+-        public override void OnRoomPropertiesUpdate(Hashtable changed)
++        private void Start() { RequestCurrentState(); }
++        public override void OnEnable() { base.OnEnable(); if(initialized)RequestCurrentState(); }
++        public override void OnJoinedRoom() { RequestCurrentState(); }
++        private void RequestCurrentState()
+         {
+-            if(changed.TryGetValue(StateKey,out var state)) ApplySnapshot(state,true);
++            if(PhotonNetwork.InRoom && !PhotonNetwork.IsMasterClient && photonView.ViewID!=0)
++                photonView.RPC(nameof(RPC_RequestStoneState),RpcTarget.MasterClient);
+         }
+-        private void ApplySnapshot(object state,bool feedback)
++        public override void OnPlayerEnteredRoom(Photon.Realtime.Player player)
+         {
+-            var data=state as object[];
+-            if(data==null || data.Length!=6 || !(data[0] is int) || !(data[1] is int)) return;
+-            int nextRevision=(int)data[1];
+-            if(nextRevision<=revision)return;
+-            health=Mathf.Clamp((int)data[0],0,maxStructuralHealth); revision=nextRevision;
++            if(PhotonNetwork.IsMasterClient && photonView.ViewID!=0) SendSnapshot(player);
++        }
++        public override void OnMasterClientSwitched(Photon.Realtime.Player newMasterClient)
++        {
++            // Each peer already holds the last reliable state. The promoted master publishes it;
++            // snapshots are silent and cannot replay collapse/audio or reset surviving stones.
++            if(PhotonNetwork.IsMasterClient && photonView.ViewID!=0)
++                photonView.RPC(nameof(RPC_StoneState),RpcTarget.Others,health,revision,-1,Vector3.zero);
++        }
++        private void SendSnapshot(Photon.Realtime.Player player)
++        {
++            photonView.RPC(nameof(RPC_StoneState),player,health,revision,-1,Vector3.zero);
++        }
++        [PunRPC] private void RPC_RequestStoneState(PhotonMessageInfo info)
++        {
++            if(PhotonNetwork.IsMasterClient && info.Sender!=null)SendSnapshot(info.Sender);
++        }
++        [PunRPC] private void RPC_StoneState(int nextHealth,int nextRevision,int kind,Vector3 point,PhotonMessageInfo info)
++        {
++            if(info.Sender!=PhotonNetwork.MasterClient || nextRevision<=revision)return;
++            health=Mathf.Clamp(nextHealth,0,maxStructuralHealth);revision=nextRevision;
+             ApplyVisualState();
+-            if(feedback) PresentImpact((int)data[2],new Vector3((float)data[3],(float)data[4],(float)data[5]));
++            if(kind>=0)PresentImpact(kind,point);
+         }
+ 
+         public bool CanReceiveCharge(Collider contact) => enabled && !IsDestroyed && contact!=null && contact.enabled && !contact.isTrigger && System.Array.IndexOf(blockingColliders,contact)>=0;
+@@ -100,17 +123,17 @@
+         private void Damage(int amount,int kind,Vector3 point)
+         {
+             if(!Authority || !enabled || IsDestroyed || amount<=0) return;
+-            if(PhotonNetwork.InRoom && string.IsNullOrEmpty(structureId)) { Debug.LogError("Stone structure needs a unique scene ID.",this); return; }
++            if(PhotonNetwork.InRoom && photonView.ViewID==0) { Debug.LogError("Stone PhotonView has no scene identity. Save the scene with PUN enabled.",this); return; }
+             health=Mathf.Max(0,health-amount);revision++;
+             ApplyVisualState(); PresentImpact(kind,point);
+-            // Room-owned state survives the attacking actor/master leaving. No per-frame networking.
+-            if(PhotonNetwork.InRoom) PhotonNetwork.CurrentRoom.SetCustomProperties(new Hashtable {
+-                [StateKey]=new object[]{health,revision,kind,point.x,point.y,point.z}
+-            });
++            // One reliable message per damage event. Joining peers request a silent snapshot,
++            // so there is no buffered RPC history to grow or vanish with the old master.
++            if(PhotonNetwork.InRoom)photonView.RPC(nameof(RPC_StoneState),RpcTarget.Others,health,revision,kind,point);
+         }
+ 
+         private void ApplyVisualState()
+         {
++            crackProjection=transform.worldToLocalMatrix;
+             foreach(var c in blockingColliders) if(c!=null)c.enabled=!IsDestroyed;
+             if(lodGroup!=null)lodGroup.enabled=!IsDestroyed;
+             for(int i=0;i<stoneRenderers.Length;i++)
+@@ -132,11 +155,21 @@
+                 foreach(var material in damageMaterials[i])
+                 {
+                     material.SetFloat("_DamageStage",DamageStage);
+-                    material.SetMatrix("_StoneWorldToLocal",transform.worldToLocalMatrix);
++                    material.SetMatrix("_StoneWorldToLocal",crackProjection);
+                     material.SetVector("_StoneBoundsMin",localBounds.min);
+                     material.SetVector("_StoneBoundsSize",localBounds.size);
+                 }
+             }
++        }
++        private void LateUpdate()
++        {
++            // Keep the existing root-space cracks attached when an already damaged stone falls.
++            // This updates presentation only; no Rigidbody, collider or network operations.
++            if(IsDestroyed || DamageStage==0 || damageMaterials==null)return;
++            var matrix=transform.worldToLocalMatrix;if(matrix==crackProjection)return;
++            crackProjection=matrix;
++            foreach(var group in damageMaterials)if(group!=null)foreach(var material in group)
++                material.SetMatrix("_StoneWorldToLocal",matrix);
+         }
+         private void PresentImpact(int kind,Vector3 point)
+         {

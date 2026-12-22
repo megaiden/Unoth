@@ -1,0 +1,5 @@
+Only six existing scene instances changed: 41503000, 456811513, 541628795, 805743311, 1405343759, 1444298858
+Only source-prefab GUID and PUN-generated sceneViewId overrides differ.
+All Transform/Rigidbody/MeshCollider documents preserved in dedicated prefab: 9097891517772665973, 4161712083512159805, 4002099398362697912, 8106804630798310049, 4411314810577710354, 4523440136469013479
+Original shared prefab unchanged byte-for-byte; demo scenes/buildings untouched.
+Collision matrix all enabled; collision child now Damageable for sword query.
