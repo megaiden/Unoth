@@ -26,10 +26,15 @@ namespace Unoth.DemoGameplay.Combat
         public event Action<int, int> HealthChanged;
         public event Action<int> HitReceived;
         public event Action Died;
-        private int accumulatedHitDamage;
+        public event Action<float, float> BowHitReceived;
+        private float accumulatedHitDamage;
+        public float PendingHitDamage => accumulatedHitDamage;
+        public float EffectiveHealth => Mathf.Max(0,currentHealth-accumulatedHitDamage/Mathf.Max(1,hitsPerHealthPoint));
 
         public int CurrentHealth => currentHealth;
         public int MaxHealth => maxHealth;
+        private float carrierMaximum;
+        public float EffectiveMaxHealth => carrierMaximum>0?carrierMaximum:maxHealth;
         public bool IsDead => currentHealth <= 0;
         public bool IsDestroyed => IsDead;
         public int DamageTargetId =>
@@ -55,29 +60,44 @@ namespace Unoth.DemoGameplay.Combat
         {
             MasterApplyDamage(damage, false);
         }
+        // Preserve integer HP and existing hits-per-point mechanics. Sub-point
+        // ranged damage accumulates on the authority instead of rounding per arrow.
+        public void MasterTakeFractionalDamage(float damage) { MasterApplyDamage(damage,false); }
+
+        public bool MasterTakeBowDamage(float damage, float hitstun, float protection)
+        {
+            if (!MasterApplyDamage(damage, false, false)) return false;
+            if (!IsDead) BowHitReceived?.Invoke(hitstun, protection);
+            return true;
+        }
 
         public void MasterTakeWeakPointDamage(int damage)
         {
             MasterApplyDamage(damage, true);
         }
 
-        private void MasterApplyDamage(int damage, bool bypassDamageGate)
+        public void MasterKillFromFall()
         {
-            if (damage <= 0 || IsDead || (!damageable && !bypassDamageGate))
-                return;
+            // Reuse authoritative death/loot events, including armored enemies.
+            MasterApplyDamage((float)currentHealth * Mathf.Max(1, hitsPerHealthPoint), true, false);
+        }
+
+        private bool MasterApplyDamage(float damage, bool bypassDamageGate, bool normalReaction = true)
+        {
+            if (float.IsNaN(damage) || float.IsInfinity(damage) || damage <= 0 || IsDead || (!damageable && !bypassDamageGate))
+                return false;
 
             if (PhotonNetwork.InRoom && !PhotonNetwork.IsMasterClient)
-                return;
+                return false;
 
             bool wasAlive = !IsDead;
-            HitReceived?.Invoke(damage);
+            if (normalReaction) HitReceived?.Invoke(Mathf.CeilToInt(damage)); // Existing event is hit feedback, not HP mutation.
             accumulatedHitDamage += damage;
-            int healthDamage = accumulatedHitDamage / Mathf.Max(1, hitsPerHealthPoint);
-            accumulatedHitDamage %= Mathf.Max(1, hitsPerHealthPoint);
-            if (healthDamage <= 0)
-                return;
+            int healthDamage = Mathf.FloorToInt((accumulatedHitDamage+.000001f) / Mathf.Max(1, hitsPerHealthPoint));
+            accumulatedHitDamage = Mathf.Max(0,accumulatedHitDamage-healthDamage*Mathf.Max(1,hitsPerHealthPoint));
 
             currentHealth = Mathf.Max(0, currentHealth - healthDamage);
+            if (IsDead) accumulatedHitDamage=0;
             ApplyState(wasAlive && IsDead);
 
             if (damageAudioSource != null && damageTakenSound != null)
@@ -93,6 +113,7 @@ namespace Unoth.DemoGameplay.Combat
                 $"Damage={damage}, Health={currentHealth}/{maxHealth}.",
                 this
             );
+            return true;
         }
 
         [PunRPC]
@@ -112,21 +133,24 @@ namespace Unoth.DemoGameplay.Combat
             if (PhotonNetwork.InRoom && !PhotonNetwork.IsMasterClient)
                 return;
 
-            currentHealth = maxHealth;
+            currentHealth = Mathf.CeilToInt(EffectiveMaxHealth);
+            accumulatedHitDamage=(currentHealth-EffectiveMaxHealth)*Mathf.Max(1,hitsPerHealthPoint);
             ApplyState(false);
         }
 
         public int MasterHeal(int amount)
         {
-            if (amount <= 0 || IsDead || currentHealth >= maxHealth)
+            if (amount <= 0 || IsDead || EffectiveHealth>=EffectiveMaxHealth)
                 return 0;
             if (PhotonNetwork.InRoom && !PhotonNetwork.IsMasterClient)
                 return 0;
 
-            int previous = currentHealth;
-            currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
+            float previous = EffectiveHealth;
+            float healed = Mathf.Min(EffectiveMaxHealth, previous + amount);
+            currentHealth = Mathf.CeilToInt(healed);
+            accumulatedHitDamage = (currentHealth-healed)*Mathf.Max(1,hitsPerHealthPoint);
             ApplyState(false);
-            return currentHealth - previous;
+            return Mathf.CeilToInt(healed - previous);
         }
 
         public void MasterSetDamageable(bool value)
@@ -139,9 +163,21 @@ namespace Unoth.DemoGameplay.Combat
         public void ConfigureRuntime(int maximum, int requiredHitsPerPoint = 1)
         {
             maxHealth = Mathf.Max(1, maximum);
+            carrierMaximum=0;
             hitsPerHealthPoint = Mathf.Max(1, requiredHitsPerPoint);
             currentHealth = maxHealth;
             accumulatedHitDamage = 0;
+            ApplyState(false);
+        }
+
+        public void SetCarrierMaximum(float maximum)
+        {
+            maximum=Mathf.Max(1,maximum);if(Mathf.Approximately(maximum,EffectiveMaxHealth))return;
+            float ratio=EffectiveHealth/Mathf.Max(1,EffectiveMaxHealth);carrierMaximum=maximum;maxHealth=Mathf.CeilToInt(maximum);
+            if(!PhotonNetwork.InRoom||PhotonNetwork.IsMasterClient){
+                float value=ratio*maximum;currentHealth=Mathf.CeilToInt(value);
+                accumulatedHitDamage=(currentHealth-value)*Mathf.Max(1,hitsPerHealthPoint);
+            }
             ApplyState(false);
         }
 
@@ -150,10 +186,12 @@ namespace Unoth.DemoGameplay.Combat
             if (stream.IsWriting)
             {
                 stream.SendNext(currentHealth);
+                stream.SendNext(accumulatedHitDamage);
             }
             else
             {
                 currentHealth = (int)stream.ReceiveNext();
+                accumulatedHitDamage = (float)stream.ReceiveNext();
                 ApplyState(false);
             }
         }

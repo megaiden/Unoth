@@ -1,3 +1,4 @@
+﻿using System.Collections;
 using System.Collections.Generic;
 using Photon.Pun;
 using UnityEngine;
@@ -6,7 +7,7 @@ using Unoth.DemoGameplay.Player;
 
 namespace Unoth.DemoGameplay.Tools
 {
-    public class ToolPickup : MonoBehaviourPun
+    public partial class ToolPickup : MonoBehaviourPunCallbacks
     {
         [Header("Item")]
         [SerializeField] private ToolType toolType = ToolType.None;
@@ -14,6 +15,47 @@ namespace Unoth.DemoGameplay.Tools
         [Header("World Representation")]
         [SerializeField] private GameObject worldVisualRoot;
         [SerializeField] private Collider pickupCollider;
+        [Header("Shared local / authority pickup eligibility")]
+        [Min(.1f)] [SerializeField] private float maximumPickupDistance = 1.5f;
+        [Min(.1f)] [SerializeField] private float maximumVerticalDifference = 1.25f;
+        [SerializeField] private LayerMask pickupObstructionLayers = ~0;
+
+        public bool CanPickup(PlayerToolHolder holder)
+        {
+            if (holder != null && holder.GetComponent<PlayerMapDisplay>()?.IsExpanded == true) return false;
+            if(holder==null||!IsAvailable||isEmerging||!holder.CanEquipFromPickup(toolType,PickupId))return false;
+            var hp=holder.GetComponent<PlayerHealth>();if(hp!=null&&hp.IsDead)return false;
+            int identity=PhotonNetwork.InRoom ? holder.photonView.OwnerActorNr : holder.GetInstanceID();
+            if(identity==blockedActorNumber&&GetNetworkTime()<blockedUntilNetworkTime)return false;
+            var body=holder.GetComponent<Behaviors.PlayerActionsBehaviour>();
+            Vector3 position=body!=null&&body.Body!=null?body.Body.position:holder.transform.position;
+            Vector3 delta=transform.position-position;
+            if(new Vector2(delta.x,delta.z).sqrMagnitude>maximumPickupDistance*maximumPickupDistance+.000001f || Mathf.Abs(delta.y)>maximumVerticalDifference)return false;
+            Vector3 origin=body!=null&&body.BodyCollider!=null?body.BodyCollider.bounds.center:position;
+            Vector3 ray=transform.position-origin;
+            foreach(var hit in Physics.RaycastAll(origin,ray.normalized,ray.magnitude,pickupObstructionLayers,QueryTriggerInteraction.Ignore))
+                if(!hit.collider.transform.IsChildOf(holder.transform)&&!hit.collider.transform.IsChildOf(transform)&&hit.collider.GetComponentInParent<PlayerHealth>()==null)return false;
+            return true;
+        }
+        private bool TrySafeDropPosition(PlayerToolHolder holder,Vector3 requested,out Vector3 result)
+        {
+            var body=holder.GetComponent<Behaviors.PlayerActionsBehaviour>();
+            Vector3 origin=body!=null&&body.BodyCollider!=null?body.BodyCollider.bounds.center:holder.transform.position;
+            Vector3 offset=requested-origin;
+            if(float.IsNaN(offset.sqrMagnitude)||float.IsInfinity(offset.sqrMagnitude))offset=Vector3.zero;
+            offset=Vector3.ClampMagnitude(offset,2f);
+            float distance=offset.magnitude;
+            foreach(var hit in Physics.SphereCastAll(origin,.25f,offset.normalized,distance,pickupObstructionLayers,QueryTriggerInteraction.Ignore))
+                if(!hit.collider.transform.IsChildOf(holder.transform)&&!hit.collider.transform.IsChildOf(transform)&&hit.collider.GetComponentInParent<PlayerHealth>()==null)
+                    distance=Mathf.Min(distance,Mathf.Max(0,hit.distance-.1f));
+            Vector3 clipped=origin+offset.normalized*distance;
+            Vector3 anchor=holder.GetComponent<PlayerDeathRespawn>()?.SafeRecoveryPosition??holder.transform.position;
+            Vector3 checkpoint=holder.GetComponent<PlayerDeathRespawn>()?.CheckpointPosition??originalSpawnPosition;
+            if(World.ItemGroundPlacement.TryResolve(clipped,anchor,out var surface)||World.ItemGroundPlacement.TryResolve(checkpoint,checkpoint,out surface)||World.ItemGroundPlacement.TryResolve(originalSpawnPosition,originalSpawnPosition,out surface)){
+                result=GroundedItemPosition(surface);return true;
+            }
+            result=Vector3.zero;return false;
+        }
 
         [Header("State")]
         [SerializeField] private bool isTaken;
@@ -34,6 +76,14 @@ namespace Unoth.DemoGameplay.Tools
 
         private static readonly Dictionary<int, ToolPickup> OfflineRegistry =
             new Dictionary<int, ToolPickup>();
+        private static readonly HashSet<ToolPickup> ActivePickupSet =
+            new HashSet<ToolPickup>();
+
+        public static IEnumerable<ToolPickup> ActivePickups => ActivePickupSet;
+
+        private Coroutine emergenceRoutine;
+        private bool isEmerging;
+        private Vector3 originalLocalScale;
 
         public ToolType ToolType => toolType;
         public bool IsTaken => isTaken;
@@ -47,6 +97,7 @@ namespace Unoth.DemoGameplay.Tools
         private void Awake()
         {
             originalSpawnPosition = transform.position;
+            originalLocalScale = transform.localScale;
 
             if (pickupCollider == null)
                 pickupCollider = GetComponent<Collider>();
@@ -56,21 +107,133 @@ namespace Unoth.DemoGameplay.Tools
             RegisterOfflineIdentity();
         }
 
+        public override void OnEnable()
+        {
+            base.OnEnable();
+            ActivePickupSet.Add(this);
+        }
+
+        public override void OnDisable()
+        {
+            base.OnDisable();
+            ActivePickupSet.Remove(this);
+            if (emergenceRoutine != null)
+            {
+                StopCoroutine(emergenceRoutine);
+                emergenceRoutine = null;
+            }
+            isEmerging = false;
+            if (pickupCollider != null && IsAvailable)
+                pickupCollider.enabled = true;
+        }
+
         private void Start()
         {
             ApplyWorldState();
             RegisterOfflineIdentity();
         }
 
+        public override void OnMasterClientSwitched(Photon.Realtime.Player newMasterClient)
+        {
+            if(PhotonNetwork.IsMasterClient){BroadcastCurrentWorldState();nextCarrierCheck=0;}
+        }
+
         private void OnDestroy()
         {
+            ActivePickupSet.Remove(this);
             int id = -Mathf.Abs(GetInstanceID());
             if (OfflineRegistry.TryGetValue(id, out ToolPickup pickup) && pickup == this)
                 OfflineRegistry.Remove(id);
         }
 
+        /// <summary>
+        /// Plays a local visual emergence for a newly spawned chest reward.
+        /// The authoritative pickup remains at its final world position in its
+        /// network state; every connected client animates the same short reveal.
+        /// </summary>
+        public void MasterPlayChestEmergence(Vector3 startPosition, float duration)
+        {
+            if (PhotonNetwork.InRoom && !PhotonNetwork.IsMasterClient)
+                return;
+
+            if (PhotonNetwork.InRoom && photonView != null && photonView.ViewID != 0)
+            {
+                photonView.RPC(
+                    nameof(RPC_PlayChestEmergence),
+                    RpcTarget.All,
+                    startPosition.x,
+                    startPosition.y,
+                    startPosition.z,
+                    Mathf.Max(0.1f, duration)
+                );
+            }
+            else
+            {
+                BeginChestEmergence(startPosition, Mathf.Max(0.1f, duration));
+            }
+        }
+
+        [PunRPC]
+        private void RPC_PlayChestEmergence(
+            float startX,
+            float startY,
+            float startZ,
+            float duration
+        )
+        {
+            BeginChestEmergence(
+                new Vector3(startX, startY, startZ),
+                Mathf.Max(0.1f, duration)
+            );
+        }
+
+        private void BeginChestEmergence(Vector3 startPosition, float duration)
+        {
+            if (emergenceRoutine != null)
+                StopCoroutine(emergenceRoutine);
+
+            emergenceRoutine = StartCoroutine(
+                ChestEmergenceRoutine(startPosition, transform.position, duration)
+            );
+        }
+
+        private IEnumerator ChestEmergenceRoutine(
+            Vector3 startPosition,
+            Vector3 finalPosition,
+            float duration
+        )
+        {
+            isEmerging = true;
+            ApplyWorldState();
+            transform.position = startPosition;
+            transform.localScale = originalLocalScale * 0.82f;
+
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.Clamp01(elapsed / duration);
+                float eased = t * t * (3f - 2f * t);
+                transform.position = Vector3.Lerp(startPosition, finalPosition, eased);
+                transform.localScale = Vector3.Lerp(
+                    originalLocalScale * 0.82f,
+                    originalLocalScale,
+                    eased
+                );
+                yield return null;
+            }
+
+            transform.position = finalPosition;
+            transform.localScale = originalLocalScale;
+            isEmerging = false;
+            emergenceRoutine = null;
+            ApplyWorldState();
+        }
+
         private void Update()
         {
+            TickCarrier();
+            CleanupEnemyTracking();
             if (
                 !returnToSpawnIfHolderDisconnects ||
                 !PhotonNetwork.InRoom ||
@@ -122,21 +285,8 @@ namespace Unoth.DemoGameplay.Tools
             )
                 return;
 
-            int localActorNumber =
-                PhotonNetwork.InRoom && PhotonNetwork.LocalPlayer != null
-                    ? PhotonNetwork.LocalPlayer.ActorNumber
-                    : -1;
-
-            if (
-                localActorNumber == blockedActorNumber &&
-                GetNetworkTime() < blockedUntilNetworkTime
-            )
-            {
-                return;
-            }
-
             PlayerToolHolder holder = other.GetComponentInParent<PlayerToolHolder>();
-            if (holder == null || !holder.CanEquipFromPickup(toolType, PickupId))
+            if (!CanPickup(holder))
                 return;
 
             nextLocalRequestTime = Time.time + localRequestCooldown;
@@ -253,11 +403,11 @@ namespace Unoth.DemoGameplay.Tools
                 return;
             }
 
-            if (!holder.MasterClearFromPickup(slotIndex, PickupId))
+            if (!TrySafeDropPosition(holder,new Vector3(x,y,z),out var grounded) || !holder.MasterClearFromPickup(slotIndex, PickupId))
                 return;
 
             CompleteWorldDrop(
-                new Vector3(x, y, z),
+                grounded,
                 messageInfo.Sender.ActorNumber,
                 repickDelay
             );
@@ -278,6 +428,7 @@ namespace Unoth.DemoGameplay.Tools
 
             if (
                 holder.GetPickupViewIdAtSlot(slotIndex) != PickupId ||
+                !TrySafeDropPosition(holder,dropPosition,out var grounded) ||
                 !holder.MasterClearFromPickup(slotIndex, PickupId)
             )
             {
@@ -287,8 +438,8 @@ namespace Unoth.DemoGameplay.Tools
             int actorNumber =
                 PhotonNetwork.InRoom && holder.photonView != null
                     ? holder.photonView.OwnerActorNr
-                    : -1;
-            CompleteWorldDrop(dropPosition, actorNumber, repickDelay);
+                    : holder.GetInstanceID();
+            CompleteWorldDrop(grounded, actorNumber, repickDelay);
         }
 
         private void CompleteDropOffline(
@@ -302,13 +453,14 @@ namespace Unoth.DemoGameplay.Tools
                 !isTaken ||
                 holder == null ||
                 holder.GetPickupViewIdAtSlot(slotIndex) != PickupId ||
+                !TrySafeDropPosition(holder,dropPosition,out var grounded) ||
                 !holder.MasterClearFromPickup(slotIndex, PickupId)
             )
             {
                 return;
             }
 
-            CompleteWorldDrop(dropPosition, -1, repickDelay);
+            CompleteWorldDrop(grounded, holder.GetInstanceID(), repickDelay);
         }
 
         private void CompleteWorldDrop(
@@ -341,6 +493,7 @@ namespace Unoth.DemoGameplay.Tools
         )
         {
             isTaken = taken;
+            if(!taken){carrierId=0;offlineCarrier=null;}
             isConsumed = consumed;
             transform.position = new Vector3(x, y, z);
             blockedActorNumber = blockedActor;
@@ -368,6 +521,9 @@ namespace Unoth.DemoGameplay.Tools
                 blockedUntilNetworkTime,
                 holderActorNumber
             );
+            BroadcastMapDiscovery();
+            BroadcastCarrierState();
+            BroadcastEnemyTracking();
         }
 
         private void ApplyWorldState()
@@ -401,7 +557,7 @@ namespace Unoth.DemoGameplay.Tools
             }
 
             if (pickupCollider != null)
-                pickupCollider.enabled = visible;
+                pickupCollider.enabled = visible && !isEmerging;
         }
 
         private static float GetNetworkTime()
@@ -426,7 +582,7 @@ namespace Unoth.DemoGameplay.Tools
             int holderActor = -1
         )
         {
-            if (holder == null || !IsAvailable)
+            if (!CanPickup(holder))
                 return false;
             if (PhotonNetwork.InRoom && !PhotonNetwork.IsMasterClient)
                 return false;
@@ -457,6 +613,7 @@ namespace Unoth.DemoGameplay.Tools
                 return;
 
             transform.position = worldPosition;
+            carrierId=0;offlineCarrier=null;
             isTaken = false;
             holderActorNumber = -1;
             blockedActorNumber = -1;

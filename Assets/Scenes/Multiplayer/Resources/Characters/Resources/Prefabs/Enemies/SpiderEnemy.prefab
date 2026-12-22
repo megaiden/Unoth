@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8200000000000000001}
+  - component: {fileID: 8991000000000000030}
   - component: {fileID: 8200000000000000002}
   - component: {fileID: 8200000000000000003}
   - component: {fileID: 8200000000000000004}
@@ -39,6 +40,20 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8991000000000000030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8200000000000000000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 354a034a6eab4db890d4ba1a081f3dad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bonusMaxHealth: 0.35
+  bonusSpeed: 0.2
 --- !u!54 &8200000000000000002
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -135,19 +150,31 @@ MonoBehaviour:
   detectionRadius: 6
   loseTargetDistance: 8
   loseSightDelay: 1.4
+  maxChaseDistanceFromHome: 8
   chaseSpeed: 2.1
   lineOfSightObstructions:
     serializedVersion: 2
     m_Bits: 18432
+  lockToGroundPlane: 1
+  groundSupportMask:
+    serializedVersion: 2
+    m_Bits: 8193
+  groundProbeHeight: 1.25
+  groundProbeDistance: 2.5
+  groundHeightTolerance: 0.35
   attackRange: 1.05
   attackCooldown: 1.25
   attackImpactDelay: 0.32
   attackRecovery: 0.62
   attackDamage: 1
+  bowHitstunMultiplier: 1
+  resistBowDuringAttack: 0
   enemyRigidbody: {fileID: 8200000000000000002}
   networkHealth: {fileID: 8200000000000000005}
   animator: {fileID: 0}
   spriteAnimator: {fileID: 8200000000000000013}
+  proceduralAnimator: {fileID: 0}
+  frameAnimator: {fileID: 0}
   behaviorProfile: {fileID: 2120624357121095194}
   reactionAudioSource: {fileID: 742586033437164620}
   hurtShriek: {fileID: 8300000, guid: bb8af5011f02b004db2f268f5c9dc8d6, type: 3}
@@ -170,7 +197,10 @@ MonoBehaviour:
   fleeAtLowHealth: 1
   fleeHealthFraction: 0.3
   fleeDuration: 1.8
-  fleeSpeed: 2.6
+  fleeSpeed: 1.2
+  fireAvoidSpeed: 1.25
+  fireCommitment: 0.7
+  fireExitMargin: 0.65
   fleeDistance: 4
   fleeRepathInterval: 0.35
   hurtPause: 0.22
@@ -328,7 +358,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 6f0731f966ee2784e8888c829bad2883, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

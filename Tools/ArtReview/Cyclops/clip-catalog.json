@@ -1,0 +1,139 @@
+{
+    "entries": [
+        {
+            "action": "Idle",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/Cyclops/Animation/Cyclops_Idle_Down.anim",
+            "clipGuid": "54e635888660a9f4794838f919a22e8d",
+            "spriteGuid": "9549e628dea385148827f21ebb40f1e3",
+            "spriteId": 208720325,
+            "frames": 3
+        },
+        {
+            "action": "Idle",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/Cyclops/Animation/Cyclops_Idle_Up.anim",
+            "clipGuid": "8ebc2f0e5d9d71e419837d4d64c7b96a",
+            "spriteGuid": "9549e628dea385148827f21ebb40f1e3",
+            "spriteId": -589192763,
+            "frames": 3
+        },
+        {
+            "action": "Idle",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/Cyclops/Animation/Cyclops_Idle_Left.anim",
+            "clipGuid": "ef3212e5e7ee0644eb526b74c9723b87",
+            "spriteGuid": "9549e628dea385148827f21ebb40f1e3",
+            "spriteId": -556462264,
+            "frames": 3
+        },
+        {
+            "action": "Walk",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/Cyclops/Animation/Cyclops_Walk_Down.anim",
+            "clipGuid": "488831f17748df8438b33a815c5ca033",
+            "spriteGuid": "65331fa9cf0a53e47909be13a672a511",
+            "spriteId": -249076272,
+            "frames": 6
+        },
+        {
+            "action": "Walk",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/Cyclops/Animation/Cyclops_Walk_Up.anim",
+            "clipGuid": "dcefd231ebe947c408c0df4e542ef257",
+            "spriteGuid": "65331fa9cf0a53e47909be13a672a511",
+            "spriteId": 2097451171,
+            "frames": 6
+        },
+        {
+            "action": "Walk",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/Cyclops/Animation/Cyclops_Walk_Left.anim",
+            "clipGuid": "b3b13349dd737554e9f2676027730577",
+            "spriteGuid": "65331fa9cf0a53e47909be13a672a511",
+            "spriteId": -1520540944,
+            "frames": 6
+        },
+        {
+            "action": "Attack",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/Cyclops/Animation/Cyclops_Attack_Down.anim",
+            "clipGuid": "5f5bd55aceb89e74ca52a1e35d6fd4da",
+            "spriteGuid": "808093326b7f5604d9d7186fff0eeeda",
+            "spriteId": 1615637921,
+            "frames": 6
+        },
+        {
+            "action": "Attack",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/Cyclops/Animation/Cyclops_Attack_Up.anim",
+            "clipGuid": "5f57370dcecaa4541988ca03e1c2ef22",
+            "spriteGuid": "808093326b7f5604d9d7186fff0eeeda",
+            "spriteId": 406803903,
+            "frames": 6
+        },
+        {
+            "action": "Attack",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/Cyclops/Animation/Cyclops_Attack_Left.anim",
+            "clipGuid": "c2608e690ceb68b428b2b222a58798cd",
+            "spriteGuid": "808093326b7f5604d9d7186fff0eeeda",
+            "spriteId": 1691134958,
+            "frames": 6
+        },
+        {
+            "action": "Hurt",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/Cyclops/Animation/Cyclops_Hurt_Down.anim",
+            "clipGuid": "f84d5029251e58d43bb39d5647a23bf2",
+            "spriteGuid": "b3ecfacc680fd6242b86956b595e219d",
+            "spriteId": 1294764750,
+            "frames": 3
+        },
+        {
+            "action": "Hurt",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/Cyclops/Animation/Cyclops_Hurt_Up.anim",
+            "clipGuid": "7fcd9792296cc8647920c9e1447372d1",
+            "spriteGuid": "b3ecfacc680fd6242b86956b595e219d",
+            "spriteId": 1464130505,
+            "frames": 3
+        },
+        {
+            "action": "Hurt",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/Cyclops/Animation/Cyclops_Hurt_Left.anim",
+            "clipGuid": "9dab317731fb6f0428479c12e4bd684e",
+            "spriteGuid": "b3ecfacc680fd6242b86956b595e219d",
+            "spriteId": 789279693,
+            "frames": 3
+        },
+        {
+            "action": "Death",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/Cyclops/Animation/Cyclops_Death_Down.anim",
+            "clipGuid": "61a419b3756cbae4e979c93eff4e6bf0",
+            "spriteGuid": "94648be053f26584dada052fd58395a6",
+            "spriteId": 959121588,
+            "frames": 5
+        },
+        {
+            "action": "Death",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/Cyclops/Animation/Cyclops_Death_Up.anim",
+            "clipGuid": "9ef9e1d2ff7615446b46eb8f4b5f3194",
+            "spriteGuid": "94648be053f26584dada052fd58395a6",
+            "spriteId": -2079808256,
+            "frames": 5
+        },
+        {
+            "action": "Death",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/Cyclops/Animation/Cyclops_Death_Left.anim",
+            "clipGuid": "94163633f3e480a45b1fb9a288647b4f",
+            "spriteGuid": "94648be053f26584dada052fd58395a6",
+            "spriteId": -241269186,
+            "frames": 5
+        }
+    ]
+}

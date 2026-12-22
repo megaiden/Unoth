@@ -1,0 +1,64 @@
+Actual prefab has 15 assigned directional clips and renderer
+Legacy procedural component removed only from Cyclops
+Idle Down clip assigned
+Cyclops_Idle_Down changes sprites only
+Cyclops_Idle_Down has distinct authored sprite references
+Cyclops_Idle_Down loop setting
+Idle Left clip assigned
+Cyclops_Idle_Left changes sprites only
+Cyclops_Idle_Left has distinct authored sprite references
+Cyclops_Idle_Left loop setting
+Idle Up clip assigned
+Cyclops_Idle_Up changes sprites only
+Cyclops_Idle_Up has distinct authored sprite references
+Cyclops_Idle_Up loop setting
+Walk Down clip assigned
+Cyclops_Walk_Down changes sprites only
+Cyclops_Walk_Down has distinct authored sprite references
+Cyclops_Walk_Down loop setting
+Walk Left clip assigned
+Cyclops_Walk_Left changes sprites only
+Cyclops_Walk_Left has distinct authored sprite references
+Cyclops_Walk_Left loop setting
+Walk Up clip assigned
+Cyclops_Walk_Up changes sprites only
+Cyclops_Walk_Up has distinct authored sprite references
+Cyclops_Walk_Up loop setting
+Attack Down clip assigned
+Cyclops_Attack_Down changes sprites only
+Cyclops_Attack_Down has distinct authored sprite references
+Cyclops_Attack_Down loop setting
+Attack Left clip assigned
+Cyclops_Attack_Left changes sprites only
+Cyclops_Attack_Left has distinct authored sprite references
+Cyclops_Attack_Left loop setting
+Attack Up clip assigned
+Cyclops_Attack_Up changes sprites only
+Cyclops_Attack_Up has distinct authored sprite references
+Cyclops_Attack_Up loop setting
+Hurt Down clip assigned
+Cyclops_Hurt_Down changes sprites only
+Cyclops_Hurt_Down has distinct authored sprite references
+Cyclops_Hurt_Down loop setting
+Hurt Left clip assigned
+Cyclops_Hurt_Left changes sprites only
+Cyclops_Hurt_Left has distinct authored sprite references
+Cyclops_Hurt_Left loop setting
+Hurt Up clip assigned
+Cyclops_Hurt_Up changes sprites only
+Cyclops_Hurt_Up has distinct authored sprite references
+Cyclops_Hurt_Up loop setting
+Death Down clip assigned
+Cyclops_Death_Down changes sprites only
+Cyclops_Death_Down has distinct authored sprite references
+Cyclops_Death_Down loop setting
+Death Left clip assigned
+Cyclops_Death_Left changes sprites only
+Cyclops_Death_Left has distinct authored sprite references
+Cyclops_Death_Left loop setting
+Death Up clip assigned
+Cyclops_Death_Up changes sprites only
+Cyclops_Death_Up has distinct authored sprite references
+Cyclops_Death_Up loop setting
+Run reuses Walk
+Right reuses Left

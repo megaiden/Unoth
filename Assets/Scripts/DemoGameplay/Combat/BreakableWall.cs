@@ -83,9 +83,10 @@ namespace Unoth.DemoGameplay.Combat
 
             if (PhotonNetwork.InRoom && photonView != null && photonView.ViewID != 0)
             {
+                PhotonNetwork.RemoveBufferedRPCs(photonView.ViewID, nameof(RPC_SetCurrentHealth));
                 photonView.RPC(
                     nameof(RPC_SetCurrentHealth),
-                    RpcTarget.Others,
+                    RpcTarget.OthersBuffered,
                     currentHealth
                 );
 
@@ -114,9 +115,10 @@ namespace Unoth.DemoGameplay.Combat
 
             if (PhotonNetwork.InRoom && photonView != null && photonView.ViewID != 0)
             {
+                PhotonNetwork.RemoveBufferedRPCs(photonView.ViewID, nameof(RPC_SetCurrentHealth));
                 photonView.RPC(
                     nameof(RPC_SetCurrentHealth),
-                    RpcTarget.Others,
+                    RpcTarget.OthersBuffered,
                     currentHealth
                 );
             }

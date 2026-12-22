@@ -16,18 +16,79 @@ namespace Unoth.DemoGameplay.Enemies
         [Min(0f)] [SerializeField] private float statusDuration;
         [SerializeField] private LayerMask impactLayers = 18432;
         [SerializeField] private int sourceViewId;
+        private EnemyAIController offlineSource;
+        public EnemyAIController DamageSource => sourceViewId>0?PhotonView.Find(sourceViewId)?.GetComponent<EnemyAIController>():offlineSource;
 
         private Vector3 direction;
         private Vector3 synchronizedPosition;
         private double expiresAt;
 
+        private Transform arrowVisual;
+        private SpriteRenderer arrowRenderer;
+        private Camera localCamera;
+        private bool isArrow;
+        private bool isIce;
+        private bool isWeb;
+        private SphereCollider projectileCollider;
+        private bool UsesSweep => isArrow || isIce || isWeb;
+        private readonly Collider[] initialOverlaps = new Collider[32];
+        private bool arrowImpacted;
+        private readonly RaycastHit[] arrowSweepHits = new RaycastHit[32];
+
         private bool HasAuthority => !PhotonNetwork.InRoom || PhotonNetwork.IsMasterClient;
 
         private void Awake()
         {
-            GetComponent<SphereCollider>().isTrigger = true;
+            projectileCollider = GetComponent<SphereCollider>();
+            projectileCollider.isTrigger = true;
             synchronizedPosition = transform.position;
+            isArrow = gameObject.name.StartsWith("ArrowProjectile", System.StringComparison.Ordinal);
+            isIce = gameObject.name.StartsWith("IceProjectile", System.StringComparison.Ordinal);
+            isWeb = gameObject.name.StartsWith("WebProjectile", System.StringComparison.Ordinal);
+            if (UsesSweep)
+                ConfigureArrowVisual();
         }
+
+        private void ConfigureArrowVisual()
+        {
+            // The prefab owns the sprite, material and uniform world scale.
+            // Retain the fallback for legacy room instances of the old prefab.
+            Sprite sprite = Resources.Load<Sprite>(isWeb ? "EnemyProjectiles/WebProjectile" : isIce ? "EnemyProjectiles/IceProjectile" : "EnemyProjectiles/ArrowProjectile");
+            if (sprite == null) return;
+            arrowVisual = transform.Find("Visual");
+            if (arrowVisual == null) return;
+            MeshRenderer oldMesh = arrowVisual.GetComponent<MeshRenderer>();
+            if (oldMesh != null) oldMesh.enabled = false;
+            arrowRenderer = arrowVisual.GetComponent<SpriteRenderer>();
+            if (arrowRenderer == null)
+                arrowRenderer = arrowVisual.gameObject.AddComponent<SpriteRenderer>();
+            arrowRenderer.sprite = sprite;
+            arrowRenderer.color = Color.white;
+            arrowRenderer.sortingOrder = 16;
+        }
+
+        private void LateUpdate()
+        {
+            if (arrowRenderer == null || arrowVisual == null) return;
+            localCamera = PlayerTargetRegistry.LocalGameplayCamera;
+            // Editor/isolated scenes without a player may provide a main camera.
+            if (localCamera == null && !PhotonNetwork.InRoom) localCamera = Camera.main;
+            if (localCamera == null) return;
+            Vector3 travel = direction.sqrMagnitude > 0.001f ? direction : transform.forward;
+            Vector3 start = localCamera.WorldToScreenPoint(transform.position);
+            Vector3 end = localCamera.WorldToScreenPoint(transform.position + travel);
+            Vector2 projected = new Vector2(end.x - start.x, end.y - start.y);
+            // Exact camera-axis flight has no screen direction: retain the last
+            // angle, rather than snapping or shrinking the artwork to an edge.
+            float angle = projected.sqrMagnitude > .0001f
+                ? Mathf.Atan2(projected.y, projected.x) * Mathf.Rad2Deg : lastScreenAngle;
+            lastScreenAngle = angle;
+            // The PNG arrow points toward local +X. Billboard only the visual;
+            // the collider and authoritative trajectory are unchanged.
+            arrowVisual.rotation = localCamera.transform.rotation * Quaternion.Euler(0f, 0f, angle);
+        }
+
+        private float lastScreenAngle;
 
         private void Start()
         {
@@ -35,10 +96,11 @@ namespace Unoth.DemoGameplay.Enemies
         }
 
         public void MasterLaunch(Vector3 launchDirection, int hitDamage,
-            PlayerStatusType hitStatus, float hitStatusDuration, float hitAreaRadius = 0f)
+            PlayerStatusType hitStatus, float hitStatusDuration, float hitAreaRadius = 0f, EnemyAIController source = null)
         {
             if (!HasAuthority)
                 return;
+            offlineSource=source;
             direction = launchDirection.sqrMagnitude > 0.001f
                 ? launchDirection.normalized
                 : transform.forward;
@@ -76,7 +138,38 @@ namespace Unoth.DemoGameplay.Enemies
                 return;
             }
 
-            transform.position += direction * speed * Time.deltaTime;
+            Vector3 step = direction * speed * Time.deltaTime;
+            if (UsesSweep && !arrowImpacted && step.sqrMagnitude > 0f)
+            {
+                float radius = projectileCollider.radius * Mathf.Max(transform.lossyScale.x,transform.lossyScale.y,transform.lossyScale.z);
+                if (isWeb)
+                {
+                    // Sphere casts omit initial overlaps. A close-range web must
+                    // still hit a wall/player once, rather than emerge behind it.
+                    int overlaps = Physics.OverlapSphereNonAlloc(transform.position, radius, initialOverlaps, ~0, QueryTriggerInteraction.Collide);
+                    for (int i = 0; i < overlaps; i++)
+                        if (IsImpactCandidate(initialOverlaps[i])) { OnTriggerEnter(initialOverlaps[i]); if (arrowImpacted) return; }
+                }
+                int count = Physics.SphereCastNonAlloc(transform.position, radius, step.normalized,
+                    arrowSweepHits, step.magnitude, ~0, QueryTriggerInteraction.Collide);
+                Collider nearest = null; float distance = float.MaxValue;
+                for (int i=0;i<count;i++)
+                {
+                    Collider hit = arrowSweepHits[i].collider;
+                    if (!IsImpactCandidate(hit)) continue;
+                    bool playerHit = hit.GetComponentInParent<PlayerHealth>() != null;
+                    bool environment = !hit.isTrigger && ((impactLayers.value | 1) & (1 << hit.gameObject.layer)) != 0;
+                    if ((playerHit || environment) && arrowSweepHits[i].distance < distance)
+                    { nearest = hit; distance = arrowSweepHits[i].distance; }
+                }
+                if (nearest != null)
+                {
+                    transform.position += step.normalized * distance;
+                    OnTriggerEnter(nearest);
+                    if (arrowImpacted) return;
+                }
+            }
+            transform.position += step;
             double now = PhotonNetwork.InRoom ? PhotonNetwork.Time : Time.timeAsDouble;
             if (now >= expiresAt)
                 DestroyAuthoritatively();
@@ -86,15 +179,24 @@ namespace Unoth.DemoGameplay.Enemies
         {
             if (!HasAuthority)
                 return;
+            if (UsesSweep && arrowImpacted) return;
+            if (isWeb && !IsImpactCandidate(other)) return;
             PlayerHealth player = other.GetComponentInParent<PlayerHealth>();
             if (player == null)
             {
-                if ((impactLayers.value & (1 << other.gameObject.layer)) != 0)
+                int environmentMask = UsesSweep ? impactLayers.value | 1 : impactLayers.value;
+                if ((!UsesSweep || !other.isTrigger) && (environmentMask & (1 << other.gameObject.layer)) != 0)
+                {
+                    if (UsesSweep) arrowImpacted = true;
+                    ShowWebImpact();
                     DestroyAuthoritatively();
+                }
                 return;
             }
             if (player.IsDead)
                 return;
+            if (UsesSweep) arrowImpacted = true;
+            ShowWebImpact();
 
             if (areaRadius > 0f)
             {
@@ -114,11 +216,28 @@ namespace Unoth.DemoGameplay.Enemies
 
         private void Apply(PlayerHealth player)
         {
-            if (damage > 0)
-                player.MasterTakeDamage(damage);
-            if (statusDuration > 0f)
-                player.GetComponent<PlayerStatusController>()?.MasterApply(status, statusDuration);
+            bool accepted = damage <= 0 || player.MasterTakeDamage(damage,DamageSource);
+            if (statusDuration > 0f && (!isIce || accepted))
+                player.GetComponent<PlayerStatusController>()?.MasterApply(status, statusDuration,DamageSource);
         }
+
+        private bool IsImpactCandidate(Collider other)
+        {
+            if (other == null || other.transform == transform || other.transform.IsChildOf(transform)) return false;
+            if (isWeb && DamageSource != null && other.transform.IsChildOf(DamageSource.transform)) return false;
+            PlayerHealth player = other.GetComponentInParent<PlayerHealth>();
+            return player != null && !player.IsDead || !other.isTrigger && ((impactLayers.value | 1) & (1 << other.gameObject.layer)) != 0;
+        }
+
+        private void ShowWebImpact()
+        {
+            if (!isWeb) return;
+            if (PhotonNetwork.InRoom && photonView.ViewID != 0)
+                photonView.RPC(nameof(RPC_WebImpact), RpcTarget.All, transform.position);
+            else RPC_WebImpact(transform.position);
+        }
+
+        [PunRPC] private void RPC_WebImpact(Vector3 position) => WebImpactPresentation.Spawn(position);
 
         private void DestroyAuthoritatively()
         {

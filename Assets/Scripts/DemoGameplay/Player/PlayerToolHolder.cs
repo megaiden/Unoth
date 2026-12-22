@@ -68,6 +68,7 @@ namespace Unoth.DemoGameplay.Player
         public int CurrentPickupViewId => GetPickupViewIdAtSlot(selectedSlotIndex);
         public bool HasTool => ItemCount > 0;
         public GameplayInputRouter InputRouter => inputRouter;
+        public Transform HeldLamp => heldLampObject != null ? heldLampObject.transform : null;
 
         public int ItemCount
         {
@@ -123,6 +124,8 @@ namespace Unoth.DemoGameplay.Player
                 gameObject.AddComponent<PlayerNotificationUI>();
             if (GetComponent<PlayerHealth>() == null)
                 gameObject.AddComponent<PlayerHealth>();
+            if (GetComponent<EnemyHealthBarUI>() == null)
+                gameObject.AddComponent<EnemyHealthBarUI>();
             if (GetComponent<PlayerStatusController>() == null)
                 gameObject.AddComponent<PlayerStatusController>();
             if (GetComponent<PlayerDeathRespawn>() == null)
@@ -160,6 +163,8 @@ namespace Unoth.DemoGameplay.Player
         {
             if (!IsLocalPlayer)
                 return;
+
+            if (GetComponent<PlayerMapDisplay>()?.IsExpanded == true) return;
 
             // Inventory selection and dropping must not depend on the movement
             // lock. A jump/attack lock could otherwise leave Q and the slot
@@ -246,6 +251,7 @@ namespace Unoth.DemoGameplay.Player
 
         public bool TrySelectSlot(int slotIndex)
         {
+            if (!IsLocalPlayer) return false;
             RecalculateCapacity();
 
             if (slotIndex < 0 || slotIndex >= CurrentCapacity)
@@ -403,6 +409,70 @@ namespace Unoth.DemoGameplay.Player
             return true;
         }
 
+        /// <summary>
+        /// Drops exactly one randomly selected eligible carried item at death.
+        /// Backpack and DungeonKey are protected so capacity and progression state
+        /// cannot be invalidated by a death drop.
+        /// </summary>
+        public bool MasterDropOneRandomAt(Vector3 deathPosition, float repickDelay = 1.5f, Unoth.DemoGameplay.Enemies.EnemyAIController killer = null)
+        {
+            if (PhotonNetwork.InRoom && !PhotonNetwork.IsMasterClient)
+                return false;
+
+            EnsureArrays();
+            var eligibleSlots = new System.Collections.Generic.List<int>();
+            for (int i = 0; i < MaximumSlots; i++)
+            {
+                ToolType type = items[i];
+                if (type == ToolType.None || type == ToolType.Backpack || type == ToolType.DungeonKey)
+                    continue;
+                int id = pickupViewIds[i];
+                if (id == 0 || id == -1)
+                    continue;
+                ToolPickup pickup = ToolPickup.FindById(id);
+                if (pickup == null || !pickup.IsTaken || pickup.IsConsumed)
+                    continue;
+                eligibleSlots.Add(i);
+            }
+
+            if (eligibleSlots.Count == 0)
+                return false;
+
+            int slotIndex = eligibleSlots[UnityEngine.Random.Range(0, eligibleSlots.Count)];
+            int pickupId = pickupViewIds[slotIndex];
+            ToolPickup selectedPickup = ToolPickup.FindById(pickupId);
+            if (selectedPickup == null)
+                return false;
+            if(killer!=null&&selectedPickup.MasterSteal(this,slotIndex,killer.GetComponent<Unoth.DemoGameplay.Enemies.EnemyLootCarrier>()))return true;
+
+            Vector3 direction = GetDropDirection();
+            if (direction.sqrMagnitude < 0.001f)
+                direction = transform.forward;
+            Vector3 dropPosition = deathPosition + direction.normalized * 0.8f + Vector3.up * dropHeightOffset;
+            RaycastHit[] groundHits = Physics.RaycastAll(
+                deathPosition + direction.normalized * 0.8f + Vector3.up * 1.5f,
+                Vector3.down, 4f, Physics.AllLayers, QueryTriggerInteraction.Ignore);
+            float nearestGround = float.MaxValue;
+            for (int i = 0; i < groundHits.Length; i++)
+            {
+                Collider candidate = groundHits[i].collider;
+                if (candidate == null || candidate.transform == transform || candidate.transform.IsChildOf(transform))
+                    continue;
+                if (groundHits[i].point.y > deathPosition.y + 0.35f)
+                    continue;
+                if (groundHits[i].distance < nearestGround)
+                {
+                    nearestGround = groundHits[i].distance;
+                    dropPosition.y = groundHits[i].point.y + dropHeightOffset;
+                }
+            }
+            selectedPickup.MasterForceDrop(this, slotIndex, dropPosition, repickDelay);
+            RecalculateCapacity();
+            CorrectSelectedSlot();
+            RefreshLocalUI();
+            return true;
+        }
+
         public int MasterDropAllAt(Vector3 deathPosition, float repickDelay = 0.8f)
         {
             if (PhotonNetwork.InRoom && !PhotonNetwork.IsMasterClient)
@@ -477,8 +547,9 @@ namespace Unoth.DemoGameplay.Player
         }
 
         [PunRPC]
-        private void RPC_SetSelectedSlot(int slotIndex)
+        private void RPC_SetSelectedSlot(int slotIndex, PhotonMessageInfo info)
         {
+            if (info.Sender != photonView.Owner) return;
             RecalculateCapacity();
 
             if (slotIndex < 0 || slotIndex >= CurrentCapacity)
@@ -598,13 +669,26 @@ namespace Unoth.DemoGameplay.Player
 
             ToolType previousType = items[slotIndex];
             int previousPickupId = pickupViewIds[slotIndex];
+            int previousSelectedPickup = CurrentPickupViewId;
             items[slotIndex] = toolType;
             pickupViewIds[slotIndex] = toolType == ToolType.None ? -1 : pickupViewId;
 
-            if (toolType != ToolType.None && CurrentTool == ToolType.None)
+            InventoryItemInfo acquired = InventoryItemCatalog.Get(toolType);
+            bool newlyAcquired = toolType != ToolType.None &&
+                (previousType != toolType || previousPickupId != pickupViewId);
+            bool actionablePickup = acquired != null &&
+                (acquired.ActionKind == InventoryActionKind.Direct ||
+                 acquired.ActionKind == InventoryActionKind.Consumable ||
+                 (acquired.ActionKind == InventoryActionKind.Contextual && acquired.GameplayAction != GameplayAction.Interact));
+            // A collected usable item becomes the selected item on every replica.
+            // Otherwise dropping Lamp selects a neighbour, and recollecting it
+            // leaves R disabled until an unrelated selection/inventory operation.
+            if (toolType != ToolType.None && (CurrentTool == ToolType.None || (newlyAcquired && actionablePickup)))
                 selectedSlotIndex = slotIndex;
 
             CorrectSelectedSlot();
+            if (previousSelectedPickup != CurrentPickupViewId)
+                GetComponent<PlayerActionPresentation>()?.OnEquipmentIdentityChanged();
             UpdateEquippedItemVisuals();
             RefreshLocalUI();
             InventoryChanged?.Invoke();
@@ -628,7 +712,10 @@ namespace Unoth.DemoGameplay.Player
 
         private void SetSelectedSlotLocally(int slotIndex)
         {
+            int previousPickup = CurrentPickupViewId;
             selectedSlotIndex = Mathf.Clamp(slotIndex, 0, Mathf.Max(0, CurrentCapacity - 1));
+            if (previousPickup != CurrentPickupViewId)
+                GetComponent<PlayerActionPresentation>()?.OnEquipmentIdentityChanged();
             UpdateEquippedItemVisuals();
             RefreshLocalUI();
             InventoryChanged?.Invoke();
@@ -680,6 +767,7 @@ namespace Unoth.DemoGameplay.Player
             if (toolUI == null || !IsLocalPlayer)
                 return;
 
+            toolUI.BindOwner(this);
             toolUI.SetInventory(items, CurrentCapacity, selectedSlotIndex);
         }
 
@@ -693,8 +781,10 @@ namespace Unoth.DemoGameplay.Player
 
         private void UpdateEquippedItemVisuals()
         {
-            // Every carried item stays enabled. Slot selection is only used by
-            // the HUD and to choose which item Q will drop.
+            GetComponent<PlayerActionPresentation>()?.OnSelectedItemChanged(CurrentTool);
+            // Glove's dedicated held action depends on possession, not selection.
+            if (!HasToolType(ToolType.Glove))
+                movementController?.ReleaseGrip();
             SetObjectActive(heldLampObject, HasToolType(ToolType.Lamp));
             if (heldLampObject != null)
             {
@@ -703,7 +793,7 @@ namespace Unoth.DemoGameplay.Player
                     heldFire.SetGameplayActive(HasToolType(ToolType.Lamp));
             }
             SetObjectActive(heldJumpObject, HasToolType(ToolType.Jump));
-            SetObjectActive(heldGloveObject, HasToolType(ToolType.Glove));
+            SetObjectActive(heldGloveObject, CurrentTool == ToolType.Glove);
             SetObjectActive(heldRadarObject, HasToolType(ToolType.Radar));
 
             // SwordWorldVisual is no longer the sword presentation. The character's
@@ -711,7 +801,7 @@ namespace Unoth.DemoGameplay.Player
             // legacy reference supported but never display it. It can safely be left null.
             SetObjectActive(heldSwordObject, false);
 
-            SetObjectActive(heldBowObject, HasToolType(ToolType.Bow));
+            SetObjectActive(heldBowObject, false); // Bow is part of the authored character frames.
 
             // This method already runs whenever inventory/selected slot changes, including
             // replicated selection changes, so the Animator follows the same equipment
@@ -720,7 +810,7 @@ namespace Unoth.DemoGameplay.Player
             {
                 playerAnimator.SetBool(
                     swordEquippedParameterHash,
-                    HasToolType(ToolType.Sword)
+                    HasToolType(ToolType.Sword) && CurrentTool != ToolType.Bow
                 );
             }
         }

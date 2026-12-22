@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Photon.Pun;
 using UnityEngine;
 
@@ -10,15 +10,17 @@ namespace Unoth.DemoGameplay.Player
     {
         [Min(1)] [SerializeField] private int maxHealth = 5;
         [SerializeField] private int currentHealth = 5;
-        [Min(0f)] [SerializeField] private float damageInvulnerability = 0.7f;
+        [Min(0f)] [SerializeField] private float damageInvulnerability = 1.1f;
 
         public event Action<int, int> HealthChanged;
         public event Action Died;
+        public event Action<int> DamageReceived;
 
         public int CurrentHealth => currentHealth;
         public int MaxHealth => maxHealth;
         public bool IsDead => currentHealth <= 0;
         public bool IsFullHealth => currentHealth >= maxHealth;
+        public float DamageInvulnerabilityDuration => damageInvulnerability;
 
         private double nextAllowedDamageTime;
         private PlayerHealthUI healthUI;
@@ -33,6 +35,9 @@ namespace Unoth.DemoGameplay.Player
             if (healthUI == null)
                 healthUI = gameObject.AddComponent<PlayerHealthUI>();
 
+            if (GetComponent<PlayerDamageFeedback>() == null)
+                gameObject.AddComponent<PlayerDamageFeedback>();
+
             ApplyState(false);
         }
 
@@ -46,7 +51,8 @@ namespace Unoth.DemoGameplay.Player
             PlayerTargetRegistry.Unregister(this);
         }
 
-        public bool MasterTakeDamage(int damage)
+        public Unoth.DemoGameplay.Enemies.EnemyAIController LethalEnemy {get;private set;}
+        public bool MasterTakeDamage(int damage, Unoth.DemoGameplay.Enemies.EnemyAIController source = null)
         {
             if (damage <= 0 || IsDead)
                 return false;
@@ -60,9 +66,20 @@ namespace Unoth.DemoGameplay.Player
             nextAllowedDamageTime = now + damageInvulnerability;
             int previous = currentHealth;
             currentHealth = Mathf.Max(0, currentHealth - damage);
+            int appliedDamage = previous - currentHealth;
+            LethalEnemy=IsDead?source:null;
             ApplyState(previous > 0 && IsDead);
             BroadcastState();
-            return currentHealth != previous;
+
+            if (appliedDamage > 0)
+            {
+                if (PhotonNetwork.InRoom && photonView.ViewID != 0)
+                    photonView.RPC(nameof(RPC_PlayDamageReaction), RpcTarget.All, appliedDamage);
+                else
+                    DamageReceived?.Invoke(appliedDamage);
+            }
+
+            return appliedDamage > 0;
         }
 
         public int MasterHeal(int amount)
@@ -85,10 +102,18 @@ namespace Unoth.DemoGameplay.Player
                 return;
 
             currentHealth = maxHealth;
+            LethalEnemy=null;
             double now = PhotonNetwork.InRoom ? PhotonNetwork.Time : Time.timeAsDouble;
             nextAllowedDamageTime = now + Mathf.Max(0f, invulnerabilitySeconds);
             ApplyState(false);
             BroadcastState();
+        }
+
+        [PunRPC]
+        private void RPC_PlayDamageReaction(int appliedDamage)
+        {
+            if (appliedDamage > 0)
+                DamageReceived?.Invoke(appliedDamage);
         }
 
         [PunRPC]

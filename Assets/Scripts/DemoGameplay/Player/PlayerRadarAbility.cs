@@ -6,10 +6,11 @@ using Unoth.DemoGameplay.Radar;
 
 namespace Unoth.DemoGameplay.Player
 {
+    [DisallowMultipleComponent]
     public class PlayerRadarAbility : MonoBehaviourPun
     {
         [Header("Input")]
-        [SerializeField] private KeyCode scanKey = KeyCode.R;
+        [SerializeField] private KeyCode scanKey = KeyCode.T;
 
         [Header("Scan")]
         [Min(0.5f)]
@@ -40,6 +41,8 @@ namespace Unoth.DemoGameplay.Player
         private Collider[] overlapBuffer;
         private float nextLocalScanTime;
         private double nextMasterScanTime;
+        public bool IsCooldownReady => Time.time >= nextLocalScanTime;
+        public float DetectionRadius => scanRadius;
 
         private bool IsLocalOwner =>
             !PhotonNetwork.InRoom || photonView.IsMine;
@@ -68,15 +71,21 @@ namespace Unoth.DemoGameplay.Player
                 return;
 
             bool pressed = inputRouter != null
-                ? inputRouter.WasPressed(GameplayAction.Radar)
+                ? inputRouter.TryConsumePress(GameplayAction.Radar)
                 : Input.GetKeyDown(scanKey);
 
             if (pressed)
-                TryScan();
+            {
+                var map = GetComponent<PlayerMapDisplay>();
+                if (map != null && map.DungeonDefinition != null) map.ToggleExpandedMap();
+                else TryScan();
+            }
         }
 
         public bool TryScan()
         {
+            if(GetComponent<PlayerMapDisplay>()?.DungeonDefinition!=null)return false;
+            if (GetComponent<PlayerStatusController>()?.BlocksActions == true) return false;
             if (!IsLocalOwner)
                 return false;
 
@@ -96,6 +105,7 @@ namespace Unoth.DemoGameplay.Player
                 return false;
             }
 
+            if (inputRouter != null && !inputRouter.TryPrepareAction(GameplayAction.Radar)) return false;
             nextLocalScanTime = Time.time + scanCooldown;
 
             if (PhotonNetwork.InRoom &&

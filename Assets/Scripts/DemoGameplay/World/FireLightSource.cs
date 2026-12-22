@@ -42,14 +42,14 @@ namespace Unoth.DemoGameplay.World
             coneForward = forwardReference;
         }
 
-        public bool Illuminates(Vector3 worldPosition)
+        public bool Illuminates(Vector3 worldPosition, float exitMargin = 0f)
         {
             if (!GameplayActive)
                 return false;
 
             Vector3 offset = worldPosition - transform.position;
             float distance = offset.magnitude;
-            if (distance > gameplayRadius)
+            if (distance > gameplayRadius + exitMargin)
                 return false;
 
             if (coneAngle < 359f)
@@ -61,7 +61,7 @@ namespace Unoth.DemoGameplay.World
                 Vector3 flatOffset = offset;
                 flatOffset.y = 0f;
                 if (flatOffset.sqrMagnitude > 0.001f &&
-                    Vector3.Angle(forward, flatOffset) > coneAngle * 0.5f)
+                    Vector3.Angle(forward, flatOffset) > coneAngle * 0.5f + (exitMargin > 0f ? 12f : 0f))
                 {
                     return false;
                 }

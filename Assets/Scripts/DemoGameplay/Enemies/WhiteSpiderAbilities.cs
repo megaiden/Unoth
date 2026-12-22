@@ -43,7 +43,7 @@ namespace Unoth.DemoGameplay.Enemies
                 {
                     if (player != null && !player.IsDead &&
                         Vector3.Distance(destination, player.transform.position) <= aoeRadius)
-                        player.MasterTakeDamage(aoeDamage);
+                        player.MasterTakeDamage(aoeDamage,GetComponent<EnemyAIController>());
                 }
             }
             double now = PhotonNetwork.InRoom ? PhotonNetwork.Time : Time.timeAsDouble;
@@ -60,6 +60,8 @@ namespace Unoth.DemoGameplay.Enemies
             {
                 Vector2 ring = Random.insideUnitCircle.normalized * Random.Range(1.5f, 2.8f);
                 Vector3 candidate = targetPosition + new Vector3(ring.x, 0f, ring.y);
+                if (ai != null && !ai.TryGetGroundDestination(candidate, out candidate))
+                    continue;
                 Vector3 bottom = candidate + Vector3.up * 0.1f;
                 Vector3 top = candidate + Vector3.up * 0.75f;
                 if (!Physics.CheckCapsule(bottom, top, 0.35f, 18432,

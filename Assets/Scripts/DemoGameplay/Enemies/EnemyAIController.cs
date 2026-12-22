@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Photon.Pun;
 using UnityEngine;
 using Unoth.DemoGameplay.Combat;
@@ -34,12 +35,20 @@ namespace Unoth.DemoGameplay.Enemies
         [Min(0.5f)] [SerializeField] private float detectionRadius = 6f;
         [Min(0.5f)] [SerializeField] private float loseTargetDistance = 8f;
         [Min(0.1f)] [SerializeField] private float loseSightDelay = 1.4f;
+        [Tooltip("Maximum planar distance this enemy may chase from its spawn/home point. Prevents chasing across the whole dungeon.")]
+        [Min(1f)] [SerializeField] private float maxChaseDistanceFromHome = 8f;
         [Min(0.1f)] [SerializeField] private float chaseSpeed = 2.1f;
         [SerializeField] private LayerMask lineOfSightObstructions = 18432;
 
-        [Header("Ground Plane")]
-        [Tooltip("Keeps this enemy on the Y level where it spawned.")]
+        [Header("Ground Physics")]
+        [Tooltip("Ground-based enemy: authoritative gravity and safe floor navigation. Disabled for non-ground archetypes. Serialized name retained for existing prefabs.")]
         [SerializeField] private bool lockToGroundPlane = true;
+        [Tooltip("Ground/Default layers used to validate that patrol movement remains over a floor surface.")]
+        [SerializeField] private LayerMask groundSupportMask = (1 << 0) | (1 << 13);
+        [Min(0.25f)] [SerializeField] private float groundProbeHeight = 1.25f;
+        [Min(0.5f)] [SerializeField] private float groundProbeDistance = 2.5f;
+        [Min(0.05f)] [SerializeField] private float groundHeightTolerance = 0.35f;
+        [SerializeField] private float fallDeathHeight = -30f;
 
         [Header("Attack")]
         [Min(0.25f)] [SerializeField] private float attackRange = 1.05f;
@@ -48,15 +57,32 @@ namespace Unoth.DemoGameplay.Enemies
         [Range(0.1f, 1.5f)] [SerializeField] private float attackRecovery = 0.62f;
         [Min(1)] [SerializeField] private int attackDamage = 1;
 
+        [Header("Bow stagger resistance")]
+        [Range(0f,1f)] [SerializeField] private float bowHitstunMultiplier = 1f;
+        [SerializeField] private bool resistBowDuringAttack;
+        private double bowReactionStarted, bowReactionUntil, bowProtectedUntil;
+        private bool bowOwnsHurt;
+        private EnemyAIState bowResumeState;
+        private double bowResumeUntil;
+        public bool IsBowHitstunned => IsAlive && bowOwnsHurt && EnemySpriteAnimator.Clock < bowReactionUntil;
+        public double BowProtectionUntil => bowProtectedUntil;
+
         [Header("References")]
         [SerializeField] private Rigidbody enemyRigidbody;
         [SerializeField] private NetworkHealth networkHealth;
         [SerializeField] private Animator animator;
         [SerializeField] private SpiderSpriteAnimator spriteAnimator;
+        [SerializeField] private EnemyProceduralAnimator proceduralAnimator;
+        [SerializeField] private EnemySpriteAnimator frameAnimator;
         [SerializeField] private EnemyBehaviorProfile behaviorProfile;
         [SerializeField] private AudioSource reactionAudioSource;
         [SerializeField] private AudioClip hurtShriek;
         [SerializeField] private EnemyRangedAttack rangedAttack;
+
+        private static readonly HashSet<EnemyAIController> ActiveEnemySet =
+            new HashSet<EnemyAIController>();
+
+        public static IEnumerable<EnemyAIController> ActiveEnemies => ActiveEnemySet;
 
         private static readonly int SpeedParameter = Animator.StringToHash("Speed");
         private static readonly int ChasingParameter = Animator.StringToHash("IsChasing");
@@ -64,7 +90,6 @@ namespace Unoth.DemoGameplay.Enemies
         private static readonly int DeadParameter = Animator.StringToHash("Dead");
 
         private Vector3 spawnPosition;
-        private float groundY;
         private RigidbodyConstraints authoredConstraints;
         private Vector3 patrolDestination;
         private Vector3 synchronizedPosition;
@@ -84,11 +109,41 @@ namespace Unoth.DemoGameplay.Enemies
         private Vector3 escapeDestination;
         private bool enraged;
         private double nextFleeRepath;
+        private Collider movementCollider;
+        private readonly PlanarCollisionProbe movementProbe = new PlanarCollisionProbe();
+        private FireLightSource fireThreat;
+        private double fireCommitUntil;
+        private double nextFireRepath;
+        private bool runtimeProfile;
+        private Vector2 presentationFacing = Vector2.down;
+        private double presentationStateStartedAt;
+        private readonly RaycastHit[] groundHits = new RaycastHit[24];
 
         public EnemyAIState State => state;
         public Vector3 CurrentVelocity => currentVelocity;
         public PlayerHealth CurrentTarget => targetHealth;
         public bool HasMasterAuthority => HasAuthority;
+        public bool IsAlive => isActiveAndEnabled && networkHealth != null && !networkHealth.IsDead && state != EnemyAIState.Dead;
+        public bool UsesAuthoredSprites => frameAnimator != null;
+        public EnemyFacing VisualFacing => frameAnimator != null ? frameAnimator.Facing : EnemyFacing.Down;
+
+        // Ranged/heal abilities own their release event; the AI owns the action
+        // lock, facing and synchronized clock, using the same presentation path.
+        public bool MasterBeginAuthoredAction(Vector3 direction, float duration)
+        {
+            if (!HasAuthority || !IsAlive || state == EnemyAIState.Hurt || state == EnemyAIState.Attack || frameAnimator == null)
+                return false;
+            if (direction.x * direction.x + direction.z * direction.z > 0.001f)
+                presentationFacing = new Vector2(direction.x, direction.z).normalized;
+            attackSequence++;
+            attackImpactPending = false;
+            currentVelocity = Vector3.zero;
+            double now = EnemySpriteAnimator.Clock;
+            attackEndTime = now + Mathf.Max(.1f, duration);
+            presentationStateStartedAt = now;
+            SetState(EnemyAIState.Attack);
+            return true;
+        }
 
         private bool HasAuthority =>
             !PhotonNetwork.InRoom || PhotonNetwork.IsMasterClient;
@@ -103,10 +158,18 @@ namespace Unoth.DemoGameplay.Enemies
                 animator = GetComponentInChildren<Animator>(true);
             if (spriteAnimator == null)
                 spriteAnimator = GetComponentInChildren<SpiderSpriteAnimator>(true);
+            if (proceduralAnimator == null)
+                proceduralAnimator = GetComponentInChildren<EnemyProceduralAnimator>(true);
+            if (frameAnimator == null)
+                frameAnimator = GetComponentInChildren<EnemySpriteAnimator>(true);
             if (behaviorProfile == null)
                 behaviorProfile = GetComponent<EnemyBehaviorProfile>();
             if (behaviorProfile == null)
+            {
                 behaviorProfile = gameObject.AddComponent<EnemyBehaviorProfile>();
+                runtimeProfile = true;
+            }
+            movementCollider = GetComponent<Collider>();
             if (reactionAudioSource == null)
                 reactionAudioSource = GetComponent<AudioSource>();
             if (rangedAttack == null)
@@ -115,9 +178,9 @@ namespace Unoth.DemoGameplay.Enemies
             authoredConstraints = enemyRigidbody.constraints;
 
             ConfigureArchetypeFromPrefabName();
+            if(GetComponent<EnemyLootCarrier>()==null)gameObject.AddComponent<EnemyLootCarrier>();
 
             spawnPosition = transform.position;
-            groundY = spawnPosition.y;
             synchronizedPosition = transform.position;
             ChooseNextPatrolDestination();
         }
@@ -125,10 +188,12 @@ namespace Unoth.DemoGameplay.Enemies
         public override void OnEnable()
         {
             base.OnEnable();
+            ActiveEnemySet.Add(this);
             if (networkHealth != null)
             {
                 networkHealth.HealthChanged += OnHealthChanged;
                 networkHealth.HitReceived += OnHitReceived;
+                networkHealth.BowHitReceived += OnBowHitReceived;
             }
         }
 
@@ -144,11 +209,15 @@ namespace Unoth.DemoGameplay.Enemies
 
         public override void OnDisable()
         {
+            ActiveEnemySet.Remove(this);
             if (networkHealth != null)
             {
                 networkHealth.HealthChanged -= OnHealthChanged;
                 networkHealth.HitReceived -= OnHitReceived;
+                networkHealth.BowHitReceived -= OnBowHitReceived;
             }
+            if (bowOwnsHurt && state == EnemyAIState.Hurt) SetState(EnemyAIState.Patrol);
+            bowOwnsHurt = false; bowReactionUntil = bowProtectedUntil = 0;
             base.OnDisable();
         }
 
@@ -162,16 +231,14 @@ namespace Unoth.DemoGameplay.Enemies
 
             if (!HasAuthority)
             {
+                if(bowOwnsHurt && state==EnemyAIState.Hurt && EnemySpriteAnimator.Clock>=bowReactionUntil)
+                {bowOwnsHurt=false;state=bowResumeState;}
                 Vector3 remoteTarget = synchronizedPosition;
-                if (lockToGroundPlane)
-                    remoteTarget.y = groundY;
                 Vector3 remotePosition = Vector3.Lerp(
                     transform.position,
                     remoteTarget,
                     12f * Time.deltaTime
                 );
-                if (lockToGroundPlane)
-                    remotePosition.y = groundY;
                 transform.position = remotePosition;
                 UpdatePresentation();
                 return;
@@ -186,8 +253,36 @@ namespace Unoth.DemoGameplay.Enemies
             if (!HasAuthority)
                 return;
 
+            if (lockToGroundPlane)
+            {
+                if (enemyRigidbody.position.y < fallDeathHeight)
+                {
+                    networkHealth.MasterKillFromFall();
+                    currentVelocity = Vector3.zero;
+                    enemyRigidbody.velocity = Vector3.zero;
+                    enemyRigidbody.useGravity = false;
+                    enemyRigidbody.isKinematic = true;
+                    return;
+                }
+                // Navigation never supplies a fake floor or overwrites falling Y.
+                if (!HasGroundAt(enemyRigidbody.position, false))
+                {
+                    currentVelocity = Vector3.zero;
+                    return;
+                }
+            }
+
+            if (GetComponent<SpikesDemonCharge>() is SpikesDemonCharge chargingDemon && chargingDemon.ControlsMovement)
+            { currentVelocity = Vector3.zero; return; }
+
             if (state == EnemyAIState.Dead || state == EnemyAIState.Attack ||
                 state == EnemyAIState.Hurt || state == EnemyAIState.Neutral)
+            {
+                currentVelocity = Vector3.zero;
+                return;
+            }
+
+            if (rangedAttack != null && rangedAttack.IsPreparingShot)
             {
                 currentVelocity = Vector3.zero;
                 return;
@@ -214,33 +309,57 @@ namespace Unoth.DemoGameplay.Enemies
 
         private void TickAuthority()
         {
+            if (GetComponent<SpikesDemonCharge>() is SpikesDemonCharge chargingDemon && chargingDemon.ControlsMovement)
+                return;
             double now = PhotonNetwork.InRoom ? PhotonNetwork.Time : Time.timeAsDouble;
 
             if (state == EnemyAIState.Neutral && !enraged)
                 return;
 
-            if (state == EnemyAIState.Hurt || state == EnemyAIState.Flee ||
-                state == EnemyAIState.AvoidFire)
+            if (state == EnemyAIState.Hurt)
             {
                 if (now < temporaryStateUntil)
                     return;
-                SetState(targetHealth != null ? EnemyAIState.Chase : EnemyAIState.Patrol);
+                if (bowOwnsHurt)
+                {
+                    bowOwnsHurt = false;
+                    temporaryStateUntil = bowResumeUntil;
+                    SetState(bowResumeState);
+                }
+                else SetState(targetHealth != null ? EnemyAIState.Chase : EnemyAIState.Patrol);
             }
 
-            if (behaviorProfile != null && behaviorProfile.AvoidFire &&
-                !MotherSpiderAura.Protects(transform.position))
+            bool fearsFire = behaviorProfile != null && behaviorProfile.AvoidFire &&
+                !(behaviorProfile.IsRegularSpider && MotherSpiderAura.Protects(transform.position));
+            if (fearsFire)
             {
-                FireLightSource threat = FireLightSource.FindThreat(transform.position);
+                FireLightSource threat = fireThreat != null &&
+                    fireThreat.Illuminates(transform.position, behaviorProfile.FireExitMargin)
+                    ? fireThreat : FireLightSource.FindThreat(transform.position);
                 if (threat != null)
                 {
-                    escapeDestination = FindEscapeDestination(
-                        threat.transform.position,
-                        behaviorProfile.FleeDistance
-                    );
-                    temporaryStateUntil = now + 0.35f;
+                    bool entering = state != EnemyAIState.AvoidFire || threat != fireThreat;
+                    fireThreat = threat;
+                    fireCommitUntil = now + behaviorProfile.FireCommitment;
+                    if (entering || now >= nextFireRepath)
+                    {
+                        escapeDestination = FindEscapeDestination(threat.transform.position, behaviorProfile.FleeDistance);
+                        nextFireRepath = now + behaviorProfile.FleeRepathInterval;
+                    }
                     SetState(EnemyAIState.AvoidFire);
                     return;
                 }
+                if (state == EnemyAIState.AvoidFire && now < fireCommitUntil) return;
+            }
+            if (state == EnemyAIState.AvoidFire)
+            {
+                fireThreat = null;
+                SetState(targetHealth != null ? EnemyAIState.Chase : EnemyAIState.Patrol);
+            }
+            if (state == EnemyAIState.Flee)
+            {
+                if (now < temporaryStateUntil) return;
+                SetState(targetHealth != null ? EnemyAIState.Chase : EnemyAIState.Patrol);
             }
 
             if (state == EnemyAIState.Attack)
@@ -266,8 +385,9 @@ namespace Unoth.DemoGameplay.Enemies
             }
             else if (targetHealth != null)
             {
-                float distance = Vector3.Distance(transform.position, targetHealth.transform.position);
-                if (distance > loseTargetDistance || targetHealth.IsDead)
+                float distance = PlanarDistance(transform.position, targetHealth.transform.position);
+                float distanceFromHome = PlanarDistance(spawnPosition, targetHealth.transform.position);
+                if (distance > loseTargetDistance || distanceFromHome > maxChaseDistanceFromHome || targetHealth.IsDead)
                 {
                     targetHealth = null;
                 }
@@ -295,7 +415,7 @@ namespace Unoth.DemoGameplay.Enemies
 
             if (behaviorProfile != null && behaviorProfile.FleeAtLowHealth &&
                 networkHealth.CurrentHealth <= Mathf.CeilToInt(
-                    networkHealth.MaxHealth * behaviorProfile.FleeHealthFraction))
+                    networkHealth.EffectiveMaxHealth * behaviorProfile.FleeHealthFraction))
             {
                 if (now >= nextFleeRepath)
                 {
@@ -310,12 +430,18 @@ namespace Unoth.DemoGameplay.Enemies
                 return;
             }
 
-            float targetDistance = Vector3.Distance(
+            float targetDistance = PlanarDistance(
                 transform.position,
                 targetHealth.transform.position
             );
             if (rangedAttack != null && rangedAttack.MasterTick(targetHealth))
                 return;
+            // The authored slam component owns Cyclops' single impact event.
+            if (frameAnimator != null && GetComponent<CyclopsSmash>() != null)
+                return;
+            if (GetComponent<SpikesDemonCharge>() != null) return;
+            // Staff's selected Heal/Ice cast owns its release, not generic melee.
+            if (frameAnimator != null && GetComponent<GoblinStaffHealer>() != null) return;
             if (targetDistance <= attackRange && now >= nextAttackTime)
                 BeginAttack(now);
         }
@@ -338,7 +464,8 @@ namespace Unoth.DemoGameplay.Enemies
                 for (int attempt = 0; attempt < patrolPoints.Length; attempt++)
                 {
                     patrolPointIndex = (patrolPointIndex + 1) % patrolPoints.Length;
-                    if (patrolPoints[patrolPointIndex] != null)
+                    if (patrolPoints[patrolPointIndex] != null &&
+                        (!lockToGroundPlane || HasGroundAt(patrolPoints[patrolPointIndex].position)))
                     {
                         patrolDestination = patrolPoints[patrolPointIndex].position;
                         return;
@@ -346,8 +473,15 @@ namespace Unoth.DemoGameplay.Enemies
                 }
             }
 
-            Vector2 offset = Random.insideUnitCircle * patrolRadius;
-            patrolDestination = spawnPosition + new Vector3(offset.x, 0f, offset.y);
+            for (int attempt = 0; attempt < 8; attempt++)
+            {
+                Vector2 offset = Random.insideUnitCircle * patrolRadius;
+                Vector3 candidate = new Vector3(spawnPosition.x + offset.x, transform.position.y, spawnPosition.z + offset.y);
+                if (lockToGroundPlane && !HasGroundAt(candidate)) continue;
+                patrolDestination = candidate;
+                return;
+            }
+            patrolDestination = transform.position;
         }
 
         private PlayerHealth FindNearestVisiblePlayer(float radius)
@@ -388,6 +522,7 @@ namespace Unoth.DemoGameplay.Enemies
 
         private void MoveTowards(Vector3 destination, float speed)
         {
+            speed*=GetComponent<EnemyLootCarrier>()?.SpeedMultiplier??1f;
             Vector3 direction = destination - transform.position;
             direction.y = 0f;
             if (direction.sqrMagnitude <= 0.0025f)
@@ -396,24 +531,124 @@ namespace Unoth.DemoGameplay.Enemies
                 return;
             }
 
-            currentVelocity = direction.normalized * speed;
-            Vector3 next = enemyRigidbody.position + currentVelocity * Time.fixedDeltaTime;
+            Vector3 delta = Vector3.ClampMagnitude(direction, speed * Time.fixedDeltaTime);
+            if (movementCollider != null && (!movementProbe.CanMove(movementCollider, delta, transform, null) ||
+                lockToGroundPlane && !HasGroundAt(enemyRigidbody.position + delta)))
+            {
+                // Lightweight grounded steering: try short tangential alternatives
+                // around a wall instead of pushing directly into it forever.
+                // This is intentionally not a NavMesh replacement; it remains
+                // bounded by the home leash and the authored floor support.
+                bool foundAlternative = false;
+                float currentDistance = PlanarDistance(transform.position, destination);
+                for (int i = 0; i < steeringAngles.Length; i++)
+                {
+                    Vector3 candidate = Quaternion.Euler(0f, steeringAngles[i], 0f) * delta;
+                    Vector3 candidatePosition = enemyRigidbody.position + candidate;
+                    if (!movementProbe.CanMove(movementCollider, candidate, transform, null))
+                        continue;
+                    if (lockToGroundPlane && !HasGroundAt(candidatePosition))
+                        continue;
+                    if (PlanarDistance(candidatePosition, destination) >= currentDistance - 0.001f)
+                        continue;
+                    delta = candidate;
+                    foundAlternative = true;
+                    break;
+                }
+                if (!foundAlternative)
+                {
+                    currentVelocity = Vector3.zero;
+                    return;
+                }
+            }
+            Vector3 next = enemyRigidbody.position + delta;
             if (lockToGroundPlane)
-                next.y = groundY;
+            {
+                if (!HasGroundAt(next))
+                {
+                    currentVelocity = Vector3.zero;
+                    return;
+                }
+            }
+            currentVelocity = delta / Time.fixedDeltaTime;
             enemyRigidbody.MovePosition(next);
+        }
+
+        public bool SupportsExternalStep(Vector3 worldPosition) =>
+            !lockToGroundPlane || HasGroundAt(worldPosition);
+        public bool LocksGroundPlane => lockToGroundPlane;
+
+        public bool TryGetGroundDestination(Vector3 hint, out Vector3 destination)
+        {
+            destination = hint;
+            if (!lockToGroundPlane) return true;
+            if (movementCollider == null) return false;
+            Bounds bounds = PlanarCollisionProbe.PhysicsBounds(movementCollider);
+            float rootToFoot = enemyRigidbody.position.y - bounds.min.y;
+            int count = Physics.RaycastNonAlloc(hint + Vector3.up*groundProbeHeight, Vector3.down,
+                groundHits, groundProbeDistance, groundSupportMask, QueryTriggerInteraction.Ignore);
+            float nearest = float.MaxValue;
+            for (int i=0;i<count;i++)
+            {
+                Collider floor = groundHits[i].collider;
+                if (floor == null || floor.transform.IsChildOf(transform) || groundHits[i].normal.y < .55f ||
+                    floor.attachedRigidbody != null && !floor.attachedRigidbody.isKinematic) continue;
+                if (groundHits[i].distance >= nearest) continue;
+                nearest = groundHits[i].distance;
+                destination.y = groundHits[i].point.y + rootToFoot;
+            }
+            return nearest < float.MaxValue && HasGroundAt(destination);
+        }
+
+        private static readonly float[] steeringAngles = { 30f, -30f, 60f, -60f, 90f, -90f };
+
+        private bool HasGroundAt(Vector3 worldPosition, bool entireFootprint = true)
+        {
+            if (movementCollider == null) return false;
+            Bounds bounds = PlanarCollisionProbe.PhysicsBounds(movementCollider);
+            Vector3 delta = worldPosition - (enemyRigidbody != null ? enemyRigidbody.position : transform.position);
+            Vector3 foot = new Vector3(bounds.center.x, bounds.min.y, bounds.center.z) + delta;
+            if (!GroundSample(foot)) return false;
+            if (!entireFootprint) return true;
+            float x = bounds.extents.x * .8f, z = bounds.extents.z * .8f;
+            return GroundSample(foot + Vector3.right*x) && GroundSample(foot - Vector3.right*x) &&
+                GroundSample(foot + Vector3.forward*z) && GroundSample(foot - Vector3.forward*z);
+        }
+
+        private bool GroundSample(Vector3 foot)
+        {
+            float lift = Mathf.Min(groundProbeHeight, groundHeightTolerance + .05f);
+            int count = Physics.RaycastNonAlloc(foot + Vector3.up*lift, Vector3.down, groundHits,
+                Mathf.Min(groundProbeDistance, lift + groundHeightTolerance), groundSupportMask, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++)
+            {
+                Collider candidate = groundHits[i].collider;
+                if (candidate == null || candidate.transform == transform || candidate.transform.IsChildOf(transform))
+                    continue;
+                if (candidate.attachedRigidbody != null && !candidate.attachedRigidbody.isKinematic) continue;
+                if (groundHits[i].normal.y >= .55f && Mathf.Abs(groundHits[i].point.y-foot.y) <= groundHeightTolerance) return true;
+            }
+            return false;
         }
 
         private void BeginAttack(double now)
         {
+            if (frameAnimator != null && targetHealth != null)
+            {
+                Vector3 offset = targetHealth.transform.position - transform.position;
+                if (offset.x * offset.x + offset.z * offset.z > 0.001f)
+                    presentationFacing = new Vector2(offset.x, offset.z).normalized;
+            }
+            attackSequence++;
+            presentationStateStartedAt = now;
             SetState(EnemyAIState.Attack);
             currentVelocity = Vector3.zero;
             nextAttackTime = now + attackCooldown;
             attackImpactTime = now + attackImpactDelay;
             attackEndTime = now + Mathf.Max(attackRecovery, attackImpactDelay + 0.05f);
             attackImpactPending = true;
-            attackSequence++;
 
-            if (animator != null)
+            if (animator != null && frameAnimator == null)
                 animator.SetTrigger(AttackTrigger);
             if (spriteAnimator != null)
                 spriteAnimator.PlayAttack(attackSequence);
@@ -423,15 +658,20 @@ namespace Unoth.DemoGameplay.Enemies
         {
             if (targetHealth == null || targetHealth.IsDead)
                 return;
-            if (Vector3.Distance(transform.position, targetHealth.transform.position) >
-                attackRange + 0.35f)
+
+            Vector3 targetOffset = targetHealth.transform.position - transform.position;
+            // Top-down melee reach is measured on the gameplay plane. A small
+            // vertical difference (for example during a jump) must not make a
+            // spider's bite silently miss solely because Vector3.Distance grew.
+            if (Mathf.Abs(targetOffset.y) > 2f ||
+                PlanarDistance(transform.position, targetHealth.transform.position) > attackRange + 0.35f)
             {
                 return;
             }
             if (!HasLineOfSight(targetHealth.transform))
                 return;
 
-            if (targetHealth.MasterTakeDamage(attackDamage) && behaviorProfile != null &&
+            if (targetHealth.MasterTakeDamage(attackDamage,this) && behaviorProfile != null &&
                 behaviorProfile.AppliedStatusDuration > 0f)
             {
                 PlayerStatusController statuses = targetHealth.GetComponent<PlayerStatusController>();
@@ -442,26 +682,35 @@ namespace Unoth.DemoGameplay.Enemies
                         1,
                         behaviorProfile.StatusHitsRequired,
                         behaviorProfile.StatusBuildupResetDelay,
-                        behaviorProfile.AppliedStatusDuration
+                        behaviorProfile.AppliedStatusDuration,this
                     );
                 }
                 else
                 {
                     statuses?.MasterApply(
                         behaviorProfile.AppliedStatus,
-                        behaviorProfile.AppliedStatusDuration
+                        behaviorProfile.AppliedStatusDuration,this
                     );
                 }
             }
+        }
+
+        private static float PlanarDistance(Vector3 a, Vector3 b)
+        {
+            Vector2 delta = new Vector2(b.x - a.x, b.z - a.z);
+            return delta.magnitude;
         }
 
         private void SetState(EnemyAIState nextState)
         {
             if (state == nextState)
                 return;
+            if (state == EnemyAIState.Attack && nextState != EnemyAIState.Attack) attackImpactPending = false;
             state = nextState;
+            presentationStateStartedAt = EnemySpriteAnimator.Clock;
             if (state == EnemyAIState.Dead)
             {
+                bowOwnsHurt = false; bowReactionUntil = bowProtectedUntil = 0;
                 targetHealth = null;
                 attackImpactPending = false;
                 currentVelocity = Vector3.zero;
@@ -473,7 +722,19 @@ namespace Unoth.DemoGameplay.Enemies
 
         private void UpdatePresentation()
         {
-            if (animator != null)
+            if (frameAnimator != null)
+            {
+                if (HasAuthority && state != EnemyAIState.Attack && state != EnemyAIState.Hurt &&
+                    state != EnemyAIState.Dead && new Vector2(currentVelocity.x, currentVelocity.z).sqrMagnitude > 0.003f)
+                    presentationFacing = new Vector2(currentVelocity.x, currentVelocity.z).normalized;
+                SpikesDemonCharge demon=GetComponent<SpikesDemonCharge>();
+                if (state != EnemyAIState.Dead && EnemySpriteAnimator.Clock < bowReactionUntil)
+                    frameAnimator.PresentAction(EnemySpriteAction.Hurt, presentationFacing, bowReactionStarted, (float)(bowReactionUntil-bowReactionStarted));
+                else if (demon == null || !demon.Present(frameAnimator))
+                    frameAnimator.Present(currentVelocity, state, presentationFacing,
+                        presentationStateStartedAt, attackSequence);
+            }
+            if (animator != null && frameAnimator == null)
             {
                 animator.SetFloat(SpeedParameter, currentVelocity.magnitude);
                 animator.SetBool(ChasingParameter, state == EnemyAIState.Chase);
@@ -481,6 +742,8 @@ namespace Unoth.DemoGameplay.Enemies
             }
             if (spriteAnimator != null)
                 spriteAnimator.SetMovement(currentVelocity, state);
+            if (proceduralAnimator != null)
+                proceduralAnimator.SetMovement(currentVelocity, state);
         }
 
         private void OnHealthChanged(int current, int maximum)
@@ -494,11 +757,12 @@ namespace Unoth.DemoGameplay.Enemies
             if (!HasAuthority || networkHealth == null || networkHealth.IsDead)
                 return;
 
+            bowOwnsHurt = false; bowReactionUntil = 0;
             enraged = true;
             double now = PhotonNetwork.InRoom ? PhotonNetwork.Time : Time.timeAsDouble;
             bool lowHealth = behaviorProfile != null && behaviorProfile.FleeAtLowHealth &&
                 networkHealth.CurrentHealth <= Mathf.CeilToInt(
-                    networkHealth.MaxHealth * behaviorProfile.FleeHealthFraction);
+                    networkHealth.EffectiveMaxHealth * behaviorProfile.FleeHealthFraction);
 
             if (targetHealth != null)
             {
@@ -515,12 +779,60 @@ namespace Unoth.DemoGameplay.Enemies
             temporaryStateUntil = now + (lowHealth
                 ? behaviorProfile.FleeDuration
                 : behaviorProfile != null ? behaviorProfile.HurtPause : 0.2f);
+            presentationStateStartedAt = now;
             SetState(lowHealth ? EnemyAIState.Flee : EnemyAIState.Hurt);
 
             if (PhotonNetwork.InRoom && photonView.ViewID != 0)
                 photonView.RPC(nameof(RPC_PlayHurtReaction), RpcTarget.All);
             else
                 PlayHurtReaction();
+        }
+
+        // Uses the existing Hurt state and attack cancellation rules. Protection is
+        // enemy-owned, so arrows from multiple players cannot extend the same pause.
+        private void OnBowHitReceived(float duration, float protection)
+        {
+            if (!HasAuthority || !IsAlive || float.IsNaN(duration) || float.IsInfinity(duration)) return;
+            enraged = true;
+            double now = EnemySpriteAnimator.Clock;
+            if (now < bowProtectedUntil) return; // Health/audio still accepted; never restart Hurt.
+            duration = Mathf.Clamp(duration * bowHitstunMultiplier, 0f, .5f);
+            if (duration <= 0) return;
+            bowReactionStarted = now; bowReactionUntil = now + duration;
+            bowProtectedUntil = bowReactionUntil + Mathf.Clamp(protection, 0f, 5f);
+            var demon = GetComponent<SpikesDemonCharge>();
+            bool preserveAttack = resistBowDuringAttack && state == EnemyAIState.Attack;
+            if (demon == null && !preserveAttack && state != EnemyAIState.Hurt)
+            {
+                bowResumeState = state == EnemyAIState.Flee || state == EnemyAIState.AvoidFire ? state :
+                    targetHealth != null ? EnemyAIState.Chase : EnemyAIState.Patrol;
+                bowResumeUntil = temporaryStateUntil;
+                if (behaviorProfile != null && behaviorProfile.FleeAtLowHealth &&
+                    networkHealth.EffectiveHealth <= Mathf.CeilToInt(networkHealth.EffectiveMaxHealth * behaviorProfile.FleeHealthFraction))
+                {
+                    escapeDestination = targetHealth != null ? FindEscapeDestination(targetHealth.transform.position, behaviorProfile.FleeDistance) : transform.position + transform.right * 3f;
+                    bowResumeState = EnemyAIState.Flee; bowResumeUntil = bowReactionUntil + behaviorProfile.FleeDuration;
+                }
+                bowOwnsHurt = true; temporaryStateUntil = bowReactionUntil;
+                currentVelocity = Vector3.zero;
+                if(enemyRigidbody != null) { var v=enemyRigidbody.velocity; enemyRigidbody.velocity=new Vector3(0,v.y,0); }
+                SetState(EnemyAIState.Hurt);
+            }
+            UpdatePresentation();
+            if (PhotonNetwork.InRoom && photonView.ViewID != 0)
+                photonView.RPC(nameof(RPC_BowReaction), RpcTarget.Others, bowReactionStarted, bowReactionUntil,
+                    bowProtectedUntil, bowOwnsHurt, (int)bowResumeState, bowResumeUntil);
+            PlayHurtReaction();
+        }
+        [PunRPC]
+        private void RPC_BowReaction(double start, double until, double protectedUntil, bool pauses,
+            int resumeState, double resumeUntil, PhotonMessageInfo info)
+        {
+            if (info.Sender == null || !info.Sender.IsMasterClient || networkHealth.IsDead || start < bowReactionStarted || (start == bowReactionStarted && until <= bowReactionUntil)) return;
+            bowReactionStarted=start;bowReactionUntil=until;bowProtectedUntil=protectedUntil;
+            bowOwnsHurt=pauses;bowResumeState=(EnemyAIState)resumeState;bowResumeUntil=resumeUntil;
+            if(pauses){temporaryStateUntil=until;state=EnemyAIState.Hurt;currentVelocity=Vector3.zero;}
+            UpdatePresentation();PlayHurtReaction();
         }
 
         [PunRPC]
@@ -539,11 +851,11 @@ namespace Unoth.DemoGameplay.Enemies
             if (enemyRigidbody == null)
                 return;
 
-            enemyRigidbody.useGravity = false;
+            enemyRigidbody.useGravity = HasAuthority && lockToGroundPlane;
             RigidbodyConstraints constraints =
                 authoredConstraints | RigidbodyConstraints.FreezeRotation;
             if (lockToGroundPlane)
-                constraints |= RigidbodyConstraints.FreezePositionY;
+                constraints &= ~RigidbodyConstraints.FreezePositionY;
             enemyRigidbody.constraints = constraints;
             enemyRigidbody.isKinematic = !HasAuthority;
             enemyRigidbody.interpolation = HasAuthority
@@ -566,7 +878,9 @@ namespace Unoth.DemoGameplay.Enemies
             else if (normalized.Contains("cyclops")) archetype = EnemyArchetype.Cyclops;
             else if (normalized.Contains("spikesdemon")) archetype = EnemyArchetype.SpikesDemon;
 
-            behaviorProfile.ConfigureRuntime(archetype);
+            // Existing serialized profiles are authoritative: do not erase Inspector tuning on Awake.
+            if (runtimeProfile) behaviorProfile.ConfigureRuntime(archetype);
+            else archetype = behaviorProfile.Archetype;
             SpriteRenderer renderer = GetComponentInChildren<SpriteRenderer>(true);
             bool nonSpider = archetype >= EnemyArchetype.GoblinSword;
 
@@ -582,8 +896,7 @@ namespace Unoth.DemoGameplay.Enemies
                     break;
                 case EnemyArchetype.GreenSpider:
                     networkHealth.ConfigureRuntime(4, 1);
-                    chaseSpeed = 2.9f;
-                    patrolSpeed = 1.15f;
+                    if (runtimeProfile) { chaseSpeed = 2.9f; patrolSpeed = 1.15f; }
                     if (renderer != null) renderer.color = new Color(0.24f, 0.72f, 0.3f);
                     rangedAttack = GetOrAdd<EnemyRangedAttack>();
                     rangedAttack.ConfigureRuntime(
@@ -601,8 +914,7 @@ namespace Unoth.DemoGameplay.Enemies
                     break;
                 case EnemyArchetype.MotherSpider:
                     networkHealth.ConfigureRuntime(12, 2);
-                    chaseSpeed = 0.8f;
-                    patrolSpeed = 0.45f;
+                    if (runtimeProfile) { chaseSpeed = 0.8f; patrolSpeed = 0.45f; }
                     if (renderer != null)
                     {
                         renderer.color = new Color(0.38f, 0.16f, 0.43f);
@@ -648,13 +960,31 @@ namespace Unoth.DemoGameplay.Enemies
             {
                 if (spriteAnimator != null)
                     spriteAnimator.enabled = false;
-                string spriteName = archetype == EnemyArchetype.GoblinSword ? "GoblinSword" :
-                    archetype == EnemyArchetype.GoblinBow ? "GoblinBow" :
-                    archetype == EnemyArchetype.GoblinStaff ? "GoblinStaff" :
-                    archetype == EnemyArchetype.Cyclops ? "Cyclops" : "SpikesDemon";
-                Sprite placeholder = Resources.Load<Sprite>("EnemyPlaceholders/" + spriteName);
-                if (placeholder != null) renderer.sprite = placeholder;
-                renderer.color = Color.white;
+                if (frameAnimator != null)
+                {
+                    // Authored clips own the renderer; do not replace their sprites
+                    // or add the legacy transform/deformation animation driver.
+                    if (proceduralAnimator != null)
+                    {
+                        proceduralAnimator.enabled = false;
+                        proceduralAnimator = null;
+                    }
+                    renderer.color = Color.white;
+                }
+                else
+                {
+                    if (proceduralAnimator == null)
+                        proceduralAnimator = GetOrAdd<EnemyProceduralAnimator>();
+                    string spriteName = archetype == EnemyArchetype.GoblinSword ? "GoblinSword" :
+                        archetype == EnemyArchetype.GoblinBow ? "GoblinBow" :
+                        archetype == EnemyArchetype.GoblinStaff ? "GoblinStaff" :
+                        archetype == EnemyArchetype.Cyclops ? "Cyclops" : "SpikesDemon";
+                    Sprite placeholder = Resources.Load<Sprite>("EnemyPlaceholders/" + spriteName);
+                    if (placeholder != null) renderer.sprite = placeholder;
+                    renderer.color = Color.white;
+                    proceduralAnimator.ConfigureFrames(spriteName);
+                    proceduralAnimator.SetMovement(Vector3.zero, state);
+                }
             }
 
             if (hurtShriek == null)
@@ -707,6 +1037,22 @@ namespace Unoth.DemoGameplay.Enemies
             return weakPoint;
         }
 
+        public void MasterPlayActionPose(float duration)
+        {
+            if (!HasAuthority) return;
+            if (proceduralAnimator != null)
+                proceduralAnimator.PlayActionPose(duration);
+            if (PhotonNetwork.InRoom && photonView.ViewID != 0)
+                photonView.RPC(nameof(RPC_PlayProceduralActionPose), RpcTarget.Others, duration);
+        }
+
+        [PunRPC]
+        private void RPC_PlayProceduralActionPose(float duration)
+        {
+            if (proceduralAnimator != null)
+                proceduralAnimator.PlayActionPose(duration);
+        }
+
         public void MasterForceTarget(PlayerHealth target)
         {
             if (!HasAuthority || target == null || target.IsDead)
@@ -725,20 +1071,22 @@ namespace Unoth.DemoGameplay.Enemies
                 away = transform.right;
             away.Normalize();
 
-            Vector3 origin = transform.position + Vector3.up * 0.3f;
             float safeDistance = Mathf.Max(0.5f, distance);
-            for (int attempt = 0; attempt < 5; attempt++)
+            // Footprint sweeps, including Default-layer boundaries. Prefer a
+            // short safe retreat over an unchecked fallback through a wall.
+            for (float step = safeDistance; step >= 0.25f; step *= 0.5f)
+            for (int attempt = 0; attempt < 7; attempt++)
             {
                 float angle = attempt == 0 ? 0f : (attempt % 2 == 0 ? 1f : -1f) *
-                    (25f + 20f * (attempt / 2));
+                    (30f * ((attempt + 1) / 2));
                 Vector3 candidateDirection = Quaternion.Euler(0f, angle, 0f) * away;
-                if (!Physics.Raycast(origin, candidateDirection, safeDistance,
-                    lineOfSightObstructions, QueryTriggerInteraction.Ignore))
+                if (movementCollider != null && movementProbe.CanMove(movementCollider,
+                    candidateDirection * step, transform, null))
                 {
-                    return transform.position + candidateDirection * safeDistance;
+                    return transform.position + candidateDirection * step;
                 }
             }
-            return transform.position + away * 0.75f;
+            return transform.position;
         }
 
         public override void OnMasterClientSwitched(Photon.Realtime.Player newMasterClient)
@@ -754,15 +1102,29 @@ namespace Unoth.DemoGameplay.Enemies
                 stream.SendNext(currentVelocity);
                 stream.SendNext((int)state);
                 stream.SendNext(attackSequence);
+                stream.SendNext(bowReactionStarted);stream.SendNext(bowReactionUntil);stream.SendNext(bowProtectedUntil);
+                stream.SendNext(bowOwnsHurt);stream.SendNext((int)bowResumeState);stream.SendNext(bowResumeUntil);stream.SendNext(temporaryStateUntil);
+                if (frameAnimator != null)
+                {
+                    stream.SendNext(presentationFacing);
+                    stream.SendNext(presentationStateStartedAt);
+                }
             }
             else
             {
                 synchronizedPosition = (Vector3)stream.ReceiveNext();
-                if (lockToGroundPlane)
-                    synchronizedPosition.y = groundY;
                 currentVelocity = (Vector3)stream.ReceiveNext();
                 state = (EnemyAIState)(int)stream.ReceiveNext();
                 int newSequence = (int)stream.ReceiveNext();
+                bowReactionStarted=(double)stream.ReceiveNext();bowReactionUntil=(double)stream.ReceiveNext();bowProtectedUntil=(double)stream.ReceiveNext();
+                bowOwnsHurt=(bool)stream.ReceiveNext();bowResumeState=(EnemyAIState)(int)stream.ReceiveNext();bowResumeUntil=(double)stream.ReceiveNext();temporaryStateUntil=(double)stream.ReceiveNext();
+                if (frameAnimator != null)
+                {
+                    presentationFacing = (Vector2)stream.ReceiveNext();
+                    presentationStateStartedAt = (double)stream.ReceiveNext();
+                    attackSequence = newSequence;
+                    UpdatePresentation();
+                }
                 if (newSequence > receivedAttackSequence && spriteAnimator != null)
                     spriteAnimator.PlayAttack(newSequence);
                 receivedAttackSequence = newSequence;

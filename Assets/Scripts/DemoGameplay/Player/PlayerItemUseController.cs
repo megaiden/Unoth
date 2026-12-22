@@ -49,6 +49,9 @@ namespace Unoth.DemoGameplay.Player
                 return false;
             }
 
+            if (!playerHealth.IsFullHealth && inputRouter != null && !inputRouter.TryPrepareAction(GameplayAction.UseSelectedConsumable))
+                return false;
+
             int pickupId = toolHolder.GetPickupViewIdAtSlot(slotIndex);
 
             if (PhotonNetwork.InRoom && photonView.ViewID != 0)

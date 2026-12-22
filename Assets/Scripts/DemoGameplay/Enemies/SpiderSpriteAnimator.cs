@@ -20,6 +20,7 @@ namespace Unoth.DemoGameplay.Enemies
         private Vector3 velocity;
         private float stateStartedAt;
         private int lastAttackSequence;
+        private float locomotionFrame;
 
         private void Awake()
         {
@@ -35,6 +36,12 @@ namespace Unoth.DemoGameplay.Enemies
 
             float fps = GetFramesPerSecond();
             int frameIndex = Mathf.FloorToInt((Time.time - stateStartedAt) * fps);
+            if (state != EnemyAIState.Attack && state != EnemyAIState.Hurt && state != EnemyAIState.Dead)
+            {
+                float referenceSpeed = state == EnemyAIState.Chase ? 2.1f : 0.85f;
+                locomotionFrame += Time.deltaTime * fps * velocity.magnitude / referenceSpeed;
+                frameIndex = Mathf.FloorToInt(locomotionFrame);
+            }
             if (state == EnemyAIState.Dead)
                 frameIndex = Mathf.Min(frameIndex, frames.Length - 1);
             else

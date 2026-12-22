@@ -21,7 +21,10 @@ namespace Unoth.DemoGameplay.Core
         UseSelectedConsumable,
         DropSelected,
         PreviousSlot,
-        NextSlot
+        NextSlot,
+        Glove,
+        Lamp,
+        Bow
     }
 
     public sealed class InventoryItemInfo
@@ -66,9 +69,11 @@ namespace Unoth.DemoGameplay.Core
         private static readonly Dictionary<ToolType, InventoryItemInfo> Items =
             new Dictionary<ToolType, InventoryItemInfo>
             {
-                { ToolType.Lamp, Item(ToolType.Lamp, "Lamp", InventoryActionKind.Contextual, GameplayAction.Interact) },
+                { ToolType.Lamp, Item(ToolType.Lamp, "Lamp", InventoryActionKind.Contextual, GameplayAction.Lamp) },
                 { ToolType.Jump, Item(ToolType.Jump, "Feather", InventoryActionKind.Direct, GameplayAction.Jump) },
-                { ToolType.Glove, Item(ToolType.Glove, "Glove", InventoryActionKind.None) },
+                { ToolType.Glove, new InventoryItemInfo(ToolType.Glove, "Glove",
+                    DynamicItemRoot + "GlovePickup", "Inventory/Icons/Glove",
+                    InventoryActionKind.Contextual, GameplayAction.Glove) },
                 { ToolType.Radar, Item(ToolType.Radar, "Radar", InventoryActionKind.Direct, GameplayAction.Radar) },
                 {
                     ToolType.Sword,
@@ -81,7 +86,7 @@ namespace Unoth.DemoGameplay.Core
                         GameplayAction.Sword
                     )
                 },
-                { ToolType.Bow, Item(ToolType.Bow, "Bow", InventoryActionKind.None) },
+                { ToolType.Bow, new InventoryItemInfo(ToolType.Bow, "Bow", DynamicItemRoot + "BowPickup", "Inventory/Icons/Bow", InventoryActionKind.Direct, GameplayAction.Bow) },
                 {
                     ToolType.DungeonKey,
                     new InventoryItemInfo(

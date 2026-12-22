@@ -1,0 +1,6 @@
+CYCLOPS — INTEGRATED AND PLAY MODE VERIFIED (2026-11-04)
+5 selected sheets69sprites15clips,threeauthoreddirections,rightmirror,RunWalkreuse. Original art identity preserved. Attack background-only correction retained; prior draft recorded.
+Actual Cyclops prefab preservesGUID, allreferences assigned,procedural removed. Maceimpact frame5 at.65s. Single slam damage2 radius2.2,acceptedhealthhitsonly; stun exactly1.4s. Local three-star effect responds to synchronized status time and clears expiration/death/respawn. No duplicated genericmelee impact.
+Compilepassed;64assetassertions+48actualisolatedPlayModeassertionspassed. Realpatrol,idle,chase,windup,impact,hurt,death,finalcorpse; invulnerability,outsidearea,multiplecolliders,stunexpiry,death/respawncleanup;localPhotonstreamroundtrip. Browser24views loaded and screenshot visually inspected.
+Pending manual Orgate camera/players,dizzy visual at normal gameplay distance, two-client Photon transport/mastermigration/latejoin. Not tested those.
+Next SpikesDemon seven-state art and charge/contact-only vulnerability. No commit/push.

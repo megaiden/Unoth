@@ -1,0 +1,492 @@
+{
+  "enemyName": "Cyclops",
+  "outputFolder": "Assets/Art/Enemies/Cyclops/Animation",
+  "sheets": [
+    {
+      "path": "Assets/Art/Enemies/Cyclops/Sheets/Cyclops_Idle.png",
+      "action": "Idle",
+      "rowDirections": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "cols": 3,
+      "rows": 3,
+      "ppu": 414,
+      "pivotY": 0.0,
+      "fps": 5,
+      "rects": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 414,
+          "height": 415,
+          "pivotX": 0.5,
+          "pivotY": 0.026506024096385583
+        },
+        {
+          "x": 414,
+          "y": 0,
+          "width": 398,
+          "height": 415,
+          "pivotX": 0.5,
+          "pivotY": 0.026506024096385583
+        },
+        {
+          "x": 812,
+          "y": 0,
+          "width": 410,
+          "height": 415,
+          "pivotX": 0.5,
+          "pivotY": 0.026506024096385583
+        },
+        {
+          "x": 0,
+          "y": 415,
+          "width": 408,
+          "height": 402,
+          "pivotX": 0.5,
+          "pivotY": 0.03233830845771146
+        },
+        {
+          "x": 408,
+          "y": 415,
+          "width": 398,
+          "height": 402,
+          "pivotX": 0.5,
+          "pivotY": 0.03233830845771146
+        },
+        {
+          "x": 806,
+          "y": 415,
+          "width": 416,
+          "height": 402,
+          "pivotX": 0.5,
+          "pivotY": 0.03233830845771146
+        },
+        {
+          "x": 0,
+          "y": 817,
+          "width": 395,
+          "height": 470,
+          "pivotX": 0.5,
+          "pivotY": 0.03191489361702127
+        },
+        {
+          "x": 395,
+          "y": 817,
+          "width": 400,
+          "height": 470,
+          "pivotX": 0.5,
+          "pivotY": 0.03191489361702127
+        },
+        {
+          "x": 795,
+          "y": 817,
+          "width": 427,
+          "height": 470,
+          "pivotX": 0.5,
+          "pivotY": 0.03191489361702127
+        }
+      ]
+    },
+    {
+      "path": "Assets/Art/Enemies/Cyclops/Sheets/Cyclops_Walk.png",
+      "action": "Walk",
+      "rowDirections": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "cols": 6,
+      "rows": 3,
+      "ppu": 276,
+      "pivotY": 0.03389830508474578,
+      "fps": 8
+    },
+    {
+      "path": "Assets/Art/Enemies/Cyclops/Sheets/Cyclops_Attack.png",
+      "action": "Attack",
+      "rowDirections": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "cols": 6,
+      "rows": 3,
+      "ppu": 219,
+      "pivotY": 0.0,
+      "fps": 6.153846153846153,
+      "rects": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 310,
+          "height": 294,
+          "pivotX": 0.5,
+          "pivotY": 0.0
+        },
+        {
+          "x": 310,
+          "y": 0,
+          "width": 281,
+          "height": 294,
+          "pivotX": 0.5,
+          "pivotY": 0.0
+        },
+        {
+          "x": 591,
+          "y": 0,
+          "width": 301,
+          "height": 294,
+          "pivotX": 0.5,
+          "pivotY": 0.0
+        },
+        {
+          "x": 892,
+          "y": 0,
+          "width": 282,
+          "height": 294,
+          "pivotX": 0.5,
+          "pivotY": 0.0
+        },
+        {
+          "x": 1174,
+          "y": 0,
+          "width": 293,
+          "height": 294,
+          "pivotX": 0.5,
+          "pivotY": 0.0
+        },
+        {
+          "x": 1467,
+          "y": 0,
+          "width": 307,
+          "height": 294,
+          "pivotX": 0.5,
+          "pivotY": 0.0
+        },
+        {
+          "x": 0,
+          "y": 294,
+          "width": 310,
+          "height": 289,
+          "pivotX": 0.5,
+          "pivotY": 0.0034602076124568004
+        },
+        {
+          "x": 310,
+          "y": 294,
+          "width": 300,
+          "height": 289,
+          "pivotX": 0.5,
+          "pivotY": 0.0034602076124568004
+        },
+        {
+          "x": 610,
+          "y": 294,
+          "width": 274,
+          "height": 289,
+          "pivotX": 0.5,
+          "pivotY": 0.0034602076124568004
+        },
+        {
+          "x": 884,
+          "y": 294,
+          "width": 285,
+          "height": 289,
+          "pivotX": 0.5,
+          "pivotY": 0.0034602076124568004
+        },
+        {
+          "x": 1169,
+          "y": 294,
+          "width": 309,
+          "height": 289,
+          "pivotX": 0.5,
+          "pivotY": 0.0034602076124568004
+        },
+        {
+          "x": 1478,
+          "y": 294,
+          "width": 296,
+          "height": 289,
+          "pivotX": 0.5,
+          "pivotY": 0.0034602076124568004
+        },
+        {
+          "x": 0,
+          "y": 583,
+          "width": 278,
+          "height": 304,
+          "pivotX": 0.5,
+          "pivotY": 0.052631578947368474
+        },
+        {
+          "x": 278,
+          "y": 583,
+          "width": 298,
+          "height": 304,
+          "pivotX": 0.5,
+          "pivotY": 0.052631578947368474
+        },
+        {
+          "x": 576,
+          "y": 583,
+          "width": 308,
+          "height": 304,
+          "pivotX": 0.5,
+          "pivotY": 0.052631578947368474
+        },
+        {
+          "x": 884,
+          "y": 583,
+          "width": 247,
+          "height": 304,
+          "pivotX": 0.5,
+          "pivotY": 0.052631578947368474
+        },
+        {
+          "x": 1131,
+          "y": 583,
+          "width": 337,
+          "height": 304,
+          "pivotX": 0.5,
+          "pivotY": 0.052631578947368474
+        },
+        {
+          "x": 1468,
+          "y": 583,
+          "width": 306,
+          "height": 304,
+          "pivotX": 0.5,
+          "pivotY": 0.052631578947368474
+        }
+      ]
+    },
+    {
+      "path": "Assets/Art/Enemies/Cyclops/Sheets/Cyclops_Hurt.png",
+      "action": "Hurt",
+      "rowDirections": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "cols": 3,
+      "rows": 3,
+      "ppu": 386,
+      "pivotY": 0.0,
+      "fps": 10,
+      "rects": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 437,
+          "height": 398,
+          "pivotX": 0.5,
+          "pivotY": 0.03266331658291455
+        },
+        {
+          "x": 437,
+          "y": 0,
+          "width": 380,
+          "height": 398,
+          "pivotX": 0.5,
+          "pivotY": 0.03266331658291455
+        },
+        {
+          "x": 817,
+          "y": 0,
+          "width": 444,
+          "height": 398,
+          "pivotX": 0.5,
+          "pivotY": 0.03266331658291455
+        },
+        {
+          "x": 0,
+          "y": 398,
+          "width": 474,
+          "height": 398,
+          "pivotX": 0.5,
+          "pivotY": 0.025125628140703515
+        },
+        {
+          "x": 474,
+          "y": 398,
+          "width": 396,
+          "height": 398,
+          "pivotX": 0.5,
+          "pivotY": 0.025125628140703515
+        },
+        {
+          "x": 870,
+          "y": 398,
+          "width": 391,
+          "height": 398,
+          "pivotX": 0.5,
+          "pivotY": 0.025125628140703515
+        },
+        {
+          "x": 0,
+          "y": 796,
+          "width": 423,
+          "height": 451,
+          "pivotX": 0.5,
+          "pivotY": 0.06208425720620847
+        },
+        {
+          "x": 423,
+          "y": 796,
+          "width": 381,
+          "height": 451,
+          "pivotX": 0.5,
+          "pivotY": 0.06208425720620847
+        },
+        {
+          "x": 804,
+          "y": 796,
+          "width": 457,
+          "height": 451,
+          "pivotX": 0.5,
+          "pivotY": 0.06208425720620847
+        }
+      ]
+    },
+    {
+      "path": "Assets/Art/Enemies/Cyclops/Sheets/Cyclops_Death.png",
+      "action": "Death",
+      "rowDirections": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "cols": 5,
+      "rows": 3,
+      "ppu": 249,
+      "pivotY": 0.0619195046439629,
+      "fps": 8,
+      "rects": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 327,
+          "height": 327,
+          "pivotX": 0.5,
+          "pivotY": 0.07033639143730885
+        },
+        {
+          "x": 327,
+          "y": 0,
+          "width": 320,
+          "height": 327,
+          "pivotX": 0.5,
+          "pivotY": 0.07033639143730885
+        },
+        {
+          "x": 647,
+          "y": 0,
+          "width": 306,
+          "height": 327,
+          "pivotX": 0.5,
+          "pivotY": 0.07033639143730885
+        },
+        {
+          "x": 953,
+          "y": 0,
+          "width": 316,
+          "height": 327,
+          "pivotX": 0.5,
+          "pivotY": 0.07033639143730885
+        },
+        {
+          "x": 1269,
+          "y": 0,
+          "width": 350,
+          "height": 327,
+          "pivotX": 0.5,
+          "pivotY": 0.07033639143730885
+        },
+        {
+          "x": 0,
+          "y": 327,
+          "width": 322,
+          "height": 313,
+          "pivotX": 0.5,
+          "pivotY": 0.06389776357827481
+        },
+        {
+          "x": 322,
+          "y": 327,
+          "width": 331,
+          "height": 313,
+          "pivotX": 0.5,
+          "pivotY": 0.06389776357827481
+        },
+        {
+          "x": 653,
+          "y": 327,
+          "width": 312,
+          "height": 313,
+          "pivotX": 0.5,
+          "pivotY": 0.06389776357827481
+        },
+        {
+          "x": 965,
+          "y": 327,
+          "width": 319,
+          "height": 313,
+          "pivotX": 0.5,
+          "pivotY": 0.06389776357827481
+        },
+        {
+          "x": 1284,
+          "y": 327,
+          "width": 335,
+          "height": 313,
+          "pivotX": 0.5,
+          "pivotY": 0.06389776357827481
+        },
+        {
+          "x": 0,
+          "y": 640,
+          "width": 303,
+          "height": 331,
+          "pivotX": 0.5,
+          "pivotY": 0.1570996978851964
+        },
+        {
+          "x": 303,
+          "y": 640,
+          "width": 317,
+          "height": 331,
+          "pivotX": 0.5,
+          "pivotY": 0.1570996978851964
+        },
+        {
+          "x": 620,
+          "y": 640,
+          "width": 325,
+          "height": 331,
+          "pivotX": 0.5,
+          "pivotY": 0.1570996978851964
+        },
+        {
+          "x": 945,
+          "y": 640,
+          "width": 344,
+          "height": 331,
+          "pivotX": 0.5,
+          "pivotY": 0.1570996978851964
+        },
+        {
+          "x": 1289,
+          "y": 640,
+          "width": 330,
+          "height": 331,
+          "pivotX": 0.5,
+          "pivotY": 0.1570996978851964
+        }
+      ]
+    }
+  ]
+}

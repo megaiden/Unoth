@@ -327,12 +327,13 @@ MonoBehaviour:
   rewardPickupResourcePathOverride: 
   rewardPreviewAnchor: {fileID: 137380844479145061}
   rewardSpawnPoint: {fileID: 137380844479145063}
-  presentationDuration: 2.5
+  presentationDuration: 0.65
   maximumRequestDistance: 2.75
   closedVisual: {fileID: 137380844199535104}
   openVisual: {fileID: 137380843261023857}
   audioSource: {fileID: 137380844479145049}
-  openSound: {fileID: 8300000, guid: 896f5109c11130849ad8cd0362119e83, type: 3}
+  openSound: {fileID: 8300000, guid: d0caf6f03d554761bb0122ea51a5e6dc, type: 3}
+  openSoundGain: 0.35
 --- !u!114 &137380844479145048
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -367,7 +368,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 8446176118346114079, guid: 43e5737af11bda8458cff2b7c698b953, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.726
+  m_Volume: 1
   m_Pitch: 1
   Loop: 0
   Mute: 0

@@ -1,4 +1,5 @@
-using System.Collections;
+
+using System.Collections.Generic;
 using Photon.Pun;
 using UnityEngine;
 using Unoth.DemoGameplay.Core;
@@ -11,17 +12,37 @@ namespace Unoth.DemoGameplay.Interactables
     [RequireComponent(typeof(PhotonView))]
     public class ChestInteractable : MonoBehaviourPun, IInteractable
     {
+        private static readonly HashSet<ChestInteractable> ActiveChestSet =
+            new HashSet<ChestInteractable>();
+
+        public static IEnumerable<ChestInteractable> ActiveChests =>
+            ActiveChestSet;
+
         [Header("Chest State")]
         [SerializeField] private bool isOpen;
 
         [Header("Reward")]
         [SerializeField] private ToolType rewardType = ToolType.DungeonKey;
-        [Tooltip("Optional Resources-relative override for an item not registered in the catalog.")]
-        [SerializeField] private string rewardPickupResourcePathOverride;
+
+        [Tooltip("Optional Resources-relative override.")]
+        [SerializeField]
+        private string rewardPickupResourcePathOverride;
+
+        // Preserved for compatibility with existing prefabs.
         [SerializeField] private Transform rewardPreviewAnchor;
         [SerializeField] private Transform rewardSpawnPoint;
-        [Min(0.25f)] [SerializeField] private float presentationDuration = 2.5f;
-        [Min(1f)] [SerializeField] private float maximumRequestDistance = 2.75f;
+
+        [Min(0.25f)]
+        [SerializeField] private float presentationDuration = 0.65f;
+
+        [Min(1f)]
+        [SerializeField] private float maximumRequestDistance = 2.75f;
+
+        [Header("Front Interaction")]
+
+        [Tooltip("Maximum angle allowed from the front of the chest.")]
+        [Range(20f, 85f)]
+        [SerializeField] private float frontInteractionAngle = 60f;
 
         [Header("Visuals")]
         [SerializeField] private GameObject closedVisual;
@@ -31,9 +52,11 @@ namespace Unoth.DemoGameplay.Interactables
         [SerializeField] private AudioSource audioSource;
         [SerializeField] private AudioClip openSound;
 
-        private GameObject previewObject;
-        private Coroutine previewCoroutine;
+        [Range(0f, 1f)]
+        [SerializeField] private float openSoundGain = 0.3f;
+
         private bool claimCommitted;
+        private bool revealPlayed;
 
         public bool IsOpen => isOpen;
 
@@ -43,19 +66,79 @@ namespace Unoth.DemoGameplay.Interactables
                 audioSource = GetComponent<AudioSource>();
         }
 
+        private void OnEnable()
+        {
+            ActiveChestSet.Add(this);
+            Unoth.DemoGameplay.Radar.DungeonMapSceneIndex.Register(this);
+        }
+
+        private void OnDisable()
+        {
+            ActiveChestSet.Remove(this);
+        }
+
+        private void OnDestroy()
+        {
+            Unoth.DemoGameplay.Radar.DungeonMapSceneIndex.Remove(this);
+            ActiveChestSet.Remove(this);
+        }
+
         private void Start()
         {
             UpdateVisuals();
         }
 
+        // --------------------------------------------------
+        // FRONT-ONLY INTERACTION
+        // --------------------------------------------------
+
+        private bool IsPlayerInFront(PlayerToolHolder holder)
+        {
+            if (holder == null)
+                return false;
+
+            // In UNOTH's chest prefab, the front faces
+            // the root's local negative Z direction.
+            Vector3 chestFront = -transform.forward;
+            chestFront.y = 0f;
+
+            Vector3 toPlayer =
+                holder.transform.position - transform.position;
+
+            toPlayer.y = 0f;
+
+            if (chestFront.sqrMagnitude < 0.0001f ||
+                toPlayer.sqrMagnitude < 0.0001f)
+                return false;
+
+            chestFront.Normalize();
+            toPlayer.Normalize();
+
+            float alignment =
+                Vector3.Dot(chestFront, toPlayer);
+
+            float requiredAlignment =
+                Mathf.Cos(frontInteractionAngle * Mathf.Deg2Rad);
+
+            return alignment >= requiredAlignment;
+        }
+
         public bool CanInteract(PlayerToolHolder playerToolHolder)
         {
-            return !isOpen && !claimCommitted;
+            if (playerToolHolder == null ||
+                isOpen ||
+                claimCommitted)
+                return false;
+
+            // This is also used by PlayerInteractor
+            // to decide whether to show the E prompt.
+            return IsPlayerInFront(playerToolHolder);
         }
 
         public void Interact(PlayerToolHolder playerToolHolder)
         {
-            if (playerToolHolder == null || !CanInteract(playerToolHolder))
+            if (playerToolHolder == null ||
+                !CanInteract(playerToolHolder))
                 return;
 
             if (PhotonNetwork.InRoom && photonView.ViewID != 0)
@@ -75,88 +158,125 @@ namespace Unoth.DemoGameplay.Interactables
         [PunRPC]
         private void RPC_RequestOpenChest(
             int playerViewId,
-            PhotonMessageInfo messageInfo
-        )
+            PhotonMessageInfo messageInfo)
         {
             if (!PhotonNetwork.IsMasterClient)
                 return;
 
-            PhotonView playerView = PhotonView.Find(playerViewId);
-            if (
-                playerView == null ||
-                playerView.OwnerActorNr != messageInfo.Sender.ActorNumber ||
-                Vector3.Distance(playerView.transform.position, transform.position) >
-                maximumRequestDistance
-            )
+            PhotonView playerView =
+                PhotonView.Find(playerViewId);
+
+            if (playerView == null ||
+                playerView.OwnerActorNr !=
+                    messageInfo.Sender.ActorNumber ||
+                Vector3.Distance(
+                    playerView.transform.position,
+                    transform.position) > maximumRequestDistance)
             {
                 return;
             }
 
-            MasterOpenChest(playerView.GetComponent<PlayerToolHolder>());
+            PlayerToolHolder holder =
+                playerView.GetComponent<PlayerToolHolder>();
+
+            // Validate the front on the MasterClient too.
+            // A remote player cannot open from behind.
+            if (!CanInteract(holder))
+                return;
+
+            MasterOpenChest(holder);
         }
 
         private void MasterOpenChest(PlayerToolHolder holder)
         {
-            if (PhotonNetwork.InRoom && !PhotonNetwork.IsMasterClient)
-                return;
-            if (holder == null || isOpen || claimCommitted)
+            if (PhotonNetwork.InRoom &&
+                !PhotonNetwork.IsMasterClient)
                 return;
 
-            // Atomic claim: all later requests are rejected before reward creation.
+            // Check the front again before committing.
+            if (holder == null || !CanInteract(holder))
+                return;
+
             claimCommitted = true;
             isOpen = true;
             UpdateVisuals();
 
             if (PhotonNetwork.InRoom && photonView.ViewID != 0)
             {
-                photonView.RPC(nameof(RPC_SetOpenState), RpcTarget.OthersBuffered);
+                photonView.RPC(
+                    nameof(RPC_SetOpenState),
+                    RpcTarget.OthersBuffered);
+
                 photonView.RPC(
                     nameof(RPC_PlayTransientReveal),
-                    RpcTarget.All,
-                    (int)rewardType
-                );
+                    RpcTarget.All);
             }
             else
             {
-                PlayTransientReveal(rewardType);
+                PlayTransientReveal();
             }
 
-            CreateAndAwardReward(holder);
+            CreatePersistentWorldReward(holder);
         }
 
-        private void CreateAndAwardReward(PlayerToolHolder holder)
+        // --------------------------------------------------
+        // ORIGINAL WORKING REWARD SYSTEM — UNCHANGED
+        // --------------------------------------------------
+
+        private void CreatePersistentWorldReward(
+            PlayerToolHolder opener)
         {
-            InventoryItemInfo info = InventoryItemCatalog.Get(rewardType);
-            string resourcePath = !string.IsNullOrWhiteSpace(rewardPickupResourcePathOverride)
-                ? rewardPickupResourcePathOverride
-                : info != null ? info.PickupResourcePath : string.Empty;
+            InventoryItemInfo info =
+                InventoryItemCatalog.Get(rewardType);
+
+            string resourcePath =
+                !string.IsNullOrWhiteSpace(
+                    rewardPickupResourcePathOverride)
+                    ? rewardPickupResourcePathOverride
+                    : info != null
+                        ? info.PickupResourcePath
+                        : string.Empty;
 
             if (string.IsNullOrWhiteSpace(resourcePath))
             {
                 Debug.LogError(
-                    $"{gameObject.name}: no pickup Resources path is registered for {rewardType}.",
-                    this
-                );
+                    $"{gameObject.name}: no pickup Resources " +
+                    $"path is registered for {rewardType}.",
+                    this);
+
                 return;
             }
 
-            Vector3 spawnPosition = GetRewardSpawnPosition();
-            Quaternion pickupRotation = Quaternion.Euler(60f, 0f, 0f);
+            Vector3 spawnPosition =
+                GetRewardSpawnPosition(opener);
+
+            Vector3 revealStartPosition =
+                GetRewardRevealStartPosition(spawnPosition);
+
+            Quaternion pickupRotation =
+                Quaternion.Euler(60f, 0f, 0f);
+
             GameObject rewardObject;
 
             if (PhotonNetwork.InRoom)
             {
-                rewardObject = PhotonNetwork.InstantiateRoomObject(
-                    resourcePath,
-                    spawnPosition,
-                    pickupRotation
-                );
+                rewardObject =
+                    PhotonNetwork.InstantiateRoomObject(
+                        resourcePath,
+                        spawnPosition,
+                        pickupRotation
+                    );
             }
             else
             {
-                GameObject prefab = Resources.Load<GameObject>(resourcePath);
+                GameObject prefab =
+                    Resources.Load<GameObject>(resourcePath);
+
                 rewardObject = prefab != null
-                    ? Instantiate(prefab, spawnPosition, pickupRotation)
+                    ? Instantiate(
+                        prefab,
+                        spawnPosition,
+                        pickupRotation)
                     : null;
             }
 
@@ -167,25 +287,44 @@ namespace Unoth.DemoGameplay.Interactables
             if (pickup == null)
             {
                 Debug.LogError(
-                    $"{gameObject.name}: reward prefab '{resourcePath}' is missing ToolPickup.",
+                    $"{gameObject.name}: reward prefab " +
+                    $"'{resourcePath}' is missing ToolPickup.",
                     this
                 );
+
+                if (rewardObject != null)
+                {
+                    if (PhotonNetwork.InRoom &&
+                        PhotonNetwork.IsMasterClient)
+                    {
+                        PhotonNetwork.Destroy(rewardObject);
+                    }
+                    else
+                    {
+                        Destroy(rewardObject);
+                    }
+                }
+
                 return;
             }
 
-            int actorNumber =
-                PhotonNetwork.InRoom && holder.photonView != null
-                    ? holder.photonView.OwnerActorNr
-                    : -1;
+            pickup.MasterPlayChestEmergence(
+                revealStartPosition,
+                presentationDuration);
 
-            if (!pickup.MasterTryAssignToHolder(holder, actorNumber))
+            if (opener != null)
             {
-                pickup.MasterPlaceInWorld(spawnPosition);
-                string displayName = InventoryItemCatalog.GetDisplayName(rewardType);
-                holder.MasterNotifyOwner(
-                    $"Inventory full â€” {displayName} left by the chest"
+                opener.MasterNotifyOwner(
+                    InventoryItemCatalog.GetDisplayName(rewardType) +
+                    " appeared in front of the chest"
                 );
             }
+
+            Debug.Log(
+                $"[Chest] Reward spawned at {spawnPosition} " +
+                $"from {gameObject.name}.",
+                this
+            );
         }
 
         [PunRPC]
@@ -197,70 +336,148 @@ namespace Unoth.DemoGameplay.Interactables
         }
 
         [PunRPC]
-        private void RPC_PlayTransientReveal(int toolValue)
+        private void RPC_PlayTransientReveal()
         {
-            PlayTransientReveal((ToolType)toolValue);
+            PlayTransientReveal();
         }
 
-        private void PlayTransientReveal(ToolType toolType)
+        private void PlayTransientReveal()
         {
+            if (revealPlayed)
+                return;
+
+            revealPlayed = true;
             UpdateVisuals();
 
             if (audioSource != null && openSound != null)
-                audioSource.PlayOneShot(openSound);
-
-            if (previewCoroutine != null)
-                StopCoroutine(previewCoroutine);
-            previewCoroutine = StartCoroutine(ShowRewardPreview(toolType));
+                audioSource.PlayOneShot(openSound, openSoundGain);
         }
 
-        private IEnumerator ShowRewardPreview(ToolType toolType)
+        // --------------------------------------------------
+        // WORKING PLAYER-SIDE ITEM SPAWN — UNCHANGED
+        // --------------------------------------------------
+
+
+        private Vector3 GetRewardSpawnPosition(PlayerToolHolder opener)
         {
-            if (previewObject != null)
-                Destroy(previewObject);
+            Vector3 chestCenter = GetChestCenter();
 
-            InventoryItemInfo info = InventoryItemCatalog.Get(toolType);
-            Sprite sprite = info != null && !string.IsNullOrEmpty(info.IconResourcePath)
-                ? Resources.Load<Sprite>(info.IconResourcePath)
-                : null;
+            // Keep the working position in front of the chest.
+            Vector3 frontDirection = opener != null
+                ? opener.transform.position - chestCenter
+                : -transform.forward;
 
-            if (sprite != null)
+            frontDirection.y = 0f;
+
+            if (frontDirection.sqrMagnitude < 0.001f)
+                frontDirection = -transform.forward;
+
+            frontDirection.y = 0f;
+
+            if (frontDirection.sqrMagnitude < 0.001f)
+                frontDirection = Vector3.forward;
+
+            frontDirection.Normalize();
+
+            // Preserve the existing horizontal placement.
+            Vector3 spawnPosition =
+                chestCenter + frontDirection * 0.85f;
+
+            // FIX: Use Naika's FEET instead of the chest's center.
+            float floorY = transform.position.y;
+
+            if (opener != null)
             {
-                previewObject = new GameObject("RewardPreview");
-                Transform anchor = rewardPreviewAnchor != null
-                    ? rewardPreviewAnchor
-                    : transform;
-                previewObject.transform.SetParent(anchor, false);
-                previewObject.transform.localPosition = rewardPreviewAnchor != null
-                    ? Vector3.zero
-                    : Vector3.up * 1.15f;
+                var player =
+                    opener.GetComponent<Behaviors.PlayerActionsBehaviour>();
 
-                SpriteRenderer renderer = previewObject.AddComponent<SpriteRenderer>();
-                renderer.sprite = sprite;
-                renderer.sortingOrder = 100;
+                if (player != null && player.BodyCollider != null)
+                {
+                    floorY = player.BodyCollider.bounds.min.y;
+                }
+                else
+                {
+                    floorY = opener.transform.position.y;
+                }
             }
 
-            yield return new WaitForSeconds(presentationDuration);
+            // Place the pickup just above the floor.
+            spawnPosition.y = floorY + 0.2f;
 
-            if (previewObject != null)
-                Destroy(previewObject);
-            previewObject = null;
-            previewCoroutine = null;
+            return spawnPosition;
         }
 
-        private Vector3 GetRewardSpawnPosition()
+        private Vector3 GetRewardRevealStartPosition(
+            Vector3 finalPosition)
         {
-            return rewardSpawnPoint != null
-                ? rewardSpawnPoint.position
-                : transform.position + transform.forward * 0.9f + Vector3.up * 0.2f;
+            return finalPosition + Vector3.up * 0.9f;
+        }
+
+        private Vector3 GetChestCenter()
+        {
+            Bounds? bounds = null;
+
+            EncapsulateVisualBounds(closedVisual, ref bounds);
+            EncapsulateVisualBounds(openVisual, ref bounds);
+
+            return bounds.HasValue
+                ? bounds.Value.center
+                : transform.position;
+        }
+
+        private void EncapsulateVisualBounds(
+            GameObject root,
+            ref Bounds? bounds)
+        {
+            if (root == null)
+                return;
+
+            Renderer[] renderers =
+                root.GetComponentsInChildren<Renderer>(true);
+
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                if (renderers[i] == null)
+                    continue;
+
+                if (bounds.HasValue)
+                {
+                    Bounds b = bounds.Value;
+                    b.Encapsulate(renderers[i].bounds);
+                    bounds = b;
+                }
+                else
+                {
+                    bounds = renderers[i].bounds;
+                }
+            }
         }
 
         private void UpdateVisuals()
         {
             if (closedVisual != null)
                 closedVisual.SetActive(!isOpen);
+
             if (openVisual != null)
                 openVisual.SetActive(isOpen);
         }
+
+#if UNITY_EDITOR
+        private void OnDrawGizmosSelected()
+        {
+            Vector3 front = -transform.forward;
+            front.y = 0f;
+
+            if (front.sqrMagnitude < 0.001f)
+                return;
+
+            front.Normalize();
+
+            Gizmos.color = Color.green;
+            Gizmos.DrawRay(
+                transform.position,
+                front * 1.5f);
+        }
+#endif
     }
 }

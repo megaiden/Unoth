@@ -37,6 +37,12 @@ namespace Unoth.DemoGameplay.Player
 
             [Tooltip("Optional action label above the icon. Created automatically when empty.")]
             public Text actionPrompt;
+            [NonSerialized] public RectTransform keycap;
+            [NonSerialized] public GameObject spacebar;
+            [NonSerialized] public GameplayAction action;
+            [NonSerialized] public bool promptEligible;
+            [NonSerialized] public ToolType contextualItem;
+            [NonSerialized] public Image bowCharge;
 
             public bool HasVisual => spriteRenderer != null || image != null;
         }
@@ -53,6 +59,25 @@ namespace Unoth.DemoGameplay.Player
 
         private bool warnedAboutMissingSlots;
         private GameplayInputRouter inputRouter;
+        private PlayerInteractor interactor;
+        private readonly SlotBinding worldPrompt = new SlotBinding();
+        private Component worldTarget;
+        private Collider[] worldTargetColliders;
+        [SerializeField] private PlayerToolHolder owner;
+
+        public void BindOwner(PlayerToolHolder player)
+        {
+            if (player == null) return;
+            owner = player;
+            GameplayInputRouter router = player.GetComponent<GameplayInputRouter>();
+            if (router != inputRouter)
+            {
+                if (inputRouter != null) inputRouter.DeviceChanged -= RefreshDisplayedInventory;
+                inputRouter = router;
+                if (inputRouter != null) inputRouter.DeviceChanged += RefreshDisplayedInventory;
+            }
+            interactor = player.GetComponent<PlayerInteractor>();
+        }
         private RectTransform promptOverlay;
         private Canvas promptCanvas;
         private ToolType[] displayedItems;
@@ -66,9 +91,13 @@ namespace Unoth.DemoGameplay.Player
         private float slotCenterX;
         private float slotCenterY;
         private readonly Vector3[] slotWorldCorners = new Vector3[4];
+        [Header("Keycap presentation (pixels at 1080p)")]
+        [SerializeField] private float keycapHeight = 22f;
+        [SerializeField] private float keycapGap = 6f;
 
         private void Awake()
         {
+            BindOwner(owner != null ? owner : GetComponentInParent<PlayerToolHolder>());
             EnsureSlotArray();
 
             if (autoBindSlotsByName)
@@ -76,12 +105,13 @@ namespace Unoth.DemoGameplay.Player
 
             CreateMissingRuntimeSlots();
             AutoBindMissingSlots(false);
-            inputRouter = transform.root.GetComponent<GameplayInputRouter>();
-            if (inputRouter != null)
-                inputRouter.DeviceChanged += RefreshDisplayedInventory;
+            BindOwner(owner != null ? owner : GetComponentInParent<PlayerToolHolder>());
             CacheInventoryLayout();
             EnsurePromptOverlay();
             MoveLegacyPromptsToOverlay();
+            for (int i = 0; i < slots.Length; i++) CreateKeycap(slots[i], i);
+            CreateKeycap(worldPrompt, PlayerToolHolder.MaximumSlots);
+            if (worldPrompt.keycap != null) worldPrompt.keycap.name = "WorldActionPrompt";
         }
 
         private void OnDestroy()
@@ -92,6 +122,8 @@ namespace Unoth.DemoGameplay.Player
 
         private void LateUpdate()
         {
+            if (owner == null || inputRouter == null || interactor == null)
+                BindOwner(owner != null ? owner : GetComponentInParent<PlayerToolHolder>());
             if (promptOverlay == null)
                 return;
 
@@ -100,29 +132,81 @@ namespace Unoth.DemoGameplay.Player
                     ? promptCanvas.worldCamera
                     : null;
 
+            // Screen-space camera canvases may inherit non-unit scale from the
+            // player. Measure their actual projection, not just localScale or
+            // CanvasScaler.scaleFactor. Typography is authored at normal size.
+            Vector2 origin = RectTransformUtility.WorldToScreenPoint(uiCamera, promptOverlay.TransformPoint(Vector3.zero));
+            float pixelsPerUnit = Vector2.Distance(origin,
+                RectTransformUtility.WorldToScreenPoint(uiCamera, promptOverlay.TransformPoint(Vector3.up)));
+            if (pixelsPerUnit < 0.0001f) return;
+            float screenScale = Mathf.Clamp(Screen.height / 1080f, 0.65f, 1.5f);
+
+            // One measurement for the entire row, not per-icon scaling.
+            float height = keycapHeight * screenScale;
+            UpdateWorldPrompt(uiCamera, pixelsPerUnit, height);
+            float baseline = float.NegativeInfinity;
+            for (int i = 0; i < slots.Length; i++)
+            {
+                if (slots[i]?.slotRoot == null || !slots[i].slotRoot.activeInHierarchy) continue;
+                RectTransform rect = slots[i].slotRoot.transform as RectTransform;
+                if (rect == null) continue;
+                rect.GetWorldCorners(slotWorldCorners);
+                Vector2 left = RectTransformUtility.WorldToScreenPoint(uiCamera, slotWorldCorners[1]);
+                Vector2 right = RectTransformUtility.WorldToScreenPoint(uiCamera, slotWorldCorners[2]);
+                height = Mathf.Min(height, Vector2.Distance(left, right) * 0.42f);
+                baseline = Mathf.Max(baseline, (left.y + right.y) * 0.5f);
+            }
+
             for (int i = 0; i < slots.Length; i++)
             {
                 SlotBinding slot = slots[i];
-                if (slot == null || slot.slotRoot == null ||
-                    slot.actionPrompt == null || !slot.actionPrompt.gameObject.activeSelf)
+                if (slot == null || slot.slotRoot == null || slot.keycap == null)
                 {
                     continue;
                 }
-
-                RectTransform promptRect = slot.actionPrompt.rectTransform;
+                // Inventory explains the binding, not nearby target availability.
+                bool show = slot.promptEligible && slot.slotRoot.activeInHierarchy;
+                slot.keycap.gameObject.SetActive(show);
+                if (!show) continue;
+                bool ready = inputRouter == null || inputRouter.IsPromptAvailable(slot.action);
+                if (slot.action == GameplayAction.Bow && slot.bowCharge == null)
+                {
+                    var bar = new GameObject("BowCharge", typeof(RectTransform), typeof(Image));
+                    bar.transform.SetParent(slot.keycap, false);
+                    slot.bowCharge = bar.GetComponent<Image>();
+                    slot.bowCharge.raycastTarget = false;
+                    slot.bowCharge.color = new Color(.4f,.9f,1f,1f);
+                    RectTransform rect = slot.bowCharge.rectTransform;
+                    rect.anchorMin = new Vector2(0,0); rect.anchorMax = new Vector2(0,0);
+                    rect.pivot = new Vector2(0,1); rect.anchoredPosition = new Vector2(0,-3);
+                }
+                if (slot.bowCharge != null)
+                {
+                    var bow = owner != null ? owner.GetComponent<Unoth.DemoGameplay.Combat.PlayerBowCombat>() : null;
+                    bool charging = slot.action == GameplayAction.Bow && bow != null && bow.IsCharging;
+                    slot.bowCharge.gameObject.SetActive(charging);
+                    if (charging) slot.bowCharge.rectTransform.sizeDelta = new Vector2(slot.keycap.rect.width * bow.Charge, 3);
+                }
+                slot.actionPrompt.color = ready ? Color.white : new Color(.6f, .6f, .6f, 1f);
+                slot.spacebar.GetComponent<Image>().color = ready ? new Color(.9f, .9f, .85f) : new Color(.6f, .6f, .6f);
+                RectTransform promptRect = slot.keycap;
                 RectTransform slotRect = slot.slotRoot.transform as RectTransform;
                 if (slotRect == null)
                     continue;
                 slotRect.GetWorldCorners(slotWorldCorners);
                 Vector3 topCenter = (slotWorldCorners[1] + slotWorldCorners[2]) * 0.5f;
                 Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(uiCamera, topCenter);
+                // Keep the keycap narrower than its slot even on unusual HUD scales.
+                float scale = height / (22f * pixelsPerUnit);
+                promptRect.localScale = Vector3.one * scale;
+                screenPoint.y = baseline + keycapGap * screenScale + height * 0.5f;
                 if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
                     promptOverlay,
                     screenPoint,
                     uiCamera,
                     out Vector2 localPoint))
                 {
-                    promptRect.anchoredPosition = localPoint + new Vector2(0f, 22f);
+                    promptRect.anchoredPosition = localPoint;
                 }
             }
         }
@@ -310,7 +394,7 @@ namespace Unoth.DemoGameplay.Player
         {
             if (inventoryContainer == null)
                 CacheInventoryLayout();
-            float half = (capacity - 1) * 0.5f;
+            float half = (PlayerToolHolder.BaseCapacity - 1) * 0.5f;
             for (int i = 0; i < slots.Length; i++)
             {
                 RectTransform rect = slots[i].slotRoot != null
@@ -333,7 +417,7 @@ namespace Unoth.DemoGameplay.Player
                 size.x = baseBackgroundWidths[i] + expansion;
                 background.sizeDelta = size;
                 Vector2 position = background.anchoredPosition;
-                position.x = slotCenterX;
+                position.x = slotCenterX + expansion * 0.5f;
                 background.anchoredPosition = position;
             }
         }
@@ -355,7 +439,7 @@ namespace Unoth.DemoGameplay.Player
 
             for (int i = 0; toolIcons != null && i < toolIcons.Length; i++)
             {
-                if (toolIcons[i].toolType == toolType)
+                if (toolIcons[i].toolType == toolType && toolIcons[i].icon != null)
                     return toolIcons[i].icon;
             }
 
@@ -408,7 +492,7 @@ namespace Unoth.DemoGameplay.Player
 
         private void AutoBindMissingSlots(bool logResults)
         {
-            Transform playerRoot = transform.root;
+            Transform playerRoot = owner != null ? owner.transform : transform;
 
             for (int i = 0; i < PlayerToolHolder.MaximumSlots; i++)
             {
@@ -571,28 +655,65 @@ namespace Unoth.DemoGameplay.Player
                 info != null &&
                 info.GameplayAction != GameplayAction.None &&
                 (info.ActionKind == InventoryActionKind.Direct ||
-                 (info.ActionKind == InventoryActionKind.Consumable && selected));
-
-            if (shouldShow && slot.actionPrompt == null)
-            {
-                EnsurePromptOverlay();
-                if (promptOverlay != null)
-                    slot.actionPrompt = CreateActionPrompt(promptOverlay);
-            }
+                 (info.ActionKind == InventoryActionKind.Contextual &&
+                  (item == ToolType.Lamp || item == ToolType.Glove)) ||
+                 info.ActionKind == InventoryActionKind.Consumable);
+            slot.contextualItem = info != null && info.ActionKind == InventoryActionKind.Contextual ? item : ToolType.None;
+            slot.action = info != null ? info.GameplayAction : GameplayAction.None;
+            slot.promptEligible = shouldShow;
 
             if (slot.actionPrompt == null)
                 return;
 
-            slot.actionPrompt.gameObject.SetActive(shouldShow);
+            if (slot.keycap == null) return;
+            slot.keycap.gameObject.SetActive(shouldShow);
             if (!shouldShow)
                 return;
 
             if (inputRouter == null)
-                inputRouter = transform.root.GetComponent<GameplayInputRouter>();
+                BindOwner(owner != null ? owner : GetComponentInParent<PlayerToolHolder>());
 
             slot.actionPrompt.text = inputRouter != null
                 ? inputRouter.GetPrompt(info.GameplayAction)
                 : string.Empty;
+            bool space = inputRouter != null && inputRouter.UsesSpacebar(info.GameplayAction);
+            slot.actionPrompt.gameObject.SetActive(!space);
+            slot.spacebar.SetActive(space);
+            slot.keycap.sizeDelta = new Vector2(space ? 36f : Mathf.Max(26f, slot.actionPrompt.text.Length * 9f + 10f), 22f);
+            slot.actionPrompt.rectTransform.sizeDelta = slot.keycap.sizeDelta;
+        }
+
+        private void UpdateWorldPrompt(Camera uiCamera, float pixelsPerUnit, float height)
+        {
+            if (worldPrompt.keycap == null) return;
+            Component target = null; GameplayAction action = GameplayAction.None;
+            bool available = owner != null && interactor != null && inputRouter != null &&
+                interactor.TryGetWorldPrompt(out target, out action);
+            if (!available) { worldPrompt.keycap.gameObject.SetActive(false); worldTarget = null; return; }
+            var movement = owner.GetComponent<Behaviors.PlayerActionsBehaviour>();
+            Camera camera = movement != null && movement.camera != null ? movement.camera : Camera.main;
+            if (camera == null || target == null) { worldPrompt.keycap.gameObject.SetActive(false); return; }
+            if (target != worldTarget)
+            { worldTarget = target; worldTargetColliders = target.GetComponentsInChildren<Collider>(); }
+            Bounds bounds = new Bounds(target.transform.position, Vector3.zero);
+            bool found = false;
+            foreach (var collider in worldTargetColliders)
+            {
+                if (collider == null || !collider.enabled || !collider.gameObject.activeInHierarchy) continue;
+                if (!found) { bounds = collider.bounds; found = true; } else bounds.Encapsulate(collider.bounds);
+            }
+            Vector3 screen = camera.WorldToScreenPoint(new Vector3(bounds.center.x, bounds.max.y + .18f, bounds.center.z));
+            bool visible = screen.z > 0 && screen.x >= 0 && screen.x <= Screen.width && screen.y >= 0 && screen.y <= Screen.height;
+            worldPrompt.keycap.gameObject.SetActive(visible);
+            if (!visible) return;
+            worldPrompt.actionPrompt.text = inputRouter.GetPrompt(action);
+            bool space = inputRouter.UsesSpacebar(action);
+            worldPrompt.actionPrompt.gameObject.SetActive(!space); worldPrompt.spacebar.SetActive(space);
+            worldPrompt.keycap.sizeDelta = new Vector2(space ? 36f : Mathf.Max(26f, worldPrompt.actionPrompt.text.Length * 9f + 10f), 22f);
+            worldPrompt.actionPrompt.rectTransform.sizeDelta = worldPrompt.keycap.sizeDelta;
+            worldPrompt.keycap.localScale = Vector3.one * (height / (22f * pixelsPerUnit));
+            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(promptOverlay, screen, uiCamera, out Vector2 local))
+                worldPrompt.keycap.anchoredPosition = local;
         }
 
         private void EnsurePromptOverlay()
@@ -602,7 +723,7 @@ namespace Unoth.DemoGameplay.Player
 
             promptCanvas = GetComponentInParent<Canvas>(true);
             if (promptCanvas == null)
-                promptCanvas = transform.root.GetComponentInChildren<Canvas>(true);
+                promptCanvas = (owner != null ? owner.transform : transform).GetComponentInChildren<Canvas>(true);
             if (promptCanvas == null)
                 return;
 
@@ -638,15 +759,39 @@ namespace Unoth.DemoGameplay.Player
                 if (slot == null || slot.actionPrompt == null)
                     continue;
 
-                RectTransform promptRect = slot.actionPrompt.rectTransform;
-                promptRect.SetParent(promptOverlay, false);
-                promptRect.anchorMin = new Vector2(0.5f, 0.5f);
-                promptRect.anchorMax = new Vector2(0.5f, 0.5f);
-                promptRect.pivot = new Vector2(0.5f, 0.5f);
-                promptRect.sizeDelta = new Vector2(72f, 26f);
-                promptRect.localScale = Vector3.one;
-                slot.actionPrompt.fontSize = 15;
+                slot.actionPrompt.gameObject.SetActive(false);
+                Destroy(slot.actionPrompt.gameObject);
+                slot.actionPrompt = null;
             }
+        }
+
+        private void CreateKeycap(SlotBinding slot, int index)
+        {
+            if (promptOverlay == null || slot.keycap != null) return;
+            GameObject key = new GameObject("Prompt" + (index + 1), typeof(RectTransform), typeof(Image), typeof(Outline));
+            key.transform.SetParent(promptOverlay, false);
+            slot.keycap = key.GetComponent<RectTransform>();
+            slot.keycap.sizeDelta = new Vector2(26f, 22f);
+            Image background = key.GetComponent<Image>();
+            background.color = new Color(0.035f, 0.04f, 0.045f, 0.88f);
+            background.raycastTarget = false;
+            Outline border = key.GetComponent<Outline>();
+            border.effectColor = new Color(0.8f, 0.8f, 0.72f, 0.5f);
+            border.effectDistance = new Vector2(1f, -1f);
+            slot.actionPrompt = CreateActionPrompt(key.transform);
+            slot.actionPrompt.rectTransform.sizeDelta = new Vector2(26f, 22f);
+            slot.actionPrompt.fontSize = 14;
+            slot.actionPrompt.fontStyle = FontStyle.Normal;
+            slot.actionPrompt.horizontalOverflow = HorizontalWrapMode.Overflow;
+            slot.actionPrompt.verticalOverflow = VerticalWrapMode.Overflow;
+            GameObject bar = new GameObject("Spacebar", typeof(RectTransform), typeof(Image));
+            bar.transform.SetParent(key.transform, false);
+            bar.GetComponent<RectTransform>().sizeDelta = new Vector2(22f, 2f);
+            bar.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -3f);
+            bar.GetComponent<Image>().raycastTarget = false;
+            bar.GetComponent<Image>().color = new Color(0.9f, 0.9f, 0.85f);
+            slot.spacebar = bar;
+            key.SetActive(false);
         }
 
         private static Text CreateActionPrompt(Transform overlay)

@@ -9,6 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8200000000000000001}
+  - component: {fileID: 8991000000000000030}
+  - component: {fileID: 8990000000000000000}
   - component: {fileID: 8200000000000000002}
   - component: {fileID: 8200000000000000003}
   - component: {fileID: 8200000000000000004}
@@ -33,13 +35,89 @@ Transform:
   m_GameObject: {fileID: 8200000000000000000}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7811069793318880839}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8991000000000000030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8200000000000000000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 354a034a6eab4db890d4ba1a081f3dad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bonusMaxHealth: 0.35
+  bonusSpeed: 0.2
+--- !u!114 &8990000000000000000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8200000000000000000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 714afb350913472a9b85261dccf87dad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spriteRenderer: {fileID: 4553251506495306454}
+  animator: {fileID: 8990000000000000001}
+  sequences:
+  - action: 0
+    facing: 0
+    clip: {fileID: 7400000, guid: 604c17e2dc15e1a42a30af64c3257f98, type: 2}
+  - action: 0
+    facing: 3
+    clip: {fileID: 7400000, guid: 6d3ca05c661f6c343bb4412f35e7a2b0, type: 2}
+  - action: 0
+    facing: 1
+    clip: {fileID: 7400000, guid: 7a3f84b849e93d94eaa847c55cb47f90, type: 2}
+  - action: 1
+    facing: 0
+    clip: {fileID: 7400000, guid: 91f4b1ddec1157d4792bd0205e6c81bc, type: 2}
+  - action: 1
+    facing: 3
+    clip: {fileID: 7400000, guid: 9c4e033c051a7ee4d9d70e91997790db, type: 2}
+  - action: 1
+    facing: 1
+    clip: {fileID: 7400000, guid: cacb183ff5ace884c83e830721c1ce26, type: 2}
+  - action: 3
+    facing: 0
+    clip: {fileID: 7400000, guid: 0f9e644b3034c70459ee148a2d2f4c90, type: 2}
+  - action: 3
+    facing: 3
+    clip: {fileID: 7400000, guid: cd7fd18b0a9ba614388ae5800793d044, type: 2}
+  - action: 3
+    facing: 1
+    clip: {fileID: 7400000, guid: 1dec912e77aa3da44b1664028527de17, type: 2}
+  - action: 4
+    facing: 0
+    clip: {fileID: 7400000, guid: 90fc845082fc8a043bd908e3b42a5490, type: 2}
+  - action: 4
+    facing: 3
+    clip: {fileID: 7400000, guid: 213f732293d74c44fa947498a48de735, type: 2}
+  - action: 4
+    facing: 1
+    clip: {fileID: 7400000, guid: 7efac7f06ce9c3842ae3cb7bfa0fff66, type: 2}
+  - action: 5
+    facing: 0
+    clip: {fileID: 7400000, guid: a9b94b222e460d24d8df5076f2893420, type: 2}
+  - action: 5
+    facing: 3
+    clip: {fileID: 7400000, guid: 57fc74c1d24b6174db0e94b24241fab3, type: 2}
+  - action: 5
+    facing: 1
+    clip: {fileID: 7400000, guid: 81d6f898303a99b43949d02f2460ba69, type: 2}
+  runSpeedThreshold: 1.3
+  runPlaybackSpeed: 1.5
 --- !u!54 &8200000000000000002
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -136,19 +214,31 @@ MonoBehaviour:
   detectionRadius: 6
   loseTargetDistance: 8
   loseSightDelay: 1.4
+  maxChaseDistanceFromHome: 8
   chaseSpeed: 1.7
   lineOfSightObstructions:
     serializedVersion: 2
     m_Bits: 18432
+  lockToGroundPlane: 1
+  groundSupportMask:
+    serializedVersion: 2
+    m_Bits: 8193
+  groundProbeHeight: 1.25
+  groundProbeDistance: 2.5
+  groundHeightTolerance: 0.35
   attackRange: 1.05
   attackCooldown: 1.25
   attackImpactDelay: 0.32
   attackRecovery: 0.62
   attackDamage: 1
-  enemyRigidbody: {fileID: 0}
-  networkHealth: {fileID: 0}
+  bowHitstunMultiplier: 1
+  resistBowDuringAttack: 0
+  enemyRigidbody: {fileID: 8200000000000000002}
+  networkHealth: {fileID: 8200000000000000005}
   animator: {fileID: 0}
   spriteAnimator: {fileID: 0}
+  proceduralAnimator: {fileID: 0}
+  frameAnimator: {fileID: 8990000000000000000}
   behaviorProfile: {fileID: 6427343248549179884}
   reactionAudioSource: {fileID: 0}
   hurtShriek: {fileID: 0}
@@ -172,9 +262,12 @@ MonoBehaviour:
   fleeHealthFraction: 0.3
   fleeDuration: 1.8
   fleeSpeed: 2.6
+  fireAvoidSpeed: 1.25
+  fireCommitment: 0.7
+  fireExitMargin: 0.65
   fleeDistance: 4
   fleeRepathInterval: 0.35
-  hurtPause: 0.22
+  hurtPause: 0.3
   appliedStatus: 0
   appliedStatusDuration: 0
   statusHitsRequired: 1
@@ -200,6 +293,12 @@ MonoBehaviour:
   statusDuration: 0
   areaRadius: 0
   circleTarget: 1
+  bowWindup: 0.38
+  bowRecovery: 0.19
+  bowVisual: {fileID: 7811069793318880839}
+  downBowSocket: {x: 0.28, y: 0.45, z: 0}
+  upBowSocket: {x: -0.12, y: 0.9, z: 0}
+  leftBowSocket: {x: -0.38, y: 0.56, z: 0}
 --- !u!114 &7709397120947950455
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222,6 +321,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7811069793318880839}
+  - component: {fileID: 8990000000000000001}
   - component: {fileID: 4553251506495306454}
   m_Layer: 10
   m_Name: Visual
@@ -238,13 +338,33 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8384057778169532201}
   m_LocalRotation: {x: 0.5, y: 0, z: 0, w: 0.8660254}
-  m_LocalPosition: {x: 0, y: 0.35, z: 0}
+  m_LocalPosition: {x: 0, y: 0.02, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8200000000000000001}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &8990000000000000001
+Animator:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8384057778169532201}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 44b6b0943a09ccd44be822f89e99bc55, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!212 &4553251506495306454
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -265,7 +385,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 6f0731f966ee2784e8888c829bad2883, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -286,7 +406,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 3
-  m_Sprite: {fileID: -6584210845227808757, guid: 172c4acce1c3bfd47a43018f6231e5d0, type: 3}
+  m_Sprite: {fileID: 1838474731, guid: 7725e8332edfed544a9267cf736b895d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

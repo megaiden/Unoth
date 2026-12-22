@@ -28,7 +28,9 @@ namespace Unoth.DemoGameplay.Enemies
         [Range(0.05f, 0.9f)] [SerializeField] private float fleeHealthFraction = 0.3f;
         [Min(0.1f)] [SerializeField] private float fleeDuration = 1.8f;
         [Min(0.1f)] [SerializeField] private float fleeSpeed = 2.6f;
-        [Min(0.1f)] [SerializeField] private float fireAvoidSpeed = 2.6f;
+        [Min(0.1f)] [SerializeField] private float fireAvoidSpeed = 1.25f;
+        [Min(0.1f)] [SerializeField] private float fireCommitment = 0.7f;
+        [Min(0f)] [SerializeField] private float fireExitMargin = 0.65f;
         [Min(0.5f)] [SerializeField] private float fleeDistance = 4f;
         [Min(0.05f)] [SerializeField] private float fleeRepathInterval = 0.35f;
         [Min(0.1f)] [SerializeField] private float hurtPause = 0.22f;
@@ -48,6 +50,8 @@ namespace Unoth.DemoGameplay.Enemies
         public float FleeDuration => fleeDuration;
         public float FleeSpeed => fleeSpeed;
         public float FireAvoidSpeed => fireAvoidSpeed;
+        public float FireCommitment => fireCommitment;
+        public float FireExitMargin => fireExitMargin;
         public float FleeDistance => fleeDistance;
         public float FleeRepathInterval => fleeRepathInterval;
         public float HurtPause => hurtPause;
@@ -75,15 +79,15 @@ namespace Unoth.DemoGameplay.Enemies
             {
                 case EnemyArchetype.BrownSpider:
                     fleeSpeed = 1.2f;
-                    fireAvoidSpeed = 2.5f;
+                    fireAvoidSpeed = 1.25f;
                     break;
                 case EnemyArchetype.RedBlackSpider:
                     fleeSpeed = 1.3f;
-                    fireAvoidSpeed = 2.5f;
+                    fireAvoidSpeed = 1.45f;
                     break;
                 case EnemyArchetype.GreenSpider:
                     fleeSpeed = 1.8f;
-                    fireAvoidSpeed = 3f;
+                    fireAvoidSpeed = 1.9f;
                     break;
             }
             if (value == EnemyArchetype.RedBlackSpider)

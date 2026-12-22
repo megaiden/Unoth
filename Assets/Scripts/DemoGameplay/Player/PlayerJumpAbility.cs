@@ -48,12 +48,21 @@ namespace Unoth.DemoGameplay.Player
         [SerializeField] private PlayerActionsBehaviour movementController;
         [SerializeField] private PlayerToolHolder toolHolder;
         [SerializeField] private GameplayInputRouter inputRouter;
+        [SerializeField] private PlayerActionPresentation presentation;
+        [Tooltip("Zero friction only while airborne; solid collisions remain enabled.")]
+        [SerializeField] private PhysicMaterial airborneMaterial;
+        private PhysicMaterial groundMaterial;
+        private PhysicMaterial fallbackAirborneMaterial;
+        private bool airborneMaterialApplied;
 
         private float jumpStartedAt;
         private float nextAllowedJumpTime;
         private bool hasLeftGround;
+        private float airSpeed;
+        private readonly RaycastHit[] airHits = new RaycastHit[64];
 
         public bool IsJumping { get; private set; }
+        public bool IsCooldownReady => !IsJumping && Time.time >= nextAllowedJumpTime;
 
         private bool IsLocalOwner =>
             !PhotonNetwork.InRoom || photonView.IsMine;
@@ -74,6 +83,7 @@ namespace Unoth.DemoGameplay.Player
 
             if (inputRouter == null)
                 inputRouter = GetComponent<GameplayInputRouter>();
+            if (presentation == null) presentation = GetComponent<PlayerActionPresentation>();
         }
 
         private void Update()
@@ -86,13 +96,24 @@ namespace Unoth.DemoGameplay.Player
                 : Input.GetKeyDown(jumpKey);
 
             if (pressed)
+            {
+                // Read at the action boundary regardless of component Update order.
+                movementController?.ReadMovementInput();
                 TryJump();
+            }
         }
 
         private void FixedUpdate()
         {
             if (!IsLocalOwner || !IsJumping)
                 return;
+            PlayerMovementLockReason interrupted = movementController.ActiveMovementLocks &
+                (PlayerMovementLockReason.Dead | PlayerMovementLockReason.Stunned | PlayerMovementLockReason.Webbed);
+            if (interrupted != PlayerMovementLockReason.None)
+            {
+                FinishJump(false);
+                return;
+            }
 
             if (!hasLeftGround && !IsGrounded())
                 hasLeftGround = true;
@@ -106,7 +127,45 @@ namespace Unoth.DemoGameplay.Player
                 Time.time - jumpStartedAt >= maximumJumpStateTime;
 
             if (landed || safetyTimeout)
-                FinishJump();
+            { FinishJump(); return; }
+
+            // Read the live input at physics frequency. The movement Update can
+            // run before or after this component, so relying only on its cached
+            // vector can leave air steering permanently at zero.
+            movementController.ReadMovementInput();
+
+            // The jump supplies vertical velocity only. Horizontal movement is
+            // driven exclusively by the direction currently held by the player.
+            // Collision/edge clearance still blocks genuinely obstructed paths.
+            Vector3 steering = movementController.CurrentMoveDirection;
+            steering.y = 0f;
+            Vector3 horizontal = Vector3.ClampMagnitude(steering, 1f) * airSpeed * movementController.EffectiveMovementMultiplier;
+            if (!CanTravelAirborne(horizontal * Time.fixedDeltaTime)) horizontal = Vector3.zero;
+            playerRigidbody.velocity = new Vector3(horizontal.x, playerRigidbody.velocity.y, horizontal.z);
+        }
+
+        private bool CanTravelAirborne(Vector3 delta)
+        {
+            if (delta.sqrMagnitude < .000001f) return true;
+            Bounds bounds = Unoth.DemoGameplay.World.PlanarCollisionProbe.PhysicsBounds(bodyCollider);
+            // Keep the feet clear before driving across a ledge. A capsule-only
+            // sweep can treat its rounded lower end as a ramp and add height.
+            int count = Physics.BoxCastNonAlloc(bounds.center,
+                Vector3.Max(Vector3.one * .01f, bounds.extents - Vector3.one * .01f),
+                delta.normalized, airHits, Quaternion.identity, delta.magnitude + .02f,
+                Physics.AllLayers, QueryTriggerInteraction.Ignore);
+            if (count == airHits.Length) return false;
+            for (int i = 0; i < count; i++)
+            {
+                Collider other = airHits[i].collider;
+                if (other == null || other.transform.IsChildOf(transform) ||
+                    Physics.GetIgnoreLayerCollision(gameObject.layer, other.gameObject.layer) ||
+                    Physics.GetIgnoreCollision(bodyCollider, other)) continue;
+                Bounds obstacle = Unoth.DemoGameplay.World.PlanarCollisionProbe.PhysicsBounds(other);
+                if (obstacle.max.y <= bounds.min.y + .01f) continue;
+                if (Vector3.Dot(airHits[i].normal, delta.normalized) < -.05f) return false;
+            }
+            return true;
         }
 
         public bool TryJump()
@@ -115,6 +174,8 @@ namespace Unoth.DemoGameplay.Player
                 return false;
 
             if (Time.time < nextAllowedJumpTime)
+                return false;
+            if (movementController != null && (movementController.IsMovementLocked || movementController.IsActionRecovering))
                 return false;
 
             if (toolHolder == null ||
@@ -147,15 +208,15 @@ namespace Unoth.DemoGameplay.Player
 
             if (!IsGrounded())
                 return false;
+            if (inputRouter != null && !inputRouter.TryPrepareAction(GameplayAction.Jump)) return false;
 
+            // Keep the current direction for the visual facing pose only.
+            // It must never become an automatic horizontal launch impulse.
             Vector3 jumpDirection = GetJumpDirection();
 
-            if (jumpDirection.sqrMagnitude <= 0.001f)
-                return false;
-
-            if (IsHardPathBlocked(jumpDirection))
-                return false;
-
+            // Release before launch: ReleaseGrip must not clear the new velocity.
+            GetComponent<PlayerInteractor>()?.UpdateGloveHold(false);
+            movementController.ReleaseGrip();
             StartPhysicsJump(jumpDirection);
             return true;
         }
@@ -169,6 +230,14 @@ namespace Unoth.DemoGameplay.Player
                 CollisionDetectionMode.ContinuousDynamic;
             playerRigidbody.interpolation =
                 RigidbodyInterpolation.Interpolate;
+
+            groundMaterial = bodyCollider.sharedMaterial;
+            if (airborneMaterial == null && fallbackAirborneMaterial == null)
+                fallbackAirborneMaterial = new PhysicMaterial("Airborne contact") {
+                    dynamicFriction = 0f, staticFriction = 0f,
+                    frictionCombine = PhysicMaterialCombine.Minimum, bounciness = 0f };
+            bodyCollider.sharedMaterial = airborneMaterial != null ? airborneMaterial : fallbackAirborneMaterial;
+            airborneMaterialApplied = true;
 
             float gravityMagnitude = Mathf.Abs(Physics.gravity.y);
 
@@ -184,18 +253,18 @@ namespace Unoth.DemoGameplay.Player
 
             float horizontalSpeed =
                 jumpDistance / Mathf.Max(0.05f, estimatedAirTime);
+            airSpeed = horizontalSpeed;
 
-            Vector3 currentVelocity = playerRigidbody.velocity;
-            Vector3 horizontalVelocity =
-                jumpDirection.normalized * horizontalSpeed;
-
+            // No stored takeoff direction: Space alone is a vertical jump.
+            // Current WASD/controller input is applied in FixedUpdate while airborne.
             playerRigidbody.velocity = new Vector3(
-                horizontalVelocity.x,
+                0f,
                 verticalVelocity,
-                horizontalVelocity.z
+                0f
             );
 
-            movementController.SetMovementLocked(true);
+            presentation?.BeginJump(jumpDirection.sqrMagnitude > .001f ? jumpDirection : movementController.LastFacingWorldDirection, estimatedAirTime);
+            movementController.SetMovementLock(PlayerMovementLockReason.Jump, true);
 
             IsJumping = true;
             hasLeftGround = false;
@@ -204,7 +273,7 @@ namespace Unoth.DemoGameplay.Player
                 Time.time + estimatedAirTime + jumpCooldown;
         }
 
-        private void FinishJump()
+        private void FinishJump(bool landed = true)
         {
             if (!IsJumping)
                 return;
@@ -219,7 +288,9 @@ namespace Unoth.DemoGameplay.Player
                 0f
             );
 
-            movementController.SetMovementLocked(false);
+            movementController.SetMovementLock(PlayerMovementLockReason.Jump, false);
+            RestoreContactMaterial();
+            if (landed) presentation?.Land(); else presentation?.Cancel();
 
             IsJumping = false;
             hasLeftGround = false;
@@ -232,19 +303,12 @@ namespace Unoth.DemoGameplay.Player
 
             direction.y = 0f;
 
-            if (direction.sqrMagnitude <= 0.001f)
-            {
-                direction =
-                    movementController.LastFacingWorldDirection;
-                direction.y = 0f;
-            }
-
-            return direction.normalized;
+            return Vector3.ClampMagnitude(direction, 1f);
         }
 
         private bool IsGrounded()
         {
-            Bounds bounds = bodyCollider.bounds;
+            Bounds bounds = Unoth.DemoGameplay.World.PlanarCollisionProbe.PhysicsBounds(bodyCollider);
 
             float radius = Mathf.Max(
                 0.05f,
@@ -271,7 +335,7 @@ namespace Unoth.DemoGameplay.Player
                 if (hit.collider == null)
                     continue;
 
-                if (hit.collider.transform.root == transform.root)
+                if (hit.collider.transform.IsChildOf(transform))
                     continue;
 
                 if (hit.normal.y < minimumGroundNormalY)
@@ -324,10 +388,23 @@ namespace Unoth.DemoGameplay.Player
 
         private void OnDisable()
         {
+            RestoreContactMaterial();
             if (!IsLocalOwner || !IsJumping)
                 return;
 
-            FinishJump();
+            FinishJump(false);
+        }
+
+        private void RestoreContactMaterial()
+        {
+            if (airborneMaterialApplied && bodyCollider != null) bodyCollider.sharedMaterial = groundMaterial;
+            airborneMaterialApplied = false;
+        }
+
+        private void OnDestroy()
+        {
+            RestoreContactMaterial();
+            if (fallbackAirborneMaterial != null) Destroy(fallbackAirborneMaterial);
         }
     }
 }

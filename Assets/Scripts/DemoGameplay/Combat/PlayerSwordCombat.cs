@@ -46,6 +46,8 @@ namespace Unoth.DemoGameplay.Combat
         [Tooltip("Safety timeout. The attack is automatically released if the finish Animation Event is missing.")]
         [Min(0.10f)]
         [SerializeField] private float attackFailSafeDuration = 0.65f;
+        [Tooltip("Contact-frame window: 0.3333 to 0.4167 in Naika's existing clips.")]
+        [Min(.02f)] [SerializeField] private float activeDamageDuration = .083333f;
 
         [Header("Damage")]
         [Min(1)]
@@ -66,6 +68,9 @@ namespace Unoth.DemoGameplay.Combat
 
         [Tooltip("Disabled BoxCollider placed over the blade/contact area of SwordAttackRight.")]
         [SerializeField] private BoxCollider hitboxRight;
+        [Tooltip("Profiles are world-unit XZ offsets from the body collider center, independent of tilted sprite-root scale/rotation.")]
+        [SerializeField] private bool worldSpaceProfiles;
+        [Min(.1f)] [SerializeField] private float maximumElevationDifference = .6f;
 
         [Header("Wall / Door Protection")]
         [SerializeField] private bool blockDamageThroughObstacles = true;
@@ -102,8 +107,14 @@ namespace Unoth.DemoGameplay.Combat
         private int activeDirectionIndex = DirectionDown;
         private int lastProcessedAttackSequence;
         private bool localImpactAlreadySent;
+        private readonly HashSet<int> damagedTargets = new HashSet<int>();
+        private double authorityWindowEnds = -1;
+        private int authorityDirection;
+        private static double CombatClock => PhotonNetwork.InRoom ? PhotonNetwork.Time : Time.timeAsDouble;
 
         public bool IsAttacking { get; private set; }
+        public int StandardDamage => damage;
+        public bool IsCooldownReady => !IsAttacking && Time.time >= nextLocalAttackTime;
 
         private bool IsLocalPlayer =>
             !PhotonNetwork.InRoom || photonView.IsMine;
@@ -151,6 +162,8 @@ namespace Unoth.DemoGameplay.Combat
 
         public bool TryAttack()
         {
+            if (!IsLocalPlayer || (movementController != null &&
+                (movementController.IsGripping || movementController.IsMovementLocked || movementController.IsActionRecovering))) return false;
             Debug.Log(
                 $"[Sword] TryAttack called. HasSword=" +
                 $"{(toolHolder != null && toolHolder.HasToolType(ToolType.Sword))}, " +
@@ -186,6 +199,7 @@ namespace Unoth.DemoGameplay.Combat
             }
 
             Vector3 attackDirection = GetAttackDirection();
+            if (inputRouter != null && !inputRouter.TryPrepareAction(GameplayAction.Sword)) return false;
             int directionIndex = DirectionVectorToIndex(attackDirection);
 
             localAttackSequence++;
@@ -230,6 +244,7 @@ namespace Unoth.DemoGameplay.Combat
             activeDirectionIndex = Mathf.Clamp(directionIndex, DirectionDown, DirectionRight);
             localImpactAlreadySent = false;
             IsAttacking = true;
+            GetComponent<PlayerBowCombat>()?.InterruptForAction();
 
             if (ownsAttack && movementController != null)
                 movementController.SetMovementLocked(true);
@@ -241,6 +256,7 @@ namespace Unoth.DemoGameplay.Combat
                 audioSource.PlayOneShot(swordSwingSound);
 
             playerAnimator.SetInteger(facingDirectionHash, activeDirectionIndex);
+            playerAnimator.SetBool("hasSwordEquipped", true);
             playerAnimator.SetBool(isUsingItemHash, true);
             playerAnimator.ResetTrigger(swordAttackTriggerHash);
             playerAnimator.SetTrigger(swordAttackTriggerHash);
@@ -296,7 +312,7 @@ namespace Unoth.DemoGameplay.Combat
             else
             {
                 Debug.Log("[Sword] Processing impact with local/offline authority.", this);
-                ProcessImpactOnAuthority(activeDirectionIndex);
+                BeginImpactWindow(activeDirectionIndex);
             }
         }
 
@@ -381,7 +397,40 @@ namespace Unoth.DemoGameplay.Combat
                 this
             );
 
+            BeginImpactWindow(directionIndex);
+        }
+
+        private void BeginImpactWindow(int directionIndex)
+        {
+            damagedTargets.Clear(); authorityDirection = directionIndex;
+            authorityWindowEnds = CombatClock + activeDamageDuration;
             ProcessImpactOnAuthority(directionIndex);
+        }
+
+        private void FixedUpdate()
+        {
+            if ((PhotonNetwork.InRoom && !PhotonNetwork.IsMasterClient) || CombatClock > authorityWindowEnds) return;
+            var health = GetComponent<PlayerHealth>(); var status = GetComponent<PlayerStatusController>();
+            if (toolHolder == null || !toolHolder.HasToolType(ToolType.Sword) || (health != null && health.IsDead) ||
+                (status != null && (status.IsStunned || status.IsWebbed))) { authorityWindowEnds = -1; return; }
+            ProcessImpactOnAuthority(authorityDirection);
+        }
+
+        public void GetHitVolume(int directionIndex, out Vector3 center, out Vector3 halfExtents, out Quaternion rotation)
+        {
+            BoxCollider profile = GetHitboxProfile(directionIndex);
+            if (profile == null) { center=transform.position; halfExtents=Vector3.zero; rotation=Quaternion.identity; return; }
+            if (worldSpaceProfiles)
+            {
+                Collider body = movementController != null ? movementController.BodyCollider : GetComponent<Collider>();
+                center = (body != null ? body.bounds.center : transform.position) + profile.center;
+                halfExtents = profile.size * .5f; rotation = Quaternion.identity;
+                return;
+            }
+            center=profile.transform.TransformPoint(profile.center);
+            Vector3 scale=profile.transform.lossyScale;
+            halfExtents=Vector3.Scale(profile.size*.5f,new Vector3(Mathf.Abs(scale.x),Mathf.Abs(scale.y),Mathf.Abs(scale.z)));
+            rotation=profile.transform.rotation;
         }
 
         private void ProcessImpactOnAuthority(int directionIndex)
@@ -403,15 +452,7 @@ namespace Unoth.DemoGameplay.Combat
                 return;
             }
 
-            Vector3 worldCenter = profile.transform.TransformPoint(profile.center);
-            Vector3 lossyScale = profile.transform.lossyScale;
-            Vector3 absoluteScale = new Vector3(
-                Mathf.Abs(lossyScale.x),
-                Mathf.Abs(lossyScale.y),
-                Mathf.Abs(lossyScale.z)
-            );
-            Vector3 halfExtents = Vector3.Scale(profile.size * 0.5f, absoluteScale);
-            Quaternion worldRotation = profile.transform.rotation;
+            GetHitVolume(directionIndex, out Vector3 worldCenter, out Vector3 halfExtents, out Quaternion worldRotation);
 
             int hitCount = Physics.OverlapBoxNonAlloc(
                 worldCenter,
@@ -429,8 +470,9 @@ namespace Unoth.DemoGameplay.Combat
                 this
             );
 
-            HashSet<int> damagedTargets = new HashSet<int>();
-            Vector3 obstructionOrigin = transform.position + Vector3.up * 0.65f;
+            Collider attackerBody = movementController != null ? movementController.BodyCollider : GetComponent<Collider>();
+            Vector3 obstructionOrigin = attackerBody != null ? attackerBody.bounds.center : transform.position;
+            Vector3 forward = directionIndex == DirectionUp ? Vector3.forward : directionIndex == DirectionDown ? Vector3.back : directionIndex == DirectionLeft ? Vector3.left : Vector3.right;
 
             for (int i = 0; i < hitCount; i++)
             {
@@ -452,6 +494,11 @@ namespace Unoth.DemoGameplay.Combat
                     Debug.Log("[Sword] Collider skipped: belongs to attacker.", hitCollider);
                     continue;
                 }
+                var stone = hitCollider.GetComponentInParent<DestructibleStoneStructure>();
+                Vector3 contactPoint = stone != null ? hitCollider.ClosestPoint(obstructionOrigin) : hitCollider.bounds.center;
+                // Tall structures are hit where the sword overlaps, not at their distant foundation.
+                if (Vector3.Dot(contactPoint - obstructionOrigin, forward) < 0f ||
+                    (stone == null && attackerBody != null && Mathf.Abs(hitCollider.bounds.min.y - attackerBody.bounds.min.y) > maximumElevationDifference)) continue;
 
                 ISwordDamageable damageable =
                     hitCollider.GetComponentInParent<ISwordDamageable>();
@@ -475,7 +522,7 @@ namespace Unoth.DemoGameplay.Combat
 
                 int targetId = damageable.DamageTargetId;
 
-                if (!damagedTargets.Add(targetId))
+                if (damagedTargets.Contains(targetId))
                 {
                     Debug.Log(
                         "[Sword] Target skipped: already damaged by this impact.",
@@ -488,7 +535,7 @@ namespace Unoth.DemoGameplay.Combat
                     blockDamageThroughObstacles &&
                     IsObstructed(
                         obstructionOrigin,
-                        hitCollider.bounds.center,
+                        contactPoint,
                         damageable.DamageTransform
                     )
                 )
@@ -505,7 +552,9 @@ namespace Unoth.DemoGameplay.Combat
                     $"{damageable.DamageDisplayName}.",
                     damageable.DamageDebugContext
                 );
-                damageable.MasterTakeDamage(damage);
+                damagedTargets.Add(targetId);
+                if (stone != null) stone.MasterSwordImpact(contactPoint);
+                else damageable.MasterTakeDamage(damage);
             }
         }
 
@@ -521,7 +570,7 @@ namespace Unoth.DemoGameplay.Combat
                 origin,
                 rayDirection.normalized,
                 distance,
-                obstructionLayers,
+                obstructionLayers.value | 1,
                 QueryTriggerInteraction.Ignore
             );
 
@@ -580,6 +629,8 @@ namespace Unoth.DemoGameplay.Combat
                 movementController.SetMovementLocked(false);
 
             IsAttacking = false;
+            if (playerAnimator != null && toolHolder != null)
+                playerAnimator.SetBool("hasSwordEquipped", toolHolder.HasToolType(ToolType.Sword) && toolHolder.SelectedTool != ToolType.Bow);
         }
 
         private Vector3 GetAttackDirection()
@@ -642,12 +693,19 @@ namespace Unoth.DemoGameplay.Combat
 
         private void OnDisable()
         {
+            authorityWindowEnds = -1; damagedTargets.Clear();
             if (IsAttacking)
                 FinishAttackVisual();
         }
 
         private void OnDrawGizmosSelected()
         {
+            if (worldSpaceProfiles)
+            {
+                Gizmos.color=new Color(1,.7f,.2f,.8f);
+                for(int i=0;i<4;i++){GetHitVolume(i,out Vector3 center,out Vector3 half,out _);Gizmos.DrawWireCube(center,half*2);}
+                return;
+            }
             DrawHitboxGizmo(hitboxDown, new Color(1f, 0.35f, 0.35f, 0.8f));
             DrawHitboxGizmo(hitboxUp, new Color(0.35f, 0.65f, 1f, 0.8f));
             DrawHitboxGizmo(hitboxLeft, new Color(1f, 0.8f, 0.25f, 0.8f));

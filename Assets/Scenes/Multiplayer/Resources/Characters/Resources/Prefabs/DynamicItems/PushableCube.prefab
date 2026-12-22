@@ -154,16 +154,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pushSpeed: 1.1
+  pullSpeed: 1.05
+  grabDistance: 0.4
+  gripAlignment: 0.8
+  requireGroundSupport: 1
   minimumPushAlignment: 0.65
   cardinalDirectionsOnly: 1
-  obstacleLayers:
-    serializedVersion: 2
-    m_Bits: 22528
   obstacleSkin: 0.03
-  castInset: 0.02
-  logBlockingCollider: 0
   pushRigidbody: {fileID: 8084155444235025094}
-  pushCollider: {fileID: 0}
+  pushCollider: {fileID: 8084155444235025093}
   dragAudioSource: {fileID: 8084155444235025095}
   dragLoop: {fileID: 8300000, guid: f4dea91ddf340b546b6bfbebdcc18e9b, type: 3}
   movementSoundThreshold: 0.0004
@@ -280,9 +279,9 @@ MonoBehaviour:
     SynchronizeEnabled: 1
     TeleportEnabled: 1
     TeleportIfDistanceGreaterThan: 3
-    InterpolateOption: 2
+    InterpolateOption: 4
     InterpolateMoveTowardsSpeed: 1
-    InterpolateLerpSpeed: 1
+    InterpolateLerpSpeed: 12
     ExtrapolateOption: 0
     ExtrapolateSpeed: 1
     ExtrapolateIncludingRoundTripTime: 1

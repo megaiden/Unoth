@@ -137,7 +137,18 @@ MonoBehaviour:
   toolType: 7
   worldVisualRoot: {fileID: 0}
   pickupCollider: {fileID: 7101003}
+  maximumPickupDistance: 1.5
+  maximumVerticalDifference: 1.25
+  pickupObstructionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   isTaken: 0
   isConsumed: 0
   localRequestCooldown: 0.2
   returnToSpawnIfHolderDisconnects: 1
+  mapLevel: 1
+  mapDetectionRadii:
+  - 24
+  - 32
+  - 44
+  - 56
