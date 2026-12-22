@@ -1,0 +1,48 @@
+Awake/Start do not recreate procedural animator
+Actual patrol uses walk (-1.00, 0.00, 0.00)
+Actual velocity selects direction (-1.00, 0.00, 0.00)
+Only RIGHT mirrors (-1.00, 0.00, 0.00)
+Actual patrol changes sprite frames (-1.00, 0.00, 0.00)
+Actual patrol uses walk (1.00, 0.00, 0.00)
+Actual velocity selects direction (1.00, 0.00, 0.00)
+Only RIGHT mirrors (1.00, 0.00, 0.00)
+Actual patrol changes sprite frames (1.00, 0.00, 0.00)
+Actual patrol uses walk (0.00, 0.00, 1.00)
+Actual velocity selects direction (0.00, 0.00, 1.00)
+Only RIGHT mirrors (0.00, 0.00, 1.00)
+Actual patrol changes sprite frames (0.00, 0.00, 1.00)
+Actual patrol uses walk (0.00, 0.00, -1.00)
+Actual velocity selects direction (0.00, 0.00, -1.00)
+Only RIGHT mirrors (0.00, 0.00, -1.00)
+Actual patrol changes sprite frames (0.00, 0.00, -1.00)
+Stopped patrol uses Idle
+Idle advances distinct breathing frames
+Real target detection uses heavy Walk during slow Cyclops chase
+Real slam range starts authored windup
+Windup has no damage or stun
+Mace windup changes actual sprite
+Impact applies configured damage and stun
+Slam impact lands on fifth drawing
+Stun deadline is exactly impact clock plus1.4seconds (frame sampling tolerance)
+Stun blocks actions and displays three local stars
+Outside radius unaffected
+Existing player invulnerability blocks whole slam hit
+Two player colliders still take one damage event per slam
+Network packet contains state/time/facing, no per-frame sprite RPC
+Photon stream roundtrip preserves attack direction and phase (local simulation)
+Stun remains until scheduled expiry
+At1.4s action block and dizzy stars clear together
+Cooldown does not repeat slam
+New slam pending before interruption
+Accepted authoritative damage selects Hurt over Attack
+Hurt cancels pending slam impact
+Hurt changes actual sprites
+Lethal damage gives Death priority
+Death plays at least four distinct frames in actual Play Mode
+Death holds final corpse without looping
+Dead physics root remains still and damage collider disabled
+All presentation leaves visual transforms and physics hierarchy unchanged
+Death and interrupted windup never apply a delayed slam
+Manual status setup shows stars for death cleanup test
+Death immediately removes stun and stars
+Respawn has no stale stun or stars

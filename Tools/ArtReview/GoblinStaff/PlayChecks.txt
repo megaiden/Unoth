@@ -1,0 +1,41 @@
+Awake/Start do not recreate procedural animator
+Actual patrol uses walk (-1.00, 0.00, 0.00)
+Actual velocity selects direction (-1.00, 0.00, 0.00)
+Only RIGHT mirrors (-1.00, 0.00, 0.00)
+Actual patrol changes sprite frames (-1.00, 0.00, 0.00)
+Actual patrol uses walk (1.00, 0.00, 0.00)
+Actual velocity selects direction (1.00, 0.00, 0.00)
+Only RIGHT mirrors (1.00, 0.00, 0.00)
+Actual patrol changes sprite frames (1.00, 0.00, 0.00)
+Actual patrol uses walk (0.00, 0.00, 1.00)
+Actual velocity selects direction (0.00, 0.00, 1.00)
+Only RIGHT mirrors (0.00, 0.00, 1.00)
+Actual patrol changes sprite frames (0.00, 0.00, 1.00)
+Actual patrol uses walk (0.00, 0.00, -1.00)
+Actual velocity selects direction (0.00, 0.00, -1.00)
+Only RIGHT mirrors (0.00, 0.00, -1.00)
+Actual patrol changes sprite frames (0.00, 0.00, -1.00)
+Stopped patrol uses Idle
+Idle advances distinct breathing frames
+Real wounded ally detection triggers healing preparation
+Preparation does not heal early
+Healing preparation changes actual sprite
+Release heals most injured ally by configured amount once
+Healing release matches fifth drawing
+Recovery does not repeat heal
+Network packet contains state/time/facing, no per-frame sprite RPC
+Photon stream roundtrip preserves attack direction and phase (local simulation)
+Original healing cooldown is respected
+Next cast locks selected ally
+Ally leaving range cannot receive the release
+Actual target detection uses faster Walk in chase
+Pending heal begins before interruption
+Accepted authoritative damage selects Hurt over Attack
+Hurt cancels pending healing release
+Hurt changes actual sprites
+Lethal damage gives Death priority
+Death plays at least four distinct frames in actual Play Mode
+Death holds final corpse without looping
+Dead physics root remains still and damage collider disabled
+All presentation leaves visual transforms and physics hierarchy unchanged
+Death and interrupted windup never heal later

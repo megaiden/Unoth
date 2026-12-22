@@ -1,0 +1,139 @@
+{
+    "entries": [
+        {
+            "action": "Idle",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/Goblin_Sword/Animation/GoblinSword_Idle_Down.anim",
+            "clipGuid": "197c2cc6a1739e74499e1eacb56eeaf8",
+            "spriteGuid": "f8abfdf014a0c534a83e9a0b67925bcd",
+            "spriteId": -1750501985,
+            "frames": 4
+        },
+        {
+            "action": "Walk",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/Goblin_Sword/Animation/GoblinSword_Walk_Down.anim",
+            "clipGuid": "3ae7c801ddefbbd489de1f2c3ca0c762",
+            "spriteGuid": "742534ca90478794082542f08b96cb0b",
+            "spriteId": -2135042607,
+            "frames": 6
+        },
+        {
+            "action": "Attack",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/Goblin_Sword/Animation/GoblinSword_Attack_Down.anim",
+            "clipGuid": "65be44919556f5449a87c68471747145",
+            "spriteGuid": "bcb597dcb957cef4cb1357e9cc68e337",
+            "spriteId": 72731944,
+            "frames": 6
+        },
+        {
+            "action": "Hurt",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/Goblin_Sword/Animation/GoblinSword_Hurt_Down.anim",
+            "clipGuid": "e7ec0db1a0f31584ebd65c3f805d1fb1",
+            "spriteGuid": "aac559892b368024abead6b892ef273a",
+            "spriteId": 1856012323,
+            "frames": 3
+        },
+        {
+            "action": "Death",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/Goblin_Sword/Animation/GoblinSword_Death_Down.anim",
+            "clipGuid": "76a4fe31d8ea6f240a4548950b63a1c4",
+            "spriteGuid": "51e08804b36837a41abcef9337c9110b",
+            "spriteId": -226621372,
+            "frames": 6
+        },
+        {
+            "action": "Idle",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/Goblin_Sword/Animation/GoblinSword_Idle_Left.anim",
+            "clipGuid": "780252ad852f71f44ba7f51b984094f7",
+            "spriteGuid": "47e30b38f1bfb4b40a58d9df2654d425",
+            "spriteId": -1617071789,
+            "frames": 4
+        },
+        {
+            "action": "Walk",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/Goblin_Sword/Animation/GoblinSword_Walk_Left.anim",
+            "clipGuid": "ef862bfa2cb18f94591123d4a0f937a0",
+            "spriteGuid": "41f020e09e4929c4a950f0815cc20c0a",
+            "spriteId": -1529455728,
+            "frames": 6
+        },
+        {
+            "action": "Attack",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/Goblin_Sword/Animation/GoblinSword_Attack_Left.anim",
+            "clipGuid": "a76a4bd52218b9749b0e5425c331b03f",
+            "spriteGuid": "c6b2e17800f120c4a8a654ddba4fec7d",
+            "spriteId": -667705853,
+            "frames": 6
+        },
+        {
+            "action": "Hurt",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/Goblin_Sword/Animation/GoblinSword_Hurt_Left.anim",
+            "clipGuid": "046142559c15b914c8fac7ee85f57b5c",
+            "spriteGuid": "27f26b69766ebef449d8a6c1a504fd64",
+            "spriteId": -40306919,
+            "frames": 3
+        },
+        {
+            "action": "Death",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/Goblin_Sword/Animation/GoblinSword_Death_Left.anim",
+            "clipGuid": "cfd4824b83cfc4b44a60a8899d188eef",
+            "spriteGuid": "887801549901fd344ae392b694f6532d",
+            "spriteId": -1057673612,
+            "frames": 6
+        },
+        {
+            "action": "Idle",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/Goblin_Sword/Animation/GoblinSword_Idle_Up.anim",
+            "clipGuid": "51f0f5282f905a8458467c61f300c1a8",
+            "spriteGuid": "f5d6574bf8883634da75f10cb601d806",
+            "spriteId": 989701164,
+            "frames": 4
+        },
+        {
+            "action": "Walk",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/Goblin_Sword/Animation/GoblinSword_Walk_Up.anim",
+            "clipGuid": "10ae70df5a2d8cf4495b2139f7ac8902",
+            "spriteGuid": "17298a93cb26a1f45b9e384dc80b08a1",
+            "spriteId": -1932918890,
+            "frames": 6
+        },
+        {
+            "action": "Attack",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/Goblin_Sword/Animation/GoblinSword_Attack_Up.anim",
+            "clipGuid": "a13cc89a3c49b6c42919dbf26bec8ba0",
+            "spriteGuid": "7b7687e2dd3bf9e42a8ee8ab5833b9b5",
+            "spriteId": 1873244610,
+            "frames": 6
+        },
+        {
+            "action": "Hurt",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/Goblin_Sword/Animation/GoblinSword_Hurt_Up.anim",
+            "clipGuid": "9a4d3f74c1297b84ba10e673d78fb8db",
+            "spriteGuid": "e1c79ab45002f6847b76ef33b9e39387",
+            "spriteId": 418577025,
+            "frames": 3
+        },
+        {
+            "action": "Death",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/Goblin_Sword/Animation/GoblinSword_Death_Up.anim",
+            "clipGuid": "3388c883d363154498d58fd24865b9bd",
+            "spriteGuid": "2293af1e37a374d4a9daf49468626568",
+            "spriteId": -1283246989,
+            "frames": 6
+        }
+    ]
+}

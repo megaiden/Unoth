@@ -1,0 +1,139 @@
+{
+    "entries": [
+        {
+            "action": "Idle",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/Goblin_Bow/Animation/GoblinBow_Idle_Down.anim",
+            "clipGuid": "604c17e2dc15e1a42a30af64c3257f98",
+            "spriteGuid": "7725e8332edfed544a9267cf736b895d",
+            "spriteId": 1838474731,
+            "frames": 3
+        },
+        {
+            "action": "Idle",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/Goblin_Bow/Animation/GoblinBow_Idle_Up.anim",
+            "clipGuid": "6d3ca05c661f6c343bb4412f35e7a2b0",
+            "spriteGuid": "7725e8332edfed544a9267cf736b895d",
+            "spriteId": -733408454,
+            "frames": 3
+        },
+        {
+            "action": "Idle",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/Goblin_Bow/Animation/GoblinBow_Idle_Left.anim",
+            "clipGuid": "7a3f84b849e93d94eaa847c55cb47f90",
+            "spriteGuid": "7725e8332edfed544a9267cf736b895d",
+            "spriteId": -1830239313,
+            "frames": 3
+        },
+        {
+            "action": "Walk",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/Goblin_Bow/Animation/GoblinBow_Walk_Down.anim",
+            "clipGuid": "91f4b1ddec1157d4792bd0205e6c81bc",
+            "spriteGuid": "4e6b905278c70674aaad6bfcf5891d6a",
+            "spriteId": 1823983856,
+            "frames": 6
+        },
+        {
+            "action": "Walk",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/Goblin_Bow/Animation/GoblinBow_Walk_Up.anim",
+            "clipGuid": "9c4e033c051a7ee4d9d70e91997790db",
+            "spriteGuid": "4e6b905278c70674aaad6bfcf5891d6a",
+            "spriteId": 157693333,
+            "frames": 6
+        },
+        {
+            "action": "Walk",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/Goblin_Bow/Animation/GoblinBow_Walk_Left.anim",
+            "clipGuid": "cacb183ff5ace884c83e830721c1ce26",
+            "spriteGuid": "4e6b905278c70674aaad6bfcf5891d6a",
+            "spriteId": 1789283180,
+            "frames": 6
+        },
+        {
+            "action": "Attack",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/Goblin_Bow/Animation/GoblinBow_Attack_Down.anim",
+            "clipGuid": "0f9e644b3034c70459ee148a2d2f4c90",
+            "spriteGuid": "c246f521cda8e4d449e17325f92295b0",
+            "spriteId": 1740020465,
+            "frames": 6
+        },
+        {
+            "action": "Attack",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/Goblin_Bow/Animation/GoblinBow_Attack_Up.anim",
+            "clipGuid": "cd7fd18b0a9ba614388ae5800793d044",
+            "spriteGuid": "c246f521cda8e4d449e17325f92295b0",
+            "spriteId": -1161033513,
+            "frames": 6
+        },
+        {
+            "action": "Attack",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/Goblin_Bow/Animation/GoblinBow_Attack_Left.anim",
+            "clipGuid": "1dec912e77aa3da44b1664028527de17",
+            "spriteGuid": "c246f521cda8e4d449e17325f92295b0",
+            "spriteId": 1302420169,
+            "frames": 6
+        },
+        {
+            "action": "Hurt",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/Goblin_Bow/Animation/GoblinBow_Hurt_Down.anim",
+            "clipGuid": "90fc845082fc8a043bd908e3b42a5490",
+            "spriteGuid": "95b6173435e00f3439084b50b9e45f84",
+            "spriteId": -1815278329,
+            "frames": 3
+        },
+        {
+            "action": "Hurt",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/Goblin_Bow/Animation/GoblinBow_Hurt_Up.anim",
+            "clipGuid": "213f732293d74c44fa947498a48de735",
+            "spriteGuid": "95b6173435e00f3439084b50b9e45f84",
+            "spriteId": -270988058,
+            "frames": 3
+        },
+        {
+            "action": "Hurt",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/Goblin_Bow/Animation/GoblinBow_Hurt_Left.anim",
+            "clipGuid": "7efac7f06ce9c3842ae3cb7bfa0fff66",
+            "spriteGuid": "95b6173435e00f3439084b50b9e45f84",
+            "spriteId": 419670229,
+            "frames": 3
+        },
+        {
+            "action": "Death",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/Goblin_Bow/Animation/GoblinBow_Death_Down.anim",
+            "clipGuid": "a9b94b222e460d24d8df5076f2893420",
+            "spriteGuid": "e1c571f8cb63659489928f7b9ba52232",
+            "spriteId": -543076652,
+            "frames": 5
+        },
+        {
+            "action": "Death",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/Goblin_Bow/Animation/GoblinBow_Death_Up.anim",
+            "clipGuid": "57fc74c1d24b6174db0e94b24241fab3",
+            "spriteGuid": "e1c571f8cb63659489928f7b9ba52232",
+            "spriteId": -1019819382,
+            "frames": 5
+        },
+        {
+            "action": "Death",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/Goblin_Bow/Animation/GoblinBow_Death_Left.anim",
+            "clipGuid": "81d6f898303a99b43949d02f2460ba69",
+            "spriteGuid": "e1c571f8cb63659489928f7b9ba52232",
+            "spriteId": -914648504,
+            "frames": 5
+        }
+    ]
+}

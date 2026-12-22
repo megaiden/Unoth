@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNOTH · Goblin Sword · Revisión de arte</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#14181d;color:#e5e8e9}
+body{max-width:1320px;margin:auto;padding:28px}h1{font-size:28px;margin:10px 0}p{line-height:1.5;color:#b9c4cc}a{color:#97d8b9}button,select,input{font:inherit}button,select{background:#29323a;color:#eef6f5;border:1px solid #53616c;border-radius:6px;padding:7px 12px;cursor:pointer}
+header{margin-bottom:28px}.badge{color:#ffc684;text-transform:uppercase;letter-spacing:.12em;font-size:12px}.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:15px 0}#cards{display:grid;grid-template-columns:repeat(3,minmax(260px,1fr));gap:18px}
+article{background:#1c2229;border:1px solid #39434b;border-radius:10px;padding:16px;min-width:0}h2{margin:0;font-size:20px}.playback{display:block;width:100%;height:auto}.surface{background-color:#313a42;background-image:conic-gradient(#424b54 25%,transparent 0 50%,#424b54 0 75%,transparent 0);background-size:24px 24px;border-radius:5px}
+.filmstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:12px;padding-bottom:10px}.frame{min-width:0;padding:0;border:2px solid transparent;background:transparent;border-radius:3px}.frame.current{border-color:#97d8b9}.frame canvas{display:block;width:100%;height:auto}.frame span{display:block;font-size:12px}.counter{font-size:13px;color:#c2cbd1}.note{font-size:13px;min-height:40px}details{margin:24px 0}details img{max-width:100%;background:#303941}
+@media(max-width:950px){#cards{grid-template-columns:repeat(2,minmax(240px,1fr))}}@media(max-width:580px){#cards{grid-template-columns:1fr}body{padding:14px}}
+</style>
+<header><div class="badge">Borrador v01 · pendiente de aprobación · vista frontal</div>
+<h1>Goblin Sword — seis secuencias para revisar</h1>
+<p>Reproducción de dibujos diferentes de cada hoja. No se aplican rotaciones, desplazamientos ni cambios de escala entre fotogramas. Esta página no es una prueba de Unity.</p>
+<div class="controls"><button id="all">Pausar todo</button><button id="restart">Reiniciar todo</button><label>Fondo <select id="bg"><option value="checker">Cuadrícula</option><option value="#ebebe7">Claro</option><option value="#11171b">Oscuro</option><option value="#477459">Verde</option></select></label><label>Velocidad <select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label></div>
+<p class="note">Orden: izquierda a derecha, luego la siguiente fila. Haz clic en cualquier miniatura para detenerte en ese dibujo. Ataque, daño y muerte se detienen al terminar; usa Repetir para reproducirlos otra vez.</p></header>
+<main id="cards"></main>
+<details><summary>Comparar con la referencia original del proyecto</summary><img src="../../../Assets/Art/Enemies/Placeholders/EnemyPlaceholderSheet.png" alt="Diseños originales aprobados"></details>
+<p>Pendiente: aprobación de identidad y movimiento, continuidad de Run, ajuste uniforme de escala y pivotes, otras direcciones, clips y prefab de Unity, estados de combate y verificación multijugador. Estas hojas no están asignadas al prefab.</p>
+<script>
+const sequences=[{"state":"Idle","file":"../../../Assets/Art/Enemies/Goblin_Sword/ArtReview/GoblinSword_Idle_Down_v01.png","cols":2,"rows":2,"count":4,"fps":5,"loop":true},{"state":"Walk","file":"../../../Assets/Art/Enemies/Goblin_Sword/ArtReview/GoblinSword_Walk_Down_v01.png","cols":3,"rows":2,"count":6,"fps":8,"loop":true},{"state":"Run","file":"../../../Assets/Art/Enemies/Goblin_Sword/ArtReview/GoblinSword_Run_Down_v01.png","cols":3,"rows":2,"count":6,"fps":12,"loop":true},{"state":"Attack","file":"../../../Assets/Art/Enemies/Goblin_Sword/ArtReview/GoblinSword_Attack_Down_v01.png","cols":3,"rows":2,"count":6,"fps":10,"loop":false},{"state":"Hurt","file":"../../../Assets/Art/Enemies/Goblin_Sword/ArtReview/GoblinSword_Hurt_Down_v01.png","cols":3,"rows":1,"count":3,"fps":8,"loop":false},{"state":"Death","file":"../../../Assets/Art/Enemies/Goblin_Sword/ArtReview/GoblinSword_Death_Down_v01.png","cols":3,"rows":2,"count":6,"fps":8,"loop":false}];
+const notes={Idle:"Respiración · 4 dibujos",Walk:"Paso alternado · 6 dibujos",Run:"Carrera · revisar continuidad del ciclo",Attack:"Preparación, corte y recuperación",Hurt:"Reacción, compresión y recuperación",Death:"Caída y reposo final"};
+const views=[];let multiplier=1;let globalPlaying=true;
+function draw(ctx,img,seq,frame,size){let w=img.naturalWidth/seq.cols,h=img.naturalHeight/seq.rows;ctx.clearRect(0,0,size,size);ctx.imageSmoothingEnabled=false;ctx.drawImage(img,(frame%seq.cols)*w,Math.floor(frame/seq.cols)*h,w,h,0,0,size,size)}
+function show(v){draw(v.ctx,v.img,v.seq,v.frame,320);v.counter.textContent=(v.frame+1)+" / "+v.seq.count+" · "+v.seq.fps+" fps";v.buttons.forEach((b,i)=>b.classList.toggle("current",i===v.frame));v.toggle.textContent=v.playing?"Pausar":"Repetir / reproducir"}
+for(const seq of sequences){
+ const article=document.createElement("article");article.innerHTML='<h2>'+seq.state+'</h2><p class="note">'+notes[seq.state]+'</p><canvas class="playback surface" width="320" height="320"></canvas><div class="controls"><button class="toggle">Pausar</button><button class="next">Paso →</button><span class="counter">Cargando…</span></div><a target="_blank" href="'+seq.file+'">Ver hoja PNG completa</a><div class="filmstrip"></div>';
+ document.querySelector("#cards").append(article);
+ const img=new Image();const v={seq,img,frame:0,playing:true,last:0,ctx:article.querySelector(".playback").getContext("2d"),counter:article.querySelector(".counter"),toggle:article.querySelector(".toggle"),buttons:[],ready:false};views.push(v);
+ img.onload=()=>{for(let i=0;i<seq.count;i++){const b=document.createElement("button");b.className="frame";b.setAttribute("aria-label",seq.state+" fotograma "+(i+1));b.innerHTML='<canvas class="surface" width="128" height="128"></canvas><span>'+(i+1)+'</span>';draw(b.querySelector("canvas").getContext("2d"),img,seq,i,128);b.onclick=()=>{v.frame=i;v.playing=false;show(v)};article.querySelector(".filmstrip").append(b);v.buttons.push(b)}v.ready=true;show(v)};
+ img.onerror=()=>{v.counter.textContent="No se pudo cargar la hoja";v.playing=false};img.src=seq.file;
+ v.toggle.onclick=()=>{if(!v.ready)return;if(!v.playing&&v.frame===seq.count-1)v.frame=0;v.playing=!v.playing;v.last=performance.now();show(v)};
+ article.querySelector(".next").onclick=()=>{if(!v.ready)return;v.playing=false;v.frame=(v.frame+1)%seq.count;show(v)};
+}
+function tick(now){for(const v of views){if(!v.ready||!v.playing)continue;if(now-v.last>=1000/(v.seq.fps*multiplier)){v.last=now;if(v.frame<v.seq.count-1)v.frame++;else if(v.seq.loop)v.frame=0;else v.playing=false;show(v)}}requestAnimationFrame(tick)}requestAnimationFrame(tick);
+document.querySelector("#all").onclick=()=>{globalPlaying=!globalPlaying;for(const v of views){if(!v.ready)continue;v.playing=globalPlaying;if(globalPlaying&&v.frame===v.seq.count-1&&!v.seq.loop)v.frame=0;v.last=performance.now();show(v)}document.querySelector("#all").textContent=globalPlaying?"Pausar todo":"Reproducir todo"};
+document.querySelector("#restart").onclick=()=>{for(const v of views){if(!v.ready)continue;v.frame=0;v.playing=true;v.last=performance.now();show(v)}globalPlaying=true;document.querySelector("#all").textContent="Pausar todo"};
+document.querySelector("#speed").onchange=e=>multiplier=Number(e.target.value);
+document.querySelector("#bg").onchange=e=>{for(const s of document.querySelectorAll(".surface")){s.style.backgroundImage=e.target.value==="checker"?"":"none";s.style.backgroundColor=e.target.value==="checker"?"":e.target.value}};
+window.reviewStatus=()=>views.map(v=>({state:v.seq.state,loaded:v.ready,frame:v.frame,count:v.buttons.length,playing:v.playing}));
+</script></html>

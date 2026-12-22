@@ -1,0 +1,193 @@
+{
+    "entries": [
+        {
+            "action": "Idle",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Idle_Down.anim",
+            "clipGuid": "12244dcfe72b14e49829cb414aa49f99",
+            "spriteGuid": "fa5c29ccd2c832a42b839fa18f147634",
+            "spriteId": -1219798327,
+            "frames": 3
+        },
+        {
+            "action": "Idle",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Idle_Up.anim",
+            "clipGuid": "c2d4efb77819be149ad62ee19c3d829c",
+            "spriteGuid": "fa5c29ccd2c832a42b839fa18f147634",
+            "spriteId": -1575067742,
+            "frames": 3
+        },
+        {
+            "action": "Idle",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Idle_Left.anim",
+            "clipGuid": "3f5c021b92eb96746b8437e5d9c788f0",
+            "spriteGuid": "fa5c29ccd2c832a42b839fa18f147634",
+            "spriteId": 1439085671,
+            "frames": 3
+        },
+        {
+            "action": "Anticipation",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Anticipation_Down.anim",
+            "clipGuid": "5219e736d993dc643846b77d6ec90954",
+            "spriteGuid": "b26167ca59a2d6d48a73b16f6fef073e",
+            "spriteId": -921166250,
+            "frames": 3
+        },
+        {
+            "action": "Anticipation",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Anticipation_Up.anim",
+            "clipGuid": "2d147e4da488da04bb01c9585ebc9006",
+            "spriteGuid": "b26167ca59a2d6d48a73b16f6fef073e",
+            "spriteId": -1498800149,
+            "frames": 3
+        },
+        {
+            "action": "Anticipation",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Anticipation_Left.anim",
+            "clipGuid": "204aa070b8e901d4c8cfb40f7860db0f",
+            "spriteGuid": "b26167ca59a2d6d48a73b16f6fef073e",
+            "spriteId": 520877192,
+            "frames": 3
+        },
+        {
+            "action": "Charge",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Charge_Down.anim",
+            "clipGuid": "e099b7418cb63ae45a7200a98cc3bb34",
+            "spriteGuid": "7ee272c479ffbc440a0723ee15396318",
+            "spriteId": -1727299038,
+            "frames": 6
+        },
+        {
+            "action": "Charge",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Charge_Up.anim",
+            "clipGuid": "d9eedef8209c125439732a7ac928f89f",
+            "spriteGuid": "7ee272c479ffbc440a0723ee15396318",
+            "spriteId": 1730515385,
+            "frames": 6
+        },
+        {
+            "action": "Charge",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Charge_Left.anim",
+            "clipGuid": "3dce3b07bcc745b49ac91c816e901a35",
+            "spriteGuid": "7ee272c479ffbc440a0723ee15396318",
+            "spriteId": 1057921796,
+            "frames": 6
+        },
+        {
+            "action": "WallImpact",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_WallImpact_Down.anim",
+            "clipGuid": "c65186d41ed5897468ec8b90bfe72099",
+            "spriteGuid": "666baaeeacb7904499357e8186b77ac8",
+            "spriteId": 1676259045,
+            "frames": 3
+        },
+        {
+            "action": "WallImpact",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_WallImpact_Up.anim",
+            "clipGuid": "9e07de34ebb3d9a408cc6459efeb826b",
+            "spriteGuid": "666baaeeacb7904499357e8186b77ac8",
+            "spriteId": 1791998265,
+            "frames": 3
+        },
+        {
+            "action": "WallImpact",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_WallImpact_Left.anim",
+            "clipGuid": "26fea84563f6d9f4d81c83453e3908e6",
+            "spriteGuid": "666baaeeacb7904499357e8186b77ac8",
+            "spriteId": -466166956,
+            "frames": 3
+        },
+        {
+            "action": "Vulnerable",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Vulnerable_Down.anim",
+            "clipGuid": "1cf90ec87f2280247967cde69a4a7499",
+            "spriteGuid": "6ffd30fcccd500e4ca1c34fef455074c",
+            "spriteId": -1710021865,
+            "frames": 3
+        },
+        {
+            "action": "Vulnerable",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Vulnerable_Up.anim",
+            "clipGuid": "9af42a537bbe2f04ab46d2f7fdc3a984",
+            "spriteGuid": "6ffd30fcccd500e4ca1c34fef455074c",
+            "spriteId": -1877626822,
+            "frames": 3
+        },
+        {
+            "action": "Vulnerable",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Vulnerable_Left.anim",
+            "clipGuid": "eacbfc1680c6e0b48a22aec3fafc167e",
+            "spriteGuid": "6ffd30fcccd500e4ca1c34fef455074c",
+            "spriteId": 501991432,
+            "frames": 3
+        },
+        {
+            "action": "Recovery",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Recovery_Down.anim",
+            "clipGuid": "9942401e4790950489b3e57f4574b38a",
+            "spriteGuid": "af23a3af53759e84e98ba3f855a46abf",
+            "spriteId": 2039283648,
+            "frames": 3
+        },
+        {
+            "action": "Recovery",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Recovery_Up.anim",
+            "clipGuid": "7bab76fe672c3154baed381b7dc99631",
+            "spriteGuid": "af23a3af53759e84e98ba3f855a46abf",
+            "spriteId": -205517063,
+            "frames": 3
+        },
+        {
+            "action": "Recovery",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Recovery_Left.anim",
+            "clipGuid": "ae66188013b25ab409bf54f169be1193",
+            "spriteGuid": "af23a3af53759e84e98ba3f855a46abf",
+            "spriteId": -2008319827,
+            "frames": 3
+        },
+        {
+            "action": "Death",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Death_Down.anim",
+            "clipGuid": "6676c3df025c8984a963952ba5f92867",
+            "spriteGuid": "d3ca1125832e37b4789c2780008eccf6",
+            "spriteId": 1207445753,
+            "frames": 5
+        },
+        {
+            "action": "Death",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Death_Up.anim",
+            "clipGuid": "d497157b4cc56494cbafa29a51a9b2db",
+            "spriteGuid": "d3ca1125832e37b4789c2780008eccf6",
+            "spriteId": -1371630010,
+            "frames": 5
+        },
+        {
+            "action": "Death",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Death_Left.anim",
+            "clipGuid": "3ecf0dd6247464748bfe20102ef8e1b8",
+            "spriteGuid": "d3ca1125832e37b4789c2780008eccf6",
+            "spriteId": 621216526,
+            "frames": 5
+        }
+    ]
+}

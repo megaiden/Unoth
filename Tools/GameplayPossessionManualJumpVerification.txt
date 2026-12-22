@@ -1,0 +1,103 @@
+UNOTH - Glove possession and manual planar jump control
+2026-10-30
+Supersedes the selected-Glove and no-input forward-jump behavior in earlier reports.
+
+Diagnosis BEFORE production edits
+Ran DiagnoseGloveAcquisition against the previous gameplay DLL, using actual
+ToolPickup.MasterTryAssignToHolder, selection, drop and reacquisition paths.
+The result reproduces the reported apparent pickup-order dependence:
+- Glove then Lamp: Glove remains selected; prompt/grip work.
+- Lamp then Glove: Lamp remains selected; hasGlove=True but prompt/grip=False.
+- Explicitly selecting Lamp fails in either order; selecting Glove works.
+- Dropping selected Lamp makes CorrectSelectedSlot choose Glove. Repicking Lamp
+  leaves Glove selected, so the apparent repair persists until selecting Lamp.
+- Backpack can instead leave Backpack selected after dropping Lamp; therefore
+  dropping Lamp is not even a reliable workaround in expanded inventory.
+Concrete cause: independent selected-Glove gates in movement, input router,
+interactor and equipment refresh. Pickups were registered correctly. No stale
+ToolType cache or missing inventory event was demonstrated by this reproduction.
+Log: Temp/GameplayPolish/AcquisitionBefore.log (30 diagnostic assertions).
+
+Implementation
+- Movement capability, input eligibility and contextual resolution now use
+  Glove possession. Inventory visual refresh releases grip only when Glove is
+  lost, not when selection changes. Existing held-item artwork selection is
+  unchanged; grasp presentation still uses the existing action visuals.
+- A valid E grip can cancel the transient Lamp gesture with Lamp still selected.
+  Stun/death/web/jump locks remain enforced. R still requires selected Lamp and
+  cannot start during grip; release E first. No new E listener or toggle path.
+- Eligible cube has deterministic E priority over a chest. An active grip
+  reserves E; if no eligible cube exists, the existing press-only chest path
+  remains available. The same live target query drives the world prompt.
+- Inventory E stays visible. World E appears with any selected slot, disappears
+  during grip and returns on release. Existing range/lease/status guards apply.
+- Jump no longer stores a launch direction or uses facing for planar velocity.
+  Neutral input is valid for takeoff. Current input drives XZ; zero input stops
+  planar drive on the next physics step. Direction can reverse in midair.
+- Jump input refreshes movement at the Space action boundary, independently of
+  component Update ordering. Facing is used only for the upright visual pose.
+- Existing jump height, gravity, distance-derived air speed, edge-clearance sweep,
+  airborne friction/restoration and collision/authority paths remain intact.
+
+Measurements AFTER final changes (Unity Rigidbody, units, 0.02-second steps)
+Scenario                         Planar displacement   Peak rise    Final rise
+Neutral, facing right/left        0                     1.544458     ~0
+Neutral, facing up/down           <0.000001              1.544458     ~0
+Move, release, then neutral jump  0                     1.544458     ~0
+Hold direction in open space      2.166730              1.544458     ~0
+Release after 0.30 seconds         0.590926 total        1.544458     ~0
+  Additional planar travel during next 0.30 seconds: 0.
+Reverse D-to-A or W-to-S           -0.984877 net         1.544458     ~0
+  Travel along original direction during 0.30-second reversed segment: -0.590926.
+Reachable 1-unit cube, 4 directions 1.181853              1.544458      1
+Two reachable cubes / grip release 1.181853              1.544458      1
+Neutral immediately beside cube  -0.004546              1.544458     ~0
+  Small displacement is outward collision separation, not forward launch; test
+  permits <0.01 units of contact correction. No top landing or auto-climb.
+Too-tall 2-unit cube, 4 directions ~0                    1.544458     ~0
+Near-limit 1.6-unit cube / wall    ~0                    1.544458     ~0
+Ceiling                          ~0                    0.589939      0
+No ascent velocity gain or stale jump lock; original material restored.
+The unchanged 2-unit PushableCube prefab is still taller than this jump from
+equal floor height. Reachable-cube fixtures are 1 unit high.
+
+Final executed validation
+- Gameplay assembly compiled successfully: zero errors, three existing warnings
+  (two hidden camera members and one unused exception variable).
+- VerifyGloveAcquisition: 90 assertions PASS. Both acquisition orders, base and
+  Backpack capacity, before Start, Lamp/Glove selection, drop/reacquire, reordered
+  pickup-backed slots, and serialized initial inventory loaded with Lamp selected.
+- VerifyTraversal: 146 assertions PASS across 24 physics layouts. Real Naika
+  rotated/scaled capsule dimensions; current directional samples supplied through
+  the same movement state consumed by jump physics. Includes neutral, braking,
+  reversal, four-direction traversal and high-obstacle collision regressions.
+- Run integration: 234 assertions PASS. Includes persistent HUD keycaps, world
+  prompts with Lamp selected, overlapping cube/chest priority, free Lamp use,
+  E interrupting Lamp, immediate item switching, cube collisions and plates.
+- VerifyRelease: 7 assertions PASS. Death/stun/web/disconnect release, simulated
+  competing exclusive lease and request timeout. Not live Photon transport.
+- ValidateGameplayPolish.py: 12 tests PASS, including existing prefab references.
+- Final scoped code diff whitespace check passed. Full worktree check still
+  reports eight preexisting YAML trailing-space lines in Naika/BackpackPickup.
+- Orgate matches the preserved snapshot SHA256:
+  44C43E7AD927C83C4187F5D810E5E947D3D6AAED246368DBDF3B7534B66AE07F
+Logs: Temp/GameplayPolish/Possession-VerifyGloveAcquisition.log,
+Possession-VerifyTraversal.log, Possession-Run.log, Possession-VerifyRelease.log.
+
+Files edited in this request (relative to repository root)
+Assets/Scripts/Behaviors/PlayerActionsBehaviour.cs
+Assets/Scripts/DemoGameplay/Player/PlayerToolHolder.cs
+Assets/Scripts/DemoGameplay/Player/GameplayInputRouter.cs
+Assets/Scripts/DemoGameplay/Player/PlayerInteractor.cs
+Assets/Scripts/DemoGameplay/Player/PlayerJumpAbility.cs
+Tools/UnityPolishIntegrationTests.cs
+Tools/GameplayPossessionManualJumpVerification.txt
+No prefab, scene, sprite, audio, puzzle or PushableObject edits. No commit/push.
+
+Remaining acceptance
+Run the actual Orgate spawn/pickup sequence with real keyboard/controller input
+and visually inspect prompts. The loaded-inventory test is an isolated Unity
+fixture, not a real Orgate first-frame playthrough. Validate two live Photon
+clients for possession replication, contested grip, Lamp interruption, late
+join/disconnect/master migration and manual jump replication. No live two-client
+or full Orgate acceptance is claimed by the automated results above.

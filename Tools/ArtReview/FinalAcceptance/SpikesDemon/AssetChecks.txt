@@ -1,0 +1,88 @@
+Actual prefab has 21 assigned directional clips and renderer
+Legacy procedural component removed only from Cyclops
+Idle Down clip assigned
+SpikesDemon_Idle_Down changes sprites only
+SpikesDemon_Idle_Down has distinct authored sprite references
+SpikesDemon_Idle_Down loop setting
+Idle Left clip assigned
+SpikesDemon_Idle_Left changes sprites only
+SpikesDemon_Idle_Left has distinct authored sprite references
+SpikesDemon_Idle_Left loop setting
+Idle Up clip assigned
+SpikesDemon_Idle_Up changes sprites only
+SpikesDemon_Idle_Up has distinct authored sprite references
+SpikesDemon_Idle_Up loop setting
+Anticipation Down clip assigned
+SpikesDemon_Anticipation_Down changes sprites only
+SpikesDemon_Anticipation_Down has distinct authored sprite references
+SpikesDemon_Anticipation_Down loop setting
+Anticipation Left clip assigned
+SpikesDemon_Anticipation_Left changes sprites only
+SpikesDemon_Anticipation_Left has distinct authored sprite references
+SpikesDemon_Anticipation_Left loop setting
+Anticipation Up clip assigned
+SpikesDemon_Anticipation_Up changes sprites only
+SpikesDemon_Anticipation_Up has distinct authored sprite references
+SpikesDemon_Anticipation_Up loop setting
+Charge Down clip assigned
+SpikesDemon_Charge_Down changes sprites only
+SpikesDemon_Charge_Down has distinct authored sprite references
+SpikesDemon_Charge_Down loop setting
+Charge Left clip assigned
+SpikesDemon_Charge_Left changes sprites only
+SpikesDemon_Charge_Left has distinct authored sprite references
+SpikesDemon_Charge_Left loop setting
+Charge Up clip assigned
+SpikesDemon_Charge_Up changes sprites only
+SpikesDemon_Charge_Up has distinct authored sprite references
+SpikesDemon_Charge_Up loop setting
+WallImpact Down clip assigned
+SpikesDemon_WallImpact_Down changes sprites only
+SpikesDemon_WallImpact_Down has distinct authored sprite references
+SpikesDemon_WallImpact_Down loop setting
+WallImpact Left clip assigned
+SpikesDemon_WallImpact_Left changes sprites only
+SpikesDemon_WallImpact_Left has distinct authored sprite references
+SpikesDemon_WallImpact_Left loop setting
+WallImpact Up clip assigned
+SpikesDemon_WallImpact_Up changes sprites only
+SpikesDemon_WallImpact_Up has distinct authored sprite references
+SpikesDemon_WallImpact_Up loop setting
+Vulnerable Down clip assigned
+SpikesDemon_Vulnerable_Down changes sprites only
+SpikesDemon_Vulnerable_Down has distinct authored sprite references
+SpikesDemon_Vulnerable_Down loop setting
+Vulnerable Left clip assigned
+SpikesDemon_Vulnerable_Left changes sprites only
+SpikesDemon_Vulnerable_Left has distinct authored sprite references
+SpikesDemon_Vulnerable_Left loop setting
+Vulnerable Up clip assigned
+SpikesDemon_Vulnerable_Up changes sprites only
+SpikesDemon_Vulnerable_Up has distinct authored sprite references
+SpikesDemon_Vulnerable_Up loop setting
+Recovery Down clip assigned
+SpikesDemon_Recovery_Down changes sprites only
+SpikesDemon_Recovery_Down has distinct authored sprite references
+SpikesDemon_Recovery_Down loop setting
+Recovery Left clip assigned
+SpikesDemon_Recovery_Left changes sprites only
+SpikesDemon_Recovery_Left has distinct authored sprite references
+SpikesDemon_Recovery_Left loop setting
+Recovery Up clip assigned
+SpikesDemon_Recovery_Up changes sprites only
+SpikesDemon_Recovery_Up has distinct authored sprite references
+SpikesDemon_Recovery_Up loop setting
+Death Down clip assigned
+SpikesDemon_Death_Down changes sprites only
+SpikesDemon_Death_Down has distinct authored sprite references
+SpikesDemon_Death_Down loop setting
+Death Left clip assigned
+SpikesDemon_Death_Left changes sprites only
+SpikesDemon_Death_Left has distinct authored sprite references
+SpikesDemon_Death_Left loop setting
+Death Up clip assigned
+SpikesDemon_Death_Up changes sprites only
+SpikesDemon_Death_Up has distinct authored sprite references
+SpikesDemon_Death_Up loop setting
+Run reuses Walk
+Right reuses Left

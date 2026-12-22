@@ -1,0 +1,97 @@
+{
+  "status": "Generated and inspected; importing",
+  "generator": "built-in image_gen",
+  "sequences": [
+    {
+      "state": "Idle",
+      "cols": 3,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-052a03bd-35ef-4ad2-9052-0699339b7235.png",
+      "file": "Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Idle.png",
+      "prompt": "Create transparentpixelart PROTECTED IDLE animation sheet exact reference BattleShip Spikes Demon. Maintain massive blackbasalt/red armored monster, TWO curved red horns, shouldercream spikes, armoredfists/twoarms/twolegs, long segmentedred tail, central small orange molten core glow in chest armor, facehidden in armoredhead asreference. Same silhouette proportions colors andpixelart.3columns3rows squarecells. Row1 DOWN(front towardbottom),row2 UP(back away coreNOTvisible),row3 LEFTprofile. Three distinct subtlebreathing readyposes perrow, armorclosed defensive heavy posture, no rolling/balldesign. ElevatedtopdownRPG orthographiccamera consistentreference. Consistentbodysize baseline, fullhorns tailspikes fitwith10% clearpadding eachcell, nooverlap/cropping. Genuine transparentalpha0background,no white/shadows/labels/grid. No extra limbs/equipment/eyes. Real redraws of joints/posture, not duplicated transformedstatic image."
+    },
+    {
+      "state": "Anticipation",
+      "cols": 3,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-cd3af5d8-7dba-4369-a749-d253bf94fcac.png",
+      "file": "Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Anticipation.png",
+      "prompt": "Exact Spikes Demon reference, transparentpixelart CHARGE ANTICIPATION sheet.3columns3rows equalsquarecells. Row1DOWNfront,row2UPback,row3LEFTprofile. Huge blackbasalt/redarmor,two curvedredhorns,boneshoulderspikes,armoredfists/twoarms/twolegs,longsegmentedtail,chestsmallmoltenorangeglow. Preserveexactdesign, do NOT roll into ball. Eachrow3 distinct physicalposes:1 feetbrace fistsclose;2 lowercenterofgravity bentknees shouldersleanforward;3 fullycrouched ready tolaunch hornsforward tailcounterbalance. Actual redrawn joints/armor/art, notrotatedstaticimage. Topdown elevatedorthographicRPGcamera same source proportions, no diagonalviews. Eachfullbody hornstailspikes fitscell with12% clearpadding andsamescalebaseline. TransparentALPHA0background, no white/shadows/effects, textlabelsgrid. No extralimbs/horns or redesign; UPback nocoreonback."
+    },
+    {
+      "state": "Charge",
+      "cols": 6,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-5a287f92-9479-48cf-aea8-12f69973bf4c.png",
+      "file": "Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Charge.png",
+      "prompt": "Exact reference Spikes Demon, transparentpixelart FAST CHARGE RUN cycle sixframes,6columns3rows squarecells2:1. Row1DOWNfront,row2UPback,row3LEFTprofile. Preserveblackbasaltredarmor,two curvedredhorns,boneshoulderspikes,closedchestsmallorangeglow,twoarmsfists,twolegs,longsegmentedtail. Not rolling, neverballshape. Six real forwardleaning running strides perrow: leftlegreach, leftpush/compression, airbornepassing, rightlegreach,rightpush/compression,passing. Feet genuinelyalternate, armsbrace/swing, tailcounterbalances. Closedarmorprotected throughout. ElevatedtopdownRPGorthographic sourcepixelartstyle sameproportions, no diagonalviews. Keep allfigures samescale groundedbaseline insideeachcell with12% clearpadding includingtail/horns. True transparentalpha0 background, no streaks/blur/white/shadows/textgrid. Real redraws, not transforming staticimage or losing equipment."
+    },
+    {
+      "state": "WallImpact",
+      "cols": 3,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-1188ef1d-8d97-4699-8a32-a5cb0404fb63.png",
+      "file": "Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_WallImpact.png",
+      "prompt": "Create WALL IMPACT reaction animation sheet exact reference Spikes Demon; true transparentalpha0 background. 3columns x3rows equal squarecells. Row1DOWNfront,row2UPback,row3LEFTprofile. Same redblackbasaltarmor,two curvedredhorns,creamshoulderspikes,fists/twoarms/twolegs,longtail,core inchest. No rolling. Eachrow3 physical sequential poses:1 suddenbraced collision forward shoulderscompressed hornsforward;2 head/torso recoilback, knees buckle slightly, arms recoil apart;3 dazedstagger stance, armsdrooping, chestarmor seams beginparting. Need genuine changed limbs/joints, not transformedstaticimage. Collisionwall is NOTdrawn, no scenery. Keepallhornsandarmor attached, noequipmentloss, anatomyconsistent. Same elevatedtopdownRPGorthographic view and pixelartdetail. Fullfigures fitinsidecell generous12% margins,consistent scale andfootbaseline,no overlaps. No stars painted in sheet (runtimeeffect addsstars),no text/shadows/white/grid. UPback view nocore pastedonback."
+    },
+    {
+      "state": "Vulnerable",
+      "cols": 3,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-522e0279-02c2-4c3c-a30e-e7e2b47520bc.png",
+      "file": "Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Vulnerable.png",
+      "prompt": "Create DIZZY VULNERABLE loop sprite sheet exact Spikes Demon reference design, transparentpixelart.3columns3rows equal squarecells. Row1DOWNfront,row2UPback,row3LEFTprofile. Sameblackbasaltredarmor,two curvedredhorns,creamshoulder/tailspikes,twomusculararms,fists,twolegs,longsegmentedtail. Armor remains attached, but chestplates visiblypart like hingedplates exposing a LARGE bright orange molten round core (clearly larger/brighter than tiny protectedglow). Slumped shoulders,droopingarms,wobblybentknees andhead dazed. Three physicalposes: slumpcenter, weightleftslack, weightrightslack; loop. UP backview must remain backfacing: showslumped posture and slightly opened shoulder/back seams faintorange light, NOT a chestcore pastedonback. LEFT profile visibleglowing chestopening. Keep character identity andallhorns/gear, no facialredesign/noextra limbs. No stars painted(runtime addsstars), no floatinglabels. Same elevatedtopdownRPG orthographic sourcepixelartstyle/sizes andfootbaseline, fulltailhorns insideeverycell with12% clearpadding. GenuineALPHA0background no white/shadows/grid. Real redraws of jointsandarmor, not static transformanimation."
+    },
+    {
+      "state": "Recovery",
+      "cols": 3,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-899e347a-989c-49f7-98be-cac5f1f633d4.png",
+      "file": "Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Recovery.png",
+      "prompt": "RECOVERY animation sprite sheet of EXACT original Spikes Demon(first reference), continuing exposedcore design(secondreference).3columns3rows equalsquarecells true transparentalpha0. Row1DOWNfront,row2UPback,row3LEFTprofile. Three sequential poses eachrow:1 straighteningknees armsrise chestplates alreadyclosing over moltenlargecore;2 pullsarmoredchestclosed coremostlycovered smallglow;3 uprightprotectedidle fistsready armorfullyclosed originalsmallorangeglow. Retain blackbasaltredarmor,two curvedredhorns,creamspikes,twoarms/twolegs,longsegmentedtail andoriginalproportions. Allarmorpanels stayattached, no addedgear. UPback posture recovering only, nochestcoreonback. Matchactualsourcepixelartshading elevatedtopdownorthographiccamera; no diagonals, no rolling. Fullbody/horns/tail insideeachcell with12% clearpadding,samescale andbaseline. No stars/text/whitebackground/grid/shadow. Actualdifferent drawnposes, not duplicatedstaticimage."
+    },
+    {
+      "state": "Death",
+      "cols": 5,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-2c3c0f1e-d1eb-4e37-8dd3-6f32dc25e5f4.png",
+      "file": "Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Death.png",
+      "prompt": "Exact reference Spikes Demon DEATH sprite sheet,transparentpixelart,5columns3rows equal squarecells aspect5:3. Preserve blackbasaltredarmor,two curvedredhorns,creamspikes,twoarms/twolegs,long segmentedtail,originalbodyproportions. Row1DOWNfront,row2UPback,row3LEFTprofile.5 distinct sequentialdeathposes eachrow:1 mortallyhit kneesbuckle chestcorefading;2 sinkingone knee handsdrop;3 fallingforward handsmeetground;4 heavybody pronecollapsed;5 fullysettleddead inertbody glowingcoredark/dim. Keep hornstailarmor intact, no explosions/disappearingparts, no gore, no rollingball. Redraw limbsbody physically, never simplyrotate/scale standingimage. SameelevatedtopdownRPGorthographicpixelartstyle, no diagonalview. Consistent scale/groundbaseline; entirelyingbodyincludingtail/horns fitsowncell with12% clearpadding, no overlap/cropping. TrueALPHA0transparent background no white/shadows/grid/text. UPback no chestcoreontheback."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+Initialization does not recreate legacy procedural animator
+Stationary protected state plays Idle
+Protected Idle changes actual frames
+Protected body rejects ordinary damage
+Impact sound and FX mixer references resolve
+Actual PhotonView observes charge state
+Protected patrol uses authored direction (-1.00, 0.00, 0.00)
+Only RIGHT mirrors LEFT (-1.00, 0.00, 0.00)
+Locomotion advances genuine stride frames (-1.00, 0.00, 0.00)
+Protected patrol uses authored direction (1.00, 0.00, 0.00)
+Only RIGHT mirrors LEFT (1.00, 0.00, 0.00)
+Locomotion advances genuine stride frames (1.00, 0.00, 0.00)
+Protected patrol uses authored direction (0.00, 0.00, 1.00)
+Only RIGHT mirrors LEFT (0.00, 0.00, 1.00)
+Locomotion advances genuine stride frames (0.00, 0.00, 1.00)
+Protected patrol uses authored direction (0.00, 0.00, -1.00)
+Only RIGHT mirrors LEFT (0.00, 0.00, -1.00)
+Locomotion advances genuine stride frames (0.00, 0.00, -1.00)
+Real target starts anticipation once
+Repeated Update does not restart or queue preparation
+Moving target does not change committed direction
+Charge uses authored running clip
+Fast charge advances actual drawings
+Physical charge follows locked straight direction
+Charging remains protected
+Genuine forward wall contact selects impact clip
+Wall contact stops charge immediately
+Impact remains protected until exposed state
+Impact enters exposed-core animation
+Vulnerable interval configured to exactly2.75seconds
+Dizzy stars and weak-point receiver active only while exposed
+Dizzy loop changes distinct drawings
+Only exposed state accepts ordinary sword damage
+Charge packet includes phase,direction,clocks,cooldown,hit recipients
+Local Photon stream reconstructs exposed state direction and frame phase
+Test enters genuine Photon non-master branch locally
+Non-master cannot advance phase or authoritative movement
+Non-master cannot apply health damage
+Local authority handover reconstructs vulnerable damage gate without restarting phase
+Persistent wall contact does not restart vulnerability
+Expiry selects recovery animation
+Recovery immediately clears stars and weak-point receiver
+Recovery restores ordinary damage immunity
+Recovery returns to protected AI
+Timeout: actual AI starts preparation
+Timeout: never opens armor and safely returns protected
+Player: actual AI starts preparation
+Player: never opens armor and safely returns protected
+Player contact deals intended damage exactly once despite repeated contacts
+Enemy: actual AI starts preparation
+Enemy: never opens armor and safely returns protected
+Trigger: actual AI starts preparation
+Trigger: never opens armor and safely returns protected
+InvalidLayer: actual AI starts preparation
+InvalidLayer: never opens armor and safely returns protected
+SideContact: actual AI starts preparation
+SideContact: never opens armor and safely returns protected
+Interrupted: actual AI starts preparation
+Interrupted: never opens armor and safely returns protected
+Interrupted: interrupted preparation cannot launch later
+HurtPreparation: actual AI starts preparation
+HurtPreparation: never opens armor and safely returns protected
+HurtPreparation: interrupted preparation cannot launch later
+Edge: actual AI starts preparation
+Edge: never opens armor and safely returns protected
+Ground-support check prevents charge crossing platform edge
+Death scenario reaches real Charging
+Death overrides Charging immediately
+Non-looping death plays distinct drawings and holds final frame from Charging
+No charge/recovery callbacks or stars survive death from Charging
+Death does not restore or change damage immunity from Charging
+Death scenario reaches real Recovery
+Death overrides Recovery immediately
+Non-looping death plays distinct drawings and holds final frame from Recovery
+No charge/recovery callbacks or stars survive death from Recovery
+Death does not restore or change damage immunity from Recovery
+Death scenario reaches real Vulnerable
+Death overrides Vulnerable immediately
+Non-looping death plays distinct drawings and holds final frame from Vulnerable
+No charge/recovery callbacks or stars survive death from Vulnerable
+Death does not restore or change damage immunity from Vulnerable

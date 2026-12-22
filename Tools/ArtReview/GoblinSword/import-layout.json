@@ -1,0 +1,154 @@
+{
+  "sheets": [
+    {
+      "path": "Assets/Art/Enemies/Goblin_Sword/ArtReview/GoblinSword_Idle_Down_v01.png",
+      "action": "Idle",
+      "direction": "Down",
+      "cols": 2,
+      "rows": 2,
+      "ppu": 399.0,
+      "pivotY": 0.14832535885167464,
+      "fps": 5
+    },
+    {
+      "path": "Assets/Art/Enemies/Goblin_Sword/ArtReview/GoblinSword_Walk_Down_v01.png",
+      "action": "Walk",
+      "direction": "Down",
+      "cols": 3,
+      "rows": 2,
+      "ppu": 376.0,
+      "pivotY": 0.1015625,
+      "fps": 8
+    },
+    {
+      "path": "Assets/Art/Enemies/Goblin_Sword/ArtReview/GoblinSword_Attack_Down_v01.png",
+      "action": "Attack",
+      "direction": "Down",
+      "cols": 3,
+      "rows": 2,
+      "ppu": 348.0,
+      "pivotY": 0.1015625,
+      "fps": 9.375
+    },
+    {
+      "path": "Assets/Art/Enemies/Goblin_Sword/ArtReview/GoblinSword_Hurt_Down_v01.png",
+      "action": "Hurt",
+      "direction": "Down",
+      "cols": 3,
+      "rows": 1,
+      "ppu": 528.0,
+      "pivotY": 0.09806629834254144,
+      "fps": 10
+    },
+    {
+      "path": "Assets/Art/Enemies/Goblin_Sword/ArtReview/GoblinSword_Death_Down_v01.png",
+      "action": "Death",
+      "direction": "Down",
+      "cols": 3,
+      "rows": 2,
+      "ppu": 356.0,
+      "pivotY": 0.068359375,
+      "fps": 8
+    },
+    {
+      "path": "Assets/Art/Enemies/Goblin_Sword/Sheets/GoblinSword_Idle_Left.png",
+      "action": "Idle",
+      "direction": "Left",
+      "cols": 2,
+      "rows": 2,
+      "ppu": 410.0,
+      "pivotY": 0.16427432216905902,
+      "fps": 5
+    },
+    {
+      "path": "Assets/Art/Enemies/Goblin_Sword/Sheets/GoblinSword_Walk_Left.png",
+      "action": "Walk",
+      "direction": "Left",
+      "cols": 3,
+      "rows": 2,
+      "ppu": 359.0,
+      "pivotY": 0.064453125,
+      "fps": 8
+    },
+    {
+      "path": "Assets/Art/Enemies/Goblin_Sword/Sheets/GoblinSword_Attack_Left.png",
+      "action": "Attack",
+      "direction": "Left",
+      "cols": 3,
+      "rows": 2,
+      "ppu": 330.0,
+      "pivotY": 0.07421875,
+      "fps": 9.375
+    },
+    {
+      "path": "Assets/Art/Enemies/Goblin_Sword/Sheets/GoblinSword_Hurt_Left.png",
+      "action": "Hurt",
+      "direction": "Left",
+      "cols": 3,
+      "rows": 1,
+      "ppu": 518.0,
+      "pivotY": 0.10220994475138123,
+      "fps": 10
+    },
+    {
+      "path": "Assets/Art/Enemies/Goblin_Sword/Sheets/GoblinSword_Death_Left.png",
+      "action": "Death",
+      "direction": "Left",
+      "cols": 3,
+      "rows": 2,
+      "ppu": 358.0,
+      "pivotY": 0.037109375,
+      "fps": 8
+    },
+    {
+      "path": "Assets/Art/Enemies/Goblin_Sword/Sheets/GoblinSword_Idle_Up.png",
+      "action": "Idle",
+      "direction": "Up",
+      "cols": 2,
+      "rows": 2,
+      "ppu": 424.0,
+      "pivotY": 0.1578947368421053,
+      "fps": 5
+    },
+    {
+      "path": "Assets/Art/Enemies/Goblin_Sword/Sheets/GoblinSword_Walk_Up.png",
+      "action": "Walk",
+      "direction": "Up",
+      "cols": 3,
+      "rows": 2,
+      "ppu": 372.0,
+      "pivotY": 0.1015625,
+      "fps": 8
+    },
+    {
+      "path": "Assets/Art/Enemies/Goblin_Sword/Sheets/GoblinSword_Attack_Up.png",
+      "action": "Attack",
+      "direction": "Up",
+      "cols": 3,
+      "rows": 2,
+      "ppu": 327.0,
+      "pivotY": 0.134765625,
+      "fps": 9.375
+    },
+    {
+      "path": "Assets/Art/Enemies/Goblin_Sword/Sheets/GoblinSword_Hurt_Up.png",
+      "action": "Hurt",
+      "direction": "Up",
+      "cols": 3,
+      "rows": 1,
+      "ppu": 493.0,
+      "pivotY": 0.11464088397790051,
+      "fps": 10
+    },
+    {
+      "path": "Assets/Art/Enemies/Goblin_Sword/Sheets/GoblinSword_Death_Up.png",
+      "action": "Death",
+      "direction": "Up",
+      "cols": 3,
+      "rows": 2,
+      "ppu": 344.0,
+      "pivotY": 0.078125,
+      "fps": 8
+    }
+  ]
+}

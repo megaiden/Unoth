@@ -1,0 +1,48 @@
+[
+  {
+    "object": "wall_box (15)",
+    "component": "339798901",
+    "oldId": "WestPit01",
+    "id": "SouthPitLever01"
+  },
+  {
+    "object": "wall_box (13)",
+    "component": "955140157",
+    "oldId": "WestPit01",
+    "id": "CentralPit01"
+  },
+  {
+    "object": "wall_box (16)",
+    "component": "1074592980",
+    "oldId": "WestPit01",
+    "id": "NorthPit01"
+  },
+  {
+    "object": "wall_box (12)",
+    "component": "1145873083",
+    "oldId": "WestPit01",
+    "id": "WestPit01"
+  },
+  {
+    "object": "wall_box (18)",
+    "component": "1743876237",
+    "oldId": "WestPit01",
+    "id": "EastPit01"
+  },
+  {
+    "endpoint": "topPoint",
+    "collider": "272060266",
+    "enabled": false
+  },
+  {
+    "endpoint": "bottomPoint",
+    "collider": "39786332",
+    "enabled": false
+  },
+  {
+    "object": "wall_box (17)",
+    "component": "1823591863",
+    "oldId": "WestPit01",
+    "id": "NorthBridge01"
+  }
+]

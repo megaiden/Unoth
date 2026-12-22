@@ -1,0 +1,742 @@
+{
+  "enemyName": "SpikesDemon",
+  "outputFolder": "Assets/Art/Enemies/BattleShip_SpikesDemon/Animation",
+  "sheets": [
+    {
+      "path": "Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Idle.png",
+      "action": "Idle",
+      "rowDirections": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "cols": 3,
+      "rows": 3,
+      "ppu": 360,
+      "pivotY": 0.0,
+      "fps": 5,
+      "rects": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 434,
+          "height": 391,
+          "pivotX": 0.5,
+          "pivotY": 0.025575447570332477
+        },
+        {
+          "x": 434,
+          "y": 0,
+          "width": 413,
+          "height": 391,
+          "pivotX": 0.5,
+          "pivotY": 0.025575447570332477
+        },
+        {
+          "x": 847,
+          "y": 0,
+          "width": 436,
+          "height": 391,
+          "pivotX": 0.5,
+          "pivotY": 0.025575447570332477
+        },
+        {
+          "x": 0,
+          "y": 391,
+          "width": 432,
+          "height": 398,
+          "pivotX": 0.5,
+          "pivotY": 0.025125628140703515
+        },
+        {
+          "x": 432,
+          "y": 391,
+          "width": 418,
+          "height": 398,
+          "pivotX": 0.5,
+          "pivotY": 0.025125628140703515
+        },
+        {
+          "x": 850,
+          "y": 391,
+          "width": 433,
+          "height": 398,
+          "pivotX": 0.5,
+          "pivotY": 0.025125628140703515
+        },
+        {
+          "x": 0,
+          "y": 789,
+          "width": 434,
+          "height": 437,
+          "pivotX": 0.5,
+          "pivotY": 0.13958810068649885
+        },
+        {
+          "x": 434,
+          "y": 789,
+          "width": 408,
+          "height": 437,
+          "pivotX": 0.5,
+          "pivotY": 0.13958810068649885
+        },
+        {
+          "x": 842,
+          "y": 789,
+          "width": 441,
+          "height": 437,
+          "pivotX": 0.5,
+          "pivotY": 0.13958810068649885
+        }
+      ]
+    },
+    {
+      "path": "Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Anticipation.png",
+      "action": "Anticipation",
+      "rowDirections": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "cols": 3,
+      "rows": 3,
+      "ppu": 376,
+      "pivotY": 0.06904761904761902,
+      "fps": 4.285714285714286,
+      "rects": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 421,
+          "height": 407,
+          "pivotX": 0.5,
+          "pivotY": 0.03685503685503688
+        },
+        {
+          "x": 421,
+          "y": 0,
+          "width": 403,
+          "height": 407,
+          "pivotX": 0.5,
+          "pivotY": 0.03685503685503688
+        },
+        {
+          "x": 824,
+          "y": 0,
+          "width": 422,
+          "height": 407,
+          "pivotX": 0.5,
+          "pivotY": 0.03685503685503688
+        },
+        {
+          "x": 0,
+          "y": 407,
+          "width": 420,
+          "height": 414,
+          "pivotX": 0.5,
+          "pivotY": 0.04589371980676327
+        },
+        {
+          "x": 420,
+          "y": 407,
+          "width": 397,
+          "height": 414,
+          "pivotX": 0.5,
+          "pivotY": 0.04589371980676327
+        },
+        {
+          "x": 817,
+          "y": 407,
+          "width": 429,
+          "height": 414,
+          "pivotX": 0.5,
+          "pivotY": 0.04589371980676327
+        },
+        {
+          "x": 0,
+          "y": 821,
+          "width": 396,
+          "height": 441,
+          "pivotX": 0.5,
+          "pivotY": 0.1428571428571429
+        },
+        {
+          "x": 396,
+          "y": 821,
+          "width": 389,
+          "height": 441,
+          "pivotX": 0.5,
+          "pivotY": 0.1428571428571429
+        },
+        {
+          "x": 785,
+          "y": 821,
+          "width": 461,
+          "height": 441,
+          "pivotX": 0.5,
+          "pivotY": 0.1428571428571429
+        }
+      ]
+    },
+    {
+      "path": "Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Charge.png",
+      "action": "Charge",
+      "rowDirections": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "cols": 6,
+      "rows": 3,
+      "ppu": 257,
+      "pivotY": 0.05423728813559325,
+      "fps": 12,
+      "rects": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 308,
+          "height": 293,
+          "pivotX": 0.5,
+          "pivotY": 0.058020477815699634
+        },
+        {
+          "x": 308,
+          "y": 0,
+          "width": 300,
+          "height": 293,
+          "pivotX": 0.5,
+          "pivotY": 0.058020477815699634
+        },
+        {
+          "x": 608,
+          "y": 0,
+          "width": 290,
+          "height": 293,
+          "pivotX": 0.5,
+          "pivotY": 0.058020477815699634
+        },
+        {
+          "x": 898,
+          "y": 0,
+          "width": 298,
+          "height": 293,
+          "pivotX": 0.5,
+          "pivotY": 0.058020477815699634
+        },
+        {
+          "x": 1196,
+          "y": 0,
+          "width": 302,
+          "height": 293,
+          "pivotX": 0.5,
+          "pivotY": 0.058020477815699634
+        },
+        {
+          "x": 1498,
+          "y": 0,
+          "width": 276,
+          "height": 293,
+          "pivotX": 0.5,
+          "pivotY": 0.058020477815699634
+        },
+        {
+          "x": 0,
+          "y": 293,
+          "width": 304,
+          "height": 311,
+          "pivotX": 0.5,
+          "pivotY": 0.08681672025723475
+        },
+        {
+          "x": 304,
+          "y": 293,
+          "width": 303,
+          "height": 311,
+          "pivotX": 0.5,
+          "pivotY": 0.08681672025723475
+        },
+        {
+          "x": 607,
+          "y": 293,
+          "width": 290,
+          "height": 311,
+          "pivotX": 0.5,
+          "pivotY": 0.08681672025723475
+        },
+        {
+          "x": 897,
+          "y": 293,
+          "width": 292,
+          "height": 311,
+          "pivotX": 0.5,
+          "pivotY": 0.08681672025723475
+        },
+        {
+          "x": 1189,
+          "y": 293,
+          "width": 304,
+          "height": 311,
+          "pivotX": 0.5,
+          "pivotY": 0.08681672025723475
+        },
+        {
+          "x": 1493,
+          "y": 293,
+          "width": 281,
+          "height": 311,
+          "pivotX": 0.5,
+          "pivotY": 0.08681672025723475
+        },
+        {
+          "x": 0,
+          "y": 604,
+          "width": 306,
+          "height": 283,
+          "pivotX": 0.5,
+          "pivotY": 0.11307420494699649
+        },
+        {
+          "x": 306,
+          "y": 604,
+          "width": 294,
+          "height": 283,
+          "pivotX": 0.5,
+          "pivotY": 0.11307420494699649
+        },
+        {
+          "x": 600,
+          "y": 604,
+          "width": 292,
+          "height": 283,
+          "pivotX": 0.5,
+          "pivotY": 0.11307420494699649
+        },
+        {
+          "x": 892,
+          "y": 604,
+          "width": 300,
+          "height": 283,
+          "pivotX": 0.5,
+          "pivotY": 0.11307420494699649
+        },
+        {
+          "x": 1192,
+          "y": 604,
+          "width": 294,
+          "height": 283,
+          "pivotX": 0.5,
+          "pivotY": 0.11307420494699649
+        },
+        {
+          "x": 1486,
+          "y": 604,
+          "width": 288,
+          "height": 283,
+          "pivotX": 0.5,
+          "pivotY": 0.11307420494699649
+        }
+      ]
+    },
+    {
+      "path": "Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_WallImpact.png",
+      "action": "WallImpact",
+      "rowDirections": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "cols": 3,
+      "rows": 3,
+      "ppu": 308,
+      "pivotY": 0.0,
+      "fps": 10,
+      "rects": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 421,
+          "height": 378,
+          "pivotX": 0.5,
+          "pivotY": 0.031746031746031744
+        },
+        {
+          "x": 421,
+          "y": 0,
+          "width": 459,
+          "height": 378,
+          "pivotX": 0.5,
+          "pivotY": 0.031746031746031744
+        },
+        {
+          "x": 880,
+          "y": 0,
+          "width": 423,
+          "height": 378,
+          "pivotX": 0.5,
+          "pivotY": 0.031746031746031744
+        },
+        {
+          "x": 0,
+          "y": 378,
+          "width": 422,
+          "height": 378,
+          "pivotX": 0.5,
+          "pivotY": 0.02645502645502651
+        },
+        {
+          "x": 422,
+          "y": 378,
+          "width": 452,
+          "height": 378,
+          "pivotX": 0.5,
+          "pivotY": 0.02645502645502651
+        },
+        {
+          "x": 874,
+          "y": 378,
+          "width": 429,
+          "height": 378,
+          "pivotX": 0.5,
+          "pivotY": 0.02645502645502651
+        },
+        {
+          "x": 0,
+          "y": 756,
+          "width": 439,
+          "height": 451,
+          "pivotX": 0.5,
+          "pivotY": 0.1507760532150776
+        },
+        {
+          "x": 439,
+          "y": 756,
+          "width": 406,
+          "height": 451,
+          "pivotX": 0.5,
+          "pivotY": 0.1507760532150776
+        },
+        {
+          "x": 845,
+          "y": 756,
+          "width": 458,
+          "height": 451,
+          "pivotX": 0.5,
+          "pivotY": 0.1507760532150776
+        }
+      ]
+    },
+    {
+      "path": "Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Vulnerable.png",
+      "action": "Vulnerable",
+      "rowDirections": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "cols": 3,
+      "rows": 3,
+      "ppu": 400,
+      "pivotY": 0.0,
+      "fps": 5,
+      "rects": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 424,
+          "height": 374,
+          "pivotX": 0.5,
+          "pivotY": 0.024064171122994638
+        },
+        {
+          "x": 424,
+          "y": 0,
+          "width": 414,
+          "height": 374,
+          "pivotX": 0.5,
+          "pivotY": 0.024064171122994638
+        },
+        {
+          "x": 838,
+          "y": 0,
+          "width": 424,
+          "height": 374,
+          "pivotX": 0.5,
+          "pivotY": 0.024064171122994638
+        },
+        {
+          "x": 0,
+          "y": 374,
+          "width": 420,
+          "height": 376,
+          "pivotX": 0.5,
+          "pivotY": 0.0292553191489362
+        },
+        {
+          "x": 420,
+          "y": 374,
+          "width": 402,
+          "height": 376,
+          "pivotX": 0.5,
+          "pivotY": 0.0292553191489362
+        },
+        {
+          "x": 822,
+          "y": 374,
+          "width": 440,
+          "height": 376,
+          "pivotX": 0.5,
+          "pivotY": 0.0292553191489362
+        },
+        {
+          "x": 0,
+          "y": 750,
+          "width": 429,
+          "height": 496,
+          "pivotX": 0.5,
+          "pivotY": 0.16129032258064513
+        },
+        {
+          "x": 429,
+          "y": 750,
+          "width": 400,
+          "height": 496,
+          "pivotX": 0.5,
+          "pivotY": 0.16129032258064513
+        },
+        {
+          "x": 829,
+          "y": 750,
+          "width": 433,
+          "height": 496,
+          "pivotX": 0.5,
+          "pivotY": 0.16129032258064513
+        }
+      ]
+    },
+    {
+      "path": "Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Recovery.png",
+      "action": "Recovery",
+      "rowDirections": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "cols": 3,
+      "rows": 3,
+      "ppu": 374,
+      "pivotY": 0.0,
+      "fps": 6.666666666666666,
+      "rects": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 424,
+          "height": 400,
+          "pivotX": 0.5,
+          "pivotY": 0.03500000000000003
+        },
+        {
+          "x": 424,
+          "y": 0,
+          "width": 406,
+          "height": 400,
+          "pivotX": 0.5,
+          "pivotY": 0.03500000000000003
+        },
+        {
+          "x": 830,
+          "y": 0,
+          "width": 424,
+          "height": 400,
+          "pivotX": 0.5,
+          "pivotY": 0.03500000000000003
+        },
+        {
+          "x": 0,
+          "y": 400,
+          "width": 426,
+          "height": 396,
+          "pivotX": 0.5,
+          "pivotY": 0.025252525252525304
+        },
+        {
+          "x": 426,
+          "y": 400,
+          "width": 407,
+          "height": 396,
+          "pivotX": 0.5,
+          "pivotY": 0.025252525252525304
+        },
+        {
+          "x": 833,
+          "y": 400,
+          "width": 421,
+          "height": 396,
+          "pivotX": 0.5,
+          "pivotY": 0.025252525252525304
+        },
+        {
+          "x": 0,
+          "y": 796,
+          "width": 437,
+          "height": 458,
+          "pivotX": 0.5,
+          "pivotY": 0.0873362445414847
+        },
+        {
+          "x": 437,
+          "y": 796,
+          "width": 405,
+          "height": 458,
+          "pivotX": 0.5,
+          "pivotY": 0.0873362445414847
+        },
+        {
+          "x": 842,
+          "y": 796,
+          "width": 412,
+          "height": 458,
+          "pivotX": 0.5,
+          "pivotY": 0.0873362445414847
+        }
+      ]
+    },
+    {
+      "path": "Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Death.png",
+      "action": "Death",
+      "rowDirections": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "cols": 5,
+      "rows": 3,
+      "ppu": 275,
+      "pivotY": 0.06172839506172845,
+      "fps": 8,
+      "rects": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 325,
+          "height": 315,
+          "pivotX": 0.5,
+          "pivotY": 0.060317460317460325
+        },
+        {
+          "x": 325,
+          "y": 0,
+          "width": 314,
+          "height": 315,
+          "pivotX": 0.5,
+          "pivotY": 0.060317460317460325
+        },
+        {
+          "x": 639,
+          "y": 0,
+          "width": 307,
+          "height": 315,
+          "pivotX": 0.5,
+          "pivotY": 0.060317460317460325
+        },
+        {
+          "x": 946,
+          "y": 0,
+          "width": 324,
+          "height": 315,
+          "pivotX": 0.5,
+          "pivotY": 0.060317460317460325
+        },
+        {
+          "x": 1270,
+          "y": 0,
+          "width": 349,
+          "height": 315,
+          "pivotX": 0.5,
+          "pivotY": 0.060317460317460325
+        },
+        {
+          "x": 0,
+          "y": 315,
+          "width": 330,
+          "height": 330,
+          "pivotX": 0.5,
+          "pivotY": 0.048484848484848464
+        },
+        {
+          "x": 330,
+          "y": 315,
+          "width": 311,
+          "height": 330,
+          "pivotX": 0.5,
+          "pivotY": 0.048484848484848464
+        },
+        {
+          "x": 641,
+          "y": 315,
+          "width": 310,
+          "height": 330,
+          "pivotX": 0.5,
+          "pivotY": 0.048484848484848464
+        },
+        {
+          "x": 951,
+          "y": 315,
+          "width": 326,
+          "height": 330,
+          "pivotX": 0.5,
+          "pivotY": 0.048484848484848464
+        },
+        {
+          "x": 1277,
+          "y": 315,
+          "width": 342,
+          "height": 330,
+          "pivotX": 0.5,
+          "pivotY": 0.048484848484848464
+        },
+        {
+          "x": 0,
+          "y": 645,
+          "width": 322,
+          "height": 327,
+          "pivotX": 0.5,
+          "pivotY": 0.13455657492354745
+        },
+        {
+          "x": 322,
+          "y": 645,
+          "width": 304,
+          "height": 327,
+          "pivotX": 0.5,
+          "pivotY": 0.13455657492354745
+        },
+        {
+          "x": 626,
+          "y": 645,
+          "width": 320,
+          "height": 327,
+          "pivotX": 0.5,
+          "pivotY": 0.13455657492354745
+        },
+        {
+          "x": 946,
+          "y": 645,
+          "width": 321,
+          "height": 327,
+          "pivotX": 0.5,
+          "pivotY": 0.13455657492354745
+        },
+        {
+          "x": 1267,
+          "y": 645,
+          "width": 352,
+          "height": 327,
+          "pivotX": 0.5,
+          "pivotY": 0.13455657492354745
+        }
+      ]
+    }
+  ]
+}

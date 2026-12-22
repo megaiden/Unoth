@@ -1,0 +1,146 @@
+{
+  "views": [
+    {
+      "state": "Idle",
+      "direction": "Down",
+      "frames": 3
+    },
+    {
+      "state": "Anticipation",
+      "direction": "Down",
+      "frames": 3
+    },
+    {
+      "state": "Charge",
+      "direction": "Down",
+      "frames": 6
+    },
+    {
+      "state": "WallImpact",
+      "direction": "Down",
+      "frames": 3
+    },
+    {
+      "state": "Vulnerable",
+      "direction": "Down",
+      "frames": 3
+    },
+    {
+      "state": "Recovery",
+      "direction": "Down",
+      "frames": 3
+    },
+    {
+      "state": "Death",
+      "direction": "Down",
+      "frames": 5
+    },
+    {
+      "state": "Idle",
+      "direction": "Left",
+      "frames": 3
+    },
+    {
+      "state": "Anticipation",
+      "direction": "Left",
+      "frames": 3
+    },
+    {
+      "state": "Charge",
+      "direction": "Left",
+      "frames": 6
+    },
+    {
+      "state": "WallImpact",
+      "direction": "Left",
+      "frames": 3
+    },
+    {
+      "state": "Vulnerable",
+      "direction": "Left",
+      "frames": 3
+    },
+    {
+      "state": "Recovery",
+      "direction": "Left",
+      "frames": 3
+    },
+    {
+      "state": "Death",
+      "direction": "Left",
+      "frames": 5
+    },
+    {
+      "state": "Idle",
+      "direction": "Right",
+      "frames": 3
+    },
+    {
+      "state": "Anticipation",
+      "direction": "Right",
+      "frames": 3
+    },
+    {
+      "state": "Charge",
+      "direction": "Right",
+      "frames": 6
+    },
+    {
+      "state": "WallImpact",
+      "direction": "Right",
+      "frames": 3
+    },
+    {
+      "state": "Vulnerable",
+      "direction": "Right",
+      "frames": 3
+    },
+    {
+      "state": "Recovery",
+      "direction": "Right",
+      "frames": 3
+    },
+    {
+      "state": "Death",
+      "direction": "Right",
+      "frames": 5
+    },
+    {
+      "state": "Idle",
+      "direction": "Up",
+      "frames": 3
+    },
+    {
+      "state": "Anticipation",
+      "direction": "Up",
+      "frames": 3
+    },
+    {
+      "state": "Charge",
+      "direction": "Up",
+      "frames": 6
+    },
+    {
+      "state": "WallImpact",
+      "direction": "Up",
+      "frames": 3
+    },
+    {
+      "state": "Vulnerable",
+      "direction": "Up",
+      "frames": 3
+    },
+    {
+      "state": "Recovery",
+      "direction": "Up",
+      "frames": 3
+    },
+    {
+      "state": "Death",
+      "direction": "Up",
+      "frames": 5
+    }
+  ],
+  "errors": [],
+  "source": "Browser playback of original PNG pixels; not a Unity gameplay test"
+}

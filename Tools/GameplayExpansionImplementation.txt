@@ -1,0 +1,119 @@
+UNOTH — gameplay expansion implementation checkpoint
+Date: 2026-11-01
+
+Scope
+This continuation modifies the uploaded Unity 2021.2 project in place. It implements
+four requested areas: persistent chest item drops, manual airborne steering,
+a top-down radar floor map with dynamic markers, and player damage feedback.
+The original Orgate scene file was not modified. No commit or push was performed.
+
+1. Chest reward persistence
+- ChestInteractable no longer auto-assigns physical item rewards to the opener.
+- A physical ToolPickup is spawned at the existing RewardSpawnPoint, which is a
+  child transform positioned in front of the chest and therefore follows chest rotation.
+- The pickup visually emerges from RewardPreviewAnchor to the final drop point over
+  the configured presentation duration (0.65 seconds on Chest_Interactable.prefab).
+- The pickup collider is disabled during the emergence and enabled afterward.
+- The world pickup remains until collected; there is no reveal-duration despawn.
+- Existing Photon InstantiateRoomObject and authoritative chest claim guard remain.
+- The pickup is registered in ToolPickup.ActivePickups for radar discovery.
+
+2. Airborne directional input
+- PlayerJumpAbility now reads current movement input at physics frequency while
+  airborne, rather than relying solely on a cached Update vector.
+- Jump launch sets vertical velocity only; facing is retained for presentation,
+  but it no longer becomes an automatic planar launch impulse.
+- Current WASD/controller movement drives planar air control; releasing input
+  removes planar drive. Existing CanTravelAirborne collision/edge clearance remains.
+- Jump height, gravity and the upright visual presentation were not increased or
+  replaced. Grip release still occurs before launch velocity is assigned.
+
+3. Radar / top-down floor map
+- Minimap now follows the local player from above, uses a north-up orthographic
+  camera and a dark map background.
+- Added the RadarMapGeometry layer (layer 15) in ProjectSettings/TagManager.asset.
+- When the local player has Radar, PlayerMapDisplay builds one local, collider-free
+  combined mesh from Orgate floor MeshFilters named floor_A, floor_B, floor_big and
+  floorHole. 349 matching floor GameObjects were found in Orgate during source audit.
+- The combined mesh is rendered only by the minimap camera with a flat dark-fantasy
+  material. The local gameplay camera excludes this map-only layer.
+- One reusable UI marker overlay draws local player, other players, living enemies,
+  unopened chests and available world ToolPickups. Markers are projected using the
+  minimap camera and refreshed at a bounded interval; static geometry is cached.
+- Chest markers disappear after opening; the physical reward becomes an item marker.
+- The map and markers are local presentation only; no per-frame Photon RPCs were added.
+- If a scene has no matching floor mesh names, the minimap camera falls back to its
+  existing top-down scene rendering rather than inventing a floor plan.
+
+4. Spider damage and player feedback
+- EnemyAIController already routed attack hits through PlayerHealth.MasterTakeDamage;
+  this continuation makes melee attack reach use the gameplay XZ plane with a
+  vertical tolerance, avoiding a full 3D distance check silently rejecting a nearby
+  target during a jump.
+- PlayerHealth retains authoritative damage and existing heart UI updates. Default
+  damage invulnerability is now 1.1 seconds and is enforced in the health component.
+- Accepted damage emits a non-buffered Photon reaction event to all clients. Each
+  client blinks the affected character's SpriteRenderers; only the owning client plays
+  the hurt sound, avoiding duplicate local audio.
+- PlayerDamageFeedback is added automatically by PlayerHealth, so no Naika prefab
+  wiring is required. It restores original renderer forceRenderingOff states on
+  death/disable.
+- Added original short impact audio:
+  Assets/Resources/Audio/FX/Player_Hurt_Impact_01.wav (0.34 seconds).
+- Existing spider prefab attackDamage values remain 1; Red/Black poison and other
+  enemy attack paths continue to use the existing PlayerHealth entry point.
+
+Files modified
+- Assets/Scripts/DemoGameplay/Interactables/ChestInteractable.cs
+- Assets/Scripts/DemoGameplay/Tools/ToolPickup.cs
+- Assets/Scripts/DemoGameplay/Player/PlayerJumpAbility.cs
+- Assets/Scripts/DemoGameplay/Player/PlayerHealth.cs
+- Assets/Scripts/DemoGameplay/Player/PlayerMapDisplay.cs
+- Assets/Scripts/DemoGameplay/Player/LocalCameraOcclusion.cs
+- Assets/Scripts/DemoGameplay/Enemies/EnemyAIController.cs
+- Assets/Scripts/Utils/Minimap.cs
+- ProjectSettings/TagManager.asset
+- Assets/Scenes/Multiplayer/Resources/Characters/Resources/Prefabs/DynamicItems/Chest_Interactable.prefab
+- Tools/ValidateGameplayPolish.py
+
+New files
+- Assets/Scripts/DemoGameplay/Player/PlayerDamageFeedback.cs
+- Assets/Scripts/DemoGameplay/Player/PlayerDamageFeedback.cs.meta
+- Assets/Resources/Audio/FX/Player_Hurt_Impact_01.wav
+- Assets/Resources/Audio/FX/Player_Hurt_Impact_01.wav.meta
+- Tools/GameplayExpansionImplementation.txt
+
+Validation actually executed in this environment
+- Tools/ValidateGameplayPolish.py: 16 passed, 1 skipped. The skipped test requires
+  an original session snapshot that was not included in the uploaded ZIP.
+- C# delimiter/brace balance check: all 9 modified C# scripts balanced.
+- Unity asset GUID scan: 3,220 GUIDs scanned, no duplicates.
+- Audio file checked as mono 16-bit 44.1 kHz PCM, 0.34 seconds.
+- Orgate scene YAML was not edited.
+
+Important limitations
+- This environment did not have the Unity Editor, Unity assemblies, dotnet, csc or
+  mcs available. Therefore no Unity C# compilation or Play Mode run was performed.
+- The radar floor mesh is generated at runtime from the Orgate floor mesh naming
+  convention; its actual appearance must be checked in the Unity minimap camera.
+- No real Photon two-client test was performed for chest rewards, radar markers or
+  damage reaction replication.
+- The spider damage path is wired to the existing authoritative health system, but
+  actual bite/ranged attack timing, heart animation, audio mix and invulnerability
+  must be confirmed in Orgate Play Mode.
+
+Manual acceptance in Unity
+1. Open the project with Unity 2021.2.0f1 and allow a full asset import.
+2. Check Console for C# or shader/import errors.
+3. Open Orgate. Open a chest with free inventory space and another with full
+   inventory. Confirm the item emerges in front and remains until collected.
+4. Test jump in open space with Space alone, then Space+W/A/S/D and change direction
+   during ascent. Confirm horizontal control is live and vertical height is unchanged.
+5. Equip/carry Radar. Confirm the map shows actual floor paths/rooms and icons for
+   local player, teammates, living enemies, unopened chests and world pickups.
+6. Let a Brown spider bite Naika. Confirm one heart is removed, the character blinks,
+   the hurt sound plays once, and further hits are blocked for about 1.1 seconds.
+   Repeat with Red/Black poison and Green ranged behavior.
+7. Repeat chest collection and spider damage with two connected Photon clients.
+8. Test late join, disconnect and MasterClient change for persistent chest pickups
+   and player health/damage state.

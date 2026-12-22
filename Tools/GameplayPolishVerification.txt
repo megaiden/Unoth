@@ -1,0 +1,147 @@
+UNOTH — gameplay polish checkpoint — 2026-10-25
+
+STATUS
+The six features are integrated in code and the relevant assets. Final playable
+acceptance remains OPEN: actual Orgate visual/audio QA and two-client Photon
+testing have not been performed. No commit or push was made.
+
+ROOT CAUSES / IMPLEMENTATION
+1. HUD: fixed Canvas-unit text/offsets were inconsistent with heavily scaled
+   inventory slots. Keycaps now live in a separate overlay, measure projected
+   pixel scale and follow each slot. Space uses a graphic; F/R and controller
+   labels come from actual input bindings. Five slots extend the board right.
+   Passive items, incapacitated actions, cooldowns and full-health potion prompts
+   are hidden appropriately. The existing input and inventory systems remain.
+2. Jump: physical movement locked locomotion without a dedicated visual state.
+   A separate ActionVisual child now presents takeoff, ascent, apex/fall and
+   landing. The root Rigidbody/collider is not scaled or tilted for animation.
+3. Audio: the chest used the puzzle jingle, with relatively high source volumes.
+   Physical chest FX and puzzle Music now have different original WAV files.
+   KeyDoor1 has no victory cue. State is buffered; transient audio is not.
+4. Spiders: fire speeds were 2.5/2.5/3 and runtime initialization overwrote profile
+   tuning. Serialized settings now survive startup. Fire exit hysteresis and
+   footprint-tested retreat directions replace short repeated chase/fire toggles.
+   Wounded retreat stays separate; Mother protection and White exceptions remain.
+5. Cubes: there was no held grip path. A handled-but-blocked push could still move
+   the player. Push/pull now validate both bodies, all solid layers including
+   Default, destination penetration and floor support before accepting movement.
+   Master grants an expiring exclusive lease; the existing owner simulates and
+   PhotonTransformViewClassic synchronizes. Its smoothing now matches Naika.
+   Release, invalid cube, incapacitation, ownership loss and disconnect end grip.
+6. Pull visuals: directional reverse stepping, restrained lean/compression and a
+   stationary effort pose while blocked, without touching the physics root.
+   Jump/landing has presentation priority. Action state uses IPunObservable.
+
+ART LIMITATION
+No dedicated jump/pull sprite sheets were present or newly hand-authored.
+These are procedural fallbacks using 16 existing directional Naika clips,
+including sword variants, explicitly assigned in Naika.prefab.
+
+CONTROLS AND TUNING
+Push: walk into a cube without Interact.
+Pull: face an accessible side, hold E, walk backward; release E to let go.
+Controller: hold the configured Interact button (current B / Circle).
+Push 1.1 units/s; pull 1.05; grab gap 0.4; alignment 0.8.
+Both bodies stop on obstruction. Existing plate triggers and latching behavior
+are unchanged. Existing stone-drag loop follows actual cube displacement.
+
+Spider                  Patrol  Chase  Wounded retreat  Fire retreat
+Brown / SpiderEnemy     0.85    2.1    1.2              1.25
+RedBlack                0.85    2.1    1.3              1.45
+Green                   1.15    2.9    1.8              1.9
+White                   0.85    2.1    disabled         disabled
+Mother                  0.45    0.8    disabled         disabled
+Fire exit margin: 0.65 units plus 12 degrees at cone edges; commitment 0.7 s.
+Red poison buildup, Green web/ranged behavior and special archetypes preserved.
+
+AUDIO
+Assets/Audio/FX/Puzzles/Chest_Open_Wood_02.wav: original 0.82 s physical cue,
+peak -6.4 dBFS, RMS -26.6 dBFS. Chest gain 0.35, source 1, FX bus.
+Assets/Audio/Music/Puzzle_Resolve_02.wav: original 1.42 s, five-note composition,
+peak -6.0 dBFS, RMS -17.9 dBFS. Source volume 0.3, Music bus.
+Door unlock stays its existing physical clip: gain 0.35, source 1, FX bus.
+Switch activation and locked-door rattle are unchanged. Import normalization is
+disabled on new WAVs. No existing Zelda audio or melody was copied.
+Audition/mix judgment in the actual dungeon is still pending.
+
+ACTUAL ASSET CHANGES
+Assets/Scenes/Multiplayer/Orgate.unity:
+  Only 12 audio/door component blocks changed relative to the pre-work snapshot.
+  DoorRoot_Cube1, DoorRoot_Cube2, DoorRoot_Torches1 and KeyDoor1 references/gains.
+  All other existing user changes were preserved and checked automatically.
+Under Assets/Scenes/Multiplayer/Resources/Characters/Resources/:
+  Naika.prefab — ActionVisual, presentation clips/refs, Photon observation,
+    explicit jump Rigidbody/collider/router references.
+  Prefabs/DynamicItems/PushableCube.prefab — collider assigned, pull settings,
+    synchronized smoothing; existing drag source/clip preserved.
+  Prefabs/DynamicItems/Chest_Interactable.prefab — new physical FX and gain.
+  Prefabs/Enemies/SpiderEnemy.prefab, Spider_Brown.prefab,
+    Spider_RedBlack.prefab, Spider_Green.prefab — archetype fire tuning.
+The two new WAVs have their own .meta files. Existing GUIDs were not replaced.
+No extra Inspector wiring is required for the new features.
+
+SCRIPT CHANGES
+Assets/Scripts/Behaviors/PlayerActionsBehaviour.cs — coupled movement/grip/locks.
+Under Assets/Scripts/DemoGameplay/:
+  Combat/PlayerSwordCombat.cs — action priority and cooldown readiness.
+  Dungeon/DoorController.cs — bounded gains, atomic open request, once-only cue.
+  Enemies/EnemyAIController.cs — stable fire state and swept movement.
+  Enemies/EnemyBehaviorProfile.cs — independent tunable fire speed/hysteresis.
+  Enemies/SpiderSpriteAnimator.cs — stepping follows actual velocity.
+  Interactables/ChestInteractable.cs — physical cue gain and duplicate guard.
+  Interactables/PushableObject.cs — coordinated motion, support checks and lease.
+  Player/GameplayInputRouter.cs — held actions, binding-based labels/readiness.
+  Player/PlayerInteractor.cs — grip takes precedence over contextual interaction.
+  Player/PlayerJumpAbility.cs — presentation and independent jump lock.
+  Player/PlayerRadarAbility.cs — read-only cooldown readiness.
+  Player/PlayerToolUI.cs — projected keycap sizing, spacebar and board layout.
+  Player/PlayerActionPresentation.cs (+ .meta), NEW — visual-only action poses.
+  World/FireLightSource.cs — configurable exit margin for hysteresis.
+  World/PlanarCollisionProbe.cs (+ .meta), NEW — nonalloc casts/penetration tests.
+Tools added:
+  GenerateGameplayPolishAudio.py — reproducible original audio synthesis.
+  ValidateGameplayPolish.py — static assets/GUID/audio/scene preservation checks.
+  UnityPolishProbeTests.cs — isolated Unity collision checks.
+  UnityPolishIntegrationTests.cs — real compiled scripts in a synthetic scene.
+  RunGameplayPolishChecks.ps1 — reproducible compile/test runner.
+  GameplayPolishVerification.txt — this checkpoint.
+THISISNEW.zip was not touched.
+
+EXECUTED VERIFICATION
+Gameplay assembly compiled using Unity 2021.2 compiler and project references.
+No C# errors. Three existing warnings remain: two camera name-hiding warnings
+and one unused variable in DropdownPropertyDrawer.
+10 static checks PASS.
+8 headless Unity collision checks PASS.
+41 headless Unity integration assertions PASS: coupled push/pull, blocking,
+support, stun, disconnect callback, four-direction presentation, original
+renderer restoration, inventory 3/5, passive prompts, keyboard/controller
+label switching and remapped labels.
+These are synthetic-scene checks, not a full game build or visual Play Mode run.
+Photon transport/arbitration with two actual clients was NOT tested.
+git diff --check passed; all newly wired local references and clip GUIDs resolve.
+The existing open Unity editor was left running and was not closed.
+
+REPRODUCE
+From the project root, in PowerShell:
+  .\Tools\RunGameplayPolishChecks.ps1 -Python python
+Use -UnityEditor if Unity is installed elsewhere, or -Python with its full path.
+Needs the project's existing Library/Bee compiler references and a valid Unity
+license connection. Only temporary projects under Temp/GameplayPolish are used.
+Logs: Temp/GameplayPolish/ProbeTests.log and IntegrationTests.log.
+
+REMAINING ACCEPTANCE IN ORGATE (do not mark these passed without playing)
+1. Enter via the normal multiplayer flow. Inspect HUD at 1920x1080 and 1280x720:
+   Sword/Jump/Radar, rearrange/drop items, acquire Backpack, switch real devices.
+2. Jump four directions with/without sword; no jump without Feather. Attack after
+   landing, interrupt with stun/death, respawn, check remote visual restoration.
+3. Push without E; hold E and back up in every direction. Block player and cube,
+   test Default floorEdge corners, other cubes/players, doors and missing floor.
+   Move onto/off both pressure plates; retain their existing latching semantics.
+4. Open chest, solve torches/plates, unlock KeyDoor1 automatically with a key.
+   Listen to the actual mix. Join late: no replay of chest/puzzle sounds.
+5. Expose each spider type to fire near walls. Kill/remove Mother protection.
+   Check poison, web, low-health retreat, White neutral/enraged and Mother eggs.
+6. Two clients contend for one cube, release, stun/kill/disconnect its holder,
+   change Master, and let the other client take control. Check sustained pulling
+   under latency, no double movement, no separation and remote animation/audio.

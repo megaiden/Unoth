@@ -1,0 +1,225 @@
+UNOTH — FINAL ENEMY ANIMATION ACCEPTANCE
+
+Interrupted edits: persisted. Continued actual repository work; no reset, commit or push.
+Demon artwork at recovery: Idle3,Anticipation3,Charge6 per direction existed. Missing states created: WallImpact3,Vulnerable3,Recovery3,Death5 per direction. Three authored directions DOWN/UP/LEFT; RIGHT renderer mirror; no separate Run/Right or rolling artwork.
+Demon integration: 7 sheets,78 sprites,21 AnimationClips, existing prefab/controller/renderer/Photon observed component/sound/FX references assigned. No placeholder transformations or procedural animator override.
+
+VERIFIED RESULTS
+Enemy          Sprites Clips  Actual Play Mode assertions
+Goblin Sword      75    15     36 final regression PASS
+Goblin Bow        69    15     45 final regression PASS
+Goblin Staff      69    15     41 final regression PASS
+Cyclops           69    15     48 final regression PASS
+Spikes Demon      78    21     81 final focused checks PASS
+TOTAL            360    81    251
+Asset reference assertions:64 each firstfour +88 Demon=344.
+Integrity/provenance/opaque-crop checks:468 passed,zero failures.
+Compiles successfully;4 pre-existing compiler warnings,zero errors. Relevant final Git whitespace check clean.
+
+DEMON GAMEPLAY
+Explicit Protected,Anticipation,Charging,Impact,Vulnerable,Recovery,Dead phases. Direction locked before launch. Real Rigidbody contacts, approved layers0/11/14 and forward-facing contact normal required for vulnerability. Ground-support check stops at unsupported edges without exposure. No proximity trigger. Default vulnerability2.75 seconds, configurable. Damage gate, exposed-core frames, weak-point receiver and three local stars follow phase. Existing stone impact sound routed to FX. No duplicate preparations, phase transitions or damage to same player per charge. Death terminates movement/timers/presentation and does not restore immunity afterward.
+Tested: valid thinwall,timeout,player,enemy,trigger,invalidlayer,side/floor contacts,edge,disabled/hurt preparation,committed direction,phase playback,immunity,one-hit damage,2.75s expiration,recovery and death from charge/recovery/vulnerable. Photon non-master branch exercised using local client-state setup; phase packet roundtrip reconstructs remote sprites; a local authority handover restores the vulnerable damage gate without restarting its clock. This is NOT live multiplayer transport.
+
+SPECIFIC FINAL VISUAL REGRESSION FIX
+Eight pre-existing sheets had uniform cell boundaries crossing opaque art. Corrected ONLY their import metadata: Bow Idle/Death; Staff Attack/Death; Cyclops Idle/Attack/Hurt/Death. All original PNG bytes and four existing prefabs/clips/controllerGUIDs remain unchanged, verified against continuation baseline. Demon import uses the same safe gutter rectangles. Frame rect sizes follow original artwork; per-sheet PPU and per-row baseline/pivots normalize presentation. No resizing/repainting of sprites.
+
+LIMITATIONS / REMAINING ACCEPTANCE
+No visual Orgate playtest and no two-client Photon session performed. Still manually verify actual dungeon camera/occlusion/scale, attack/projectile synchronization, Cyclops stars/stun, Demon charge/impact/death, latejoin/disconnect/master migration. Isolated Play Mode used actual prefab copies/current compiled runtime. Fixed evidence camera can show wall occlusion; HTML previews are unobstructed original-frame playback, not Unity gameplay proof.
+No spider animation architecture changes in this continuation. No new art for the four completed enemies.
+
+ART/PROMPTS/PREVIEWS
+Tools/ArtReview/SpikesDemon/manifest.json — built-in generator prompts and exact source outputs.
+Tools/ArtReview/SpikesDemon/directions.html —28 ordered-frame playback views.
+Tools/ArtReview/FinalAcceptance/<enemy>/ —AssetChecks,PlayChecks,Result,UnityEvidence.
+Tools/ArtReview/FinalAcceptance/IntegrityChecks.json —complete read-only verification results.
+
+EXACT EXISTING FILES MODIFIED SINCE RECOVERY BASELINE
+Assets/Art/Enemies/Cyclops/Sheets/Cyclops_Attack.png.meta
+Assets/Art/Enemies/Cyclops/Sheets/Cyclops_Death.png.meta
+Assets/Art/Enemies/Cyclops/Sheets/Cyclops_Hurt.png.meta
+Assets/Art/Enemies/Cyclops/Sheets/Cyclops_Idle.png.meta
+Assets/Art/Enemies/Goblin_Bow/Sheets/GoblinBow_Death.png.meta
+Assets/Art/Enemies/Goblin_Bow/Sheets/GoblinBow_Idle.png.meta
+Assets/Art/Enemies/Goblin_Staff/Sheets/GoblinStaff_Attack.png.meta
+Assets/Art/Enemies/Goblin_Staff/Sheets/GoblinStaff_Death.png.meta
+Assets/Scenes/Multiplayer/Resources/Characters/Resources/Prefabs/Enemies/BattleShip_SpikesDemon.prefab
+Assets/Scripts/DemoGameplay/Enemies/EnemyAIController.cs
+Assets/Scripts/DemoGameplay/Enemies/SpikesDemonCharge.cs
+Tools/ArtReview/Cyclops/Preview_Down.png
+Tools/ArtReview/Cyclops/Preview_Left.png
+Tools/ArtReview/Cyclops/Preview_Right.png
+Tools/ArtReview/Cyclops/Preview_Up.png
+Tools/ArtReview/Cyclops/directions.html
+Tools/ArtReview/Cyclops/import-layout.json
+Tools/ArtReview/GoblinBow/Preview_Down.png
+Tools/ArtReview/GoblinBow/Preview_Left.png
+Tools/ArtReview/GoblinBow/Preview_Right.png
+Tools/ArtReview/GoblinBow/Preview_Up.png
+Tools/ArtReview/GoblinBow/directions.html
+Tools/ArtReview/GoblinBow/import-layout.json
+Tools/ArtReview/GoblinStaff/Preview_Down.png
+Tools/ArtReview/GoblinStaff/Preview_Left.png
+Tools/ArtReview/GoblinStaff/Preview_Right.png
+Tools/ArtReview/GoblinStaff/Preview_Up.png
+Tools/ArtReview/GoblinStaff/directions.html
+Tools/ArtReview/GoblinStaff/import-layout.json
+Tools/ArtReview/SpikesDemon/CHECKPOINT.txt
+Tools/BuildEnemySpritePreview.py
+Tools/BuildGoblinSwordClips.cs
+Tools/CheckEnemySpritePreview.cjs
+Tools/IntegrateEnemySpriteArt.py
+
+EXACT NEW DELIVERABLE FILES
+Assets/Art/Enemies/BattleShip_SpikesDemon.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon.controller
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon.controller.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Anticipation_Down.anim
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Anticipation_Down.anim.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Anticipation_Left.anim
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Anticipation_Left.anim.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Anticipation_Up.anim
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Anticipation_Up.anim.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Charge_Down.anim
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Charge_Down.anim.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Charge_Left.anim
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Charge_Left.anim.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Charge_Up.anim
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Charge_Up.anim.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Death_Down.anim
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Death_Down.anim.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Death_Left.anim
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Death_Left.anim.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Death_Up.anim
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Death_Up.anim.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Idle_Down.anim
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Idle_Down.anim.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Idle_Left.anim
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Idle_Left.anim.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Idle_Up.anim
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Idle_Up.anim.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Recovery_Down.anim
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Recovery_Down.anim.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Recovery_Left.anim
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Recovery_Left.anim.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Recovery_Up.anim
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Recovery_Up.anim.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Vulnerable_Down.anim
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Vulnerable_Down.anim.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Vulnerable_Left.anim
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Vulnerable_Left.anim.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Vulnerable_Up.anim
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_Vulnerable_Up.anim.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_WallImpact_Down.anim
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_WallImpact_Down.anim.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_WallImpact_Left.anim
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_WallImpact_Left.anim.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_WallImpact_Up.anim
+Assets/Art/Enemies/BattleShip_SpikesDemon/Animation/SpikesDemon_WallImpact_Up.anim.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Anticipation.png
+Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Anticipation.png.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Charge.png
+Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Charge.png.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Death.png
+Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Death.png.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Idle.png
+Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Idle.png.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Recovery.png
+Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Recovery.png.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Vulnerable.png
+Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_Vulnerable.png.meta
+Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_WallImpact.png
+Assets/Art/Enemies/BattleShip_SpikesDemon/Sheets/SpikesDemon_WallImpact.png.meta
+Tools/ArtReview/FinalAcceptance/Cyclops/AssetChecks.txt
+Tools/ArtReview/FinalAcceptance/Cyclops/PlayChecks.txt
+Tools/ArtReview/FinalAcceptance/Cyclops/Result.txt
+Tools/ArtReview/FinalAcceptance/Cyclops/UnityEvidence/Chase.png
+Tools/ArtReview/FinalAcceptance/Cyclops/UnityEvidence/Death_Final.png
+Tools/ArtReview/FinalAcceptance/Cyclops/UnityEvidence/Hurt.png
+Tools/ArtReview/FinalAcceptance/Cyclops/UnityEvidence/Slam_Impact.png
+Tools/ArtReview/FinalAcceptance/Cyclops/UnityEvidence/Walk_Down.png
+Tools/ArtReview/FinalAcceptance/Cyclops/UnityEvidence/Walk_Left.png
+Tools/ArtReview/FinalAcceptance/Cyclops/UnityEvidence/Walk_Right.png
+Tools/ArtReview/FinalAcceptance/Cyclops/UnityEvidence/Walk_Up.png
+Tools/ArtReview/FinalAcceptance/GoblinBow/AssetChecks.txt
+Tools/ArtReview/FinalAcceptance/GoblinBow/PlayChecks.txt
+Tools/ArtReview/FinalAcceptance/GoblinBow/Result.txt
+Tools/ArtReview/FinalAcceptance/GoblinBow/UnityEvidence/Arrow_Release.png
+Tools/ArtReview/FinalAcceptance/GoblinBow/UnityEvidence/Chase.png
+Tools/ArtReview/FinalAcceptance/GoblinBow/UnityEvidence/Death_Final.png
+Tools/ArtReview/FinalAcceptance/GoblinBow/UnityEvidence/Hurt.png
+Tools/ArtReview/FinalAcceptance/GoblinBow/UnityEvidence/Walk_Down.png
+Tools/ArtReview/FinalAcceptance/GoblinBow/UnityEvidence/Walk_Left.png
+Tools/ArtReview/FinalAcceptance/GoblinBow/UnityEvidence/Walk_Right.png
+Tools/ArtReview/FinalAcceptance/GoblinBow/UnityEvidence/Walk_Up.png
+Tools/ArtReview/FinalAcceptance/GoblinStaff/AssetChecks.txt
+Tools/ArtReview/FinalAcceptance/GoblinStaff/PlayChecks.txt
+Tools/ArtReview/FinalAcceptance/GoblinStaff/Result.txt
+Tools/ArtReview/FinalAcceptance/GoblinStaff/UnityEvidence/Chase.png
+Tools/ArtReview/FinalAcceptance/GoblinStaff/UnityEvidence/Death_Final.png
+Tools/ArtReview/FinalAcceptance/GoblinStaff/UnityEvidence/Heal_Release.png
+Tools/ArtReview/FinalAcceptance/GoblinStaff/UnityEvidence/Hurt.png
+Tools/ArtReview/FinalAcceptance/GoblinStaff/UnityEvidence/Walk_Down.png
+Tools/ArtReview/FinalAcceptance/GoblinStaff/UnityEvidence/Walk_Left.png
+Tools/ArtReview/FinalAcceptance/GoblinStaff/UnityEvidence/Walk_Right.png
+Tools/ArtReview/FinalAcceptance/GoblinStaff/UnityEvidence/Walk_Up.png
+Tools/ArtReview/FinalAcceptance/GoblinSword/AssetChecks.txt
+Tools/ArtReview/FinalAcceptance/GoblinSword/PlayChecks.txt
+Tools/ArtReview/FinalAcceptance/GoblinSword/Result.txt
+Tools/ArtReview/FinalAcceptance/GoblinSword/UnityEvidence/Attack_Impact.png
+Tools/ArtReview/FinalAcceptance/GoblinSword/UnityEvidence/Chase.png
+Tools/ArtReview/FinalAcceptance/GoblinSword/UnityEvidence/Death_Final.png
+Tools/ArtReview/FinalAcceptance/GoblinSword/UnityEvidence/Hurt.png
+Tools/ArtReview/FinalAcceptance/GoblinSword/UnityEvidence/Walk_Down.png
+Tools/ArtReview/FinalAcceptance/GoblinSword/UnityEvidence/Walk_Left.png
+Tools/ArtReview/FinalAcceptance/GoblinSword/UnityEvidence/Walk_Right.png
+Tools/ArtReview/FinalAcceptance/GoblinSword/UnityEvidence/Walk_Up.png
+Tools/ArtReview/FinalAcceptance/IntegrityChecks.json
+Tools/ArtReview/FinalAcceptance/REPORT.txt
+Tools/ArtReview/FinalAcceptance/SpikesDemon/AssetChecks.txt
+Tools/ArtReview/FinalAcceptance/SpikesDemon/PlayChecks.txt
+Tools/ArtReview/FinalAcceptance/SpikesDemon/Result.txt
+Tools/ArtReview/FinalAcceptance/SpikesDemon/UnityEvidence/Charge.png
+Tools/ArtReview/FinalAcceptance/SpikesDemon/UnityEvidence/Death_Charging.png
+Tools/ArtReview/FinalAcceptance/SpikesDemon/UnityEvidence/Death_Recovery.png
+Tools/ArtReview/FinalAcceptance/SpikesDemon/UnityEvidence/Death_Vulnerable.png
+Tools/ArtReview/FinalAcceptance/SpikesDemon/UnityEvidence/Evidence/Charge.png
+Tools/ArtReview/FinalAcceptance/SpikesDemon/UnityEvidence/Evidence/Death_Charging.png
+Tools/ArtReview/FinalAcceptance/SpikesDemon/UnityEvidence/Evidence/Death_Recovery.png
+Tools/ArtReview/FinalAcceptance/SpikesDemon/UnityEvidence/Evidence/Death_Vulnerable.png
+Tools/ArtReview/FinalAcceptance/SpikesDemon/UnityEvidence/Evidence/Vulnerable.png
+Tools/ArtReview/FinalAcceptance/SpikesDemon/UnityEvidence/Evidence/Wall_Impact.png
+Tools/ArtReview/FinalAcceptance/SpikesDemon/UnityEvidence/Vulnerable.png
+Tools/ArtReview/FinalAcceptance/SpikesDemon/UnityEvidence/Wall_Impact.png
+Tools/ArtReview/SpikesDemon/AssetChecks.txt
+Tools/ArtReview/SpikesDemon/ContinuationBaseline.json
+Tools/ArtReview/SpikesDemon/FinalRegressionCropFailures.json
+Tools/ArtReview/SpikesDemon/PlayChecks.txt
+Tools/ArtReview/SpikesDemon/PreviewChecks.json
+Tools/ArtReview/SpikesDemon/Preview_Down.png
+Tools/ArtReview/SpikesDemon/Preview_Left.png
+Tools/ArtReview/SpikesDemon/Preview_Right.png
+Tools/ArtReview/SpikesDemon/Preview_Up.png
+Tools/ArtReview/SpikesDemon/UnityEvidence/Charge.png
+Tools/ArtReview/SpikesDemon/UnityEvidence/Death_Charging.png
+Tools/ArtReview/SpikesDemon/UnityEvidence/Death_Recovery.png
+Tools/ArtReview/SpikesDemon/UnityEvidence/Death_Vulnerable.png
+Tools/ArtReview/SpikesDemon/UnityEvidence/Evidence/Charge.png
+Tools/ArtReview/SpikesDemon/UnityEvidence/Evidence/Death_Charging.png
+Tools/ArtReview/SpikesDemon/UnityEvidence/Evidence/Death_Recovery.png
+Tools/ArtReview/SpikesDemon/UnityEvidence/Evidence/Death_Vulnerable.png
+Tools/ArtReview/SpikesDemon/UnityEvidence/Evidence/Vulnerable.png
+Tools/ArtReview/SpikesDemon/UnityEvidence/Evidence/Wall_Impact.png
+Tools/ArtReview/SpikesDemon/UnityEvidence/Vulnerable.png
+Tools/ArtReview/SpikesDemon/UnityEvidence/Wall_Impact.png
+Tools/ArtReview/SpikesDemon/clip-catalog.json
+Tools/ArtReview/SpikesDemon/directions.html
+Tools/ArtReview/SpikesDemon/import-layout.json
+Tools/ArtReview/SpikesDemon/manifest.json
+Tools/FixSpikesDemonSpriteRects.py
+Tools/PrepareSpikesDemonChecks.py
+Tools/RunFinalEnemyRegression.ps1
+Tools/RunSpikesDemonChecks.ps1
+Tools/UnitySpikesDemonTests.cs
+Tools/VerifyEnemySpriteAcceptance.py

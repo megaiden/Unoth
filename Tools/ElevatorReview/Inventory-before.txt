@@ -1,0 +1,70 @@
+ELEVATOR wall_box (18) key=UnothElevator:Orgate:WestPit01 position=(81.0656, -2.0088, 9.7693) rotation=(0.00, 180.00, 0.00) scale=(1.00, 1.00, 1.00) parent=Bridge (UnityEngine.Transform) auto=True top=ElevatorTopPoint_WestPit01 (2) (UnityEngine.Transform) (79.04, -1.99, 9.91) bottom=ElevatorBottomPoint_WestPit01 (2) (UnityEngine.Transform) (79.04, -5.99, 9.91) topChild=False bottomChild=False
+BODY kinematic=True gravity=False constraints=FreezeRotation interpolation=Interpolate detection=ContinuousSpeculative layer=14
+COLLIDER wall_box (18) type=MeshCollider enabled=False trigger=False bounds=Center: (81.07, -2.01, 9.77), Extents: (0.00, 0.00, 0.00) mesh=wall_box convex=False
+COLLIDER wall_box (18) type=BoxCollider enabled=True trigger=False bounds=Center: (81.07, -1.01, 9.77), Extents: (1.00, 1.00, 1.00) mesh= convex=False
+NEIGHBOR wallBottom_A (59) layer=0 trigger=False bounds=Center: (81.12, -2.00, 10.85), Extents: (1.00, 2.00, 2.00)
+NEIGHBOR floorHole (14) layer=0 trigger=False bounds=Center: (81.12, -4.00, 7.36), Extents: (1.00, 0.00, 1.72)
+NEIGHBOR ElevatorTopPoint_WestPit01 (2) layer=0 trigger=False bounds=Center: (79.04, -1.99, 9.91), Extents: (0.50, 0.50, 0.50)
+NEIGHBOR wallBottom_pillar (12) layer=0 trigger=False bounds=Center: (77.12, -2.00, 10.85), Extents: (1.00, 2.00, 2.00)
+NEIGHBOR wallBottom_A (37) layer=0 trigger=False bounds=Center: (79.12, -2.00, 10.85), Extents: (1.00, 2.00, 2.00)
+NEIGHBOR ElevatorBottomPoint_WestPit01 (2) layer=0 trigger=False bounds=Center: (79.04, -5.99, 9.91), Extents: (0.50, 0.50, 0.50)
+NEIGHBOR floorHole (16) layer=0 trigger=False bounds=Center: (79.12, -4.00, 7.85), Extents: (1.00, 0.00, 1.00)
+NEIGHBOR wallBottom_A (34) layer=0 trigger=False bounds=Center: (76.12, -2.00, 7.85), Extents: (2.00, 2.00, 1.00)
+NEIGHBOR wallBottom_pillar (11) layer=0 trigger=False bounds=Center: (76.12, -2.00, 9.85), Extents: (2.00, 2.00, 1.00)
+NEIGHBOR wallBottom_A (35) layer=0 trigger=False bounds=Center: (76.12, -2.00, 11.85), Extents: (2.00, 2.00, 1.00)
+NEIGHBOR wall_box (18) layer=14 trigger=False bounds=Center: (81.07, -1.01, 9.77), Extents: (1.00, 1.00, 1.00)
+NEIGHBOR wall_box (16) layer=14 trigger=False bounds=Center: (81.07, -1.01, 11.77), Extents: (1.00, 1.00, 1.00)
+NEIGHBOR wall_box (18) layer=14 trigger=False bounds=Center: (79.07, -1.04, 10.34), Extents: (1.00, 1.00, 1.00)
+NEIGHBOR wall_box (7) layer=14 trigger=False bounds=Center: (81.06, -1.01, 7.75), Extents: (1.00, 1.00, 1.00)
+NEIGHBOR wall_box (7) layer=14 trigger=False bounds=Center: (81.06, -2.01, 7.75), Extents: (0.50, 0.50, 0.50)
+ELEVATOR wall_box (15) key=UnothElevator:Orgate:WestPit01 position=(59.1205, -2.0100, -16.1008) rotation=(0.00, 180.00, 0.00) scale=(1.00, 1.00, 1.00) parent=Elevators (UnityEngine.Transform) auto=False top=ElevatorTopPoint_WestPit01 (UnityEngine.Transform) (59.14, -2.01, -16.10) bottom=ElevatorBottomPoint_WestPit01 (UnityEngine.Transform) (59.14, -5.95, -16.10) topChild=False bottomChild=False
+BODY kinematic=True gravity=False constraints=FreezeRotation interpolation=Interpolate detection=ContinuousSpeculative layer=14
+COLLIDER wall_box (15) type=MeshCollider enabled=False trigger=False bounds=Center: (59.12, -2.01, -16.10), Extents: (0.00, 0.00, 0.00) mesh=wall_box convex=False
+COLLIDER wall_box (15) type=BoxCollider enabled=True trigger=False bounds=Center: (59.12, -1.01, -16.10), Extents: (1.00, 1.00, 1.00) mesh= convex=False
+ELEVATOR wall_box (16) key=UnothElevator:Orgate:WestPit01 position=(81.0656, -2.0088, 11.7693) rotation=(0.00, 180.00, 0.00) scale=(1.00, 1.00, 1.00) parent=Bridge (UnityEngine.Transform) auto=True top=ElevatorTopPoint_WestPit01 (2) (UnityEngine.Transform) (79.04, -1.99, 9.91) bottom=ElevatorBottomPoint_WestPit01 (2) (UnityEngine.Transform) (79.04, -5.99, 9.91) topChild=False bottomChild=False
+BODY kinematic=True gravity=False constraints=FreezeRotation interpolation=Interpolate detection=ContinuousSpeculative layer=14
+COLLIDER wall_box (16) type=MeshCollider enabled=False trigger=False bounds=Center: (81.07, -2.01, 11.77), Extents: (0.00, 0.00, 0.00) mesh=wall_box convex=False
+COLLIDER wall_box (16) type=BoxCollider enabled=True trigger=False bounds=Center: (81.07, -1.01, 11.77), Extents: (1.00, 1.00, 1.00) mesh= convex=False
+ELEVATOR wall_box (19) key=UnothElevator:Orgate:WestPit01 position=(83.0656, -2.0088, 9.7693) rotation=(0.00, 180.00, 0.00) scale=(1.00, 1.00, 1.00) parent=Bridge (UnityEngine.Transform) auto=True top=ElevatorTopPoint_WestPit01 (2) (UnityEngine.Transform) (79.04, -1.99, 9.91) bottom=ElevatorBottomPoint_WestPit01 (2) (UnityEngine.Transform) (79.04, -5.99, 9.91) topChild=False bottomChild=False
+BODY kinematic=True gravity=False constraints=FreezeRotation interpolation=Interpolate detection=ContinuousSpeculative layer=14
+COLLIDER wall_box (19) type=MeshCollider enabled=False trigger=False bounds=Center: (83.07, -2.01, 9.77), Extents: (0.00, 0.00, 0.00) mesh=wall_box convex=False
+COLLIDER wall_box (19) type=BoxCollider enabled=True trigger=False bounds=Center: (83.07, -1.01, 9.77), Extents: (1.00, 1.00, 1.00) mesh= convex=False
+ELEVATOR wall_box (13) key=UnothElevator:Orgate:WestPit01 position=(58.9956, -2.0088, 6.4373) rotation=(0.00, 180.00, 0.00) scale=(1.00, 1.00, 1.00) parent=Elevators (UnityEngine.Transform) auto=True top=ElevatorTopPoint_WestPit01 (1) (UnityEngine.Transform) (59.14, -2.02, 5.90) bottom=ElevatorBottomPoint_WestPit01 (1) (UnityEngine.Transform) (59.14, -5.96, 5.90) topChild=False bottomChild=False
+BODY kinematic=True gravity=False constraints=FreezeRotation interpolation=Interpolate detection=ContinuousSpeculative layer=14
+COLLIDER wall_box (13) type=MeshCollider enabled=False trigger=False bounds=Center: (59.00, -2.01, 6.44), Extents: (0.00, 0.00, 0.00) mesh=wall_box convex=False
+COLLIDER wall_box (13) type=BoxCollider enabled=True trigger=False bounds=Center: (59.00, -1.01, 6.44), Extents: (1.00, 1.00, 1.00) mesh= convex=False
+ELEVATOR wall_box (17) key=UnothElevator:Orgate:WestPit01 position=(83.0656, -2.0088, 11.7693) rotation=(0.00, 180.00, 0.00) scale=(1.00, 1.00, 1.00) parent=Bridge (UnityEngine.Transform) auto=True top=ElevatorTopPoint_WestPit01 (2) (UnityEngine.Transform) (79.04, -1.99, 9.91) bottom=ElevatorBottomPoint_WestPit01 (2) (UnityEngine.Transform) (79.04, -5.99, 9.91) topChild=False bottomChild=False
+BODY kinematic=True gravity=False constraints=FreezeRotation interpolation=Interpolate detection=ContinuousSpeculative layer=14
+COLLIDER wall_box (17) type=MeshCollider enabled=False trigger=False bounds=Center: (83.07, -2.01, 11.77), Extents: (0.00, 0.00, 0.00) mesh=wall_box convex=False
+COLLIDER wall_box (17) type=BoxCollider enabled=True trigger=False bounds=Center: (83.07, -1.01, 11.77), Extents: (1.00, 1.00, 1.00) mesh= convex=False
+ELEVATOR wall_box (16) key=UnothElevator:Orgate:WestPit01 position=(59.7356, -2.0088, 29.8223) rotation=(0.00, 180.00, 0.00) scale=(1.00, 1.00, 1.00) parent=Elevators (UnityEngine.Transform) auto=True top=ElevatorTopPoint_WestPit01 (3) (UnityEngine.Transform) (59.89, -1.98, 29.82) bottom=ElevatorBottomPoint_WestPit01 (3) (UnityEngine.Transform) (59.89, -5.98, 29.82) topChild=False bottomChild=False
+BODY kinematic=True gravity=False constraints=FreezeRotation interpolation=Interpolate detection=ContinuousSpeculative layer=14
+COLLIDER wall_box (16) type=MeshCollider enabled=False trigger=False bounds=Center: (59.74, -2.01, 29.82), Extents: (0.00, 0.00, 0.00) mesh=wall_box convex=False
+COLLIDER wall_box (16) type=BoxCollider enabled=True trigger=False bounds=Center: (59.74, -1.01, 29.82), Extents: (1.00, 1.00, 1.00) mesh= convex=False
+ELEVATOR wall_box (12) key=UnothElevator:Orgate:WestPit01 position=(45.1165, -2.0050, -16.1007) rotation=(0.00, 180.00, 0.00) scale=(1.00, 1.00, 1.00) parent=Elevators (UnityEngine.Transform) auto=True top=ElevatorTopPoint_WestPit01 (UnityEngine.Transform) (45.12, -2.00, -16.10) bottom=ElevatorBottomPoint_WestPit01 (UnityEngine.Transform) (45.12, -6.00, -16.10) topChild=False bottomChild=False
+BODY kinematic=True gravity=False constraints=FreezeRotation interpolation=Interpolate detection=ContinuousSpeculative layer=14
+COLLIDER wall_box (12) type=MeshCollider enabled=False trigger=False bounds=Center: (45.12, -2.00, -16.10), Extents: (0.00, 0.00, 0.00) mesh=wall_box convex=False
+COLLIDER wall_box (12) type=BoxCollider enabled=True trigger=False bounds=Center: (45.12, -1.00, -16.10), Extents: (1.00, 1.00, 1.00) mesh= convex=False
+ELEVATOR wall_box (18) key=UnothElevator:Orgate:WestPit01 position=(79.0676, -2.0388, 10.3393) rotation=(0.00, 180.00, 0.00) scale=(1.00, 1.00, 1.00) parent=Elevators (UnityEngine.Transform) auto=True top=ElevatorTopPoint_WestPit01 (2) (UnityEngine.Transform) (79.04, -1.99, 9.91) bottom=ElevatorBottomPoint_WestPit01 (2) (UnityEngine.Transform) (79.04, -5.99, 9.91) topChild=False bottomChild=False
+BODY kinematic=True gravity=False constraints=FreezeRotation interpolation=Interpolate detection=ContinuousSpeculative layer=14
+COLLIDER wall_box (18) type=MeshCollider enabled=False trigger=False bounds=Center: (79.07, -2.04, 10.34), Extents: (0.00, 0.00, 0.00) mesh=wall_box convex=False
+COLLIDER wall_box (18) type=BoxCollider enabled=True trigger=False bounds=Center: (79.07, -1.04, 10.34), Extents: (1.00, 1.00, 1.00) mesh= convex=False
+NEIGHBOR wallBottom_A (59) layer=0 trigger=False bounds=Center: (81.12, -2.00, 10.85), Extents: (1.00, 2.00, 2.00)
+NEIGHBOR floorHole (14) layer=0 trigger=False bounds=Center: (81.12, -4.00, 7.36), Extents: (1.00, 0.00, 1.72)
+NEIGHBOR ElevatorTopPoint_WestPit01 (2) layer=0 trigger=False bounds=Center: (79.04, -1.99, 9.91), Extents: (0.50, 0.50, 0.50)
+NEIGHBOR wallBottom_pillar (12) layer=0 trigger=False bounds=Center: (77.12, -2.00, 10.85), Extents: (1.00, 2.00, 2.00)
+NEIGHBOR wallBottom_A (37) layer=0 trigger=False bounds=Center: (79.12, -2.00, 10.85), Extents: (1.00, 2.00, 2.00)
+NEIGHBOR ElevatorBottomPoint_WestPit01 (2) layer=0 trigger=False bounds=Center: (79.04, -5.99, 9.91), Extents: (0.50, 0.50, 0.50)
+NEIGHBOR floorHole (16) layer=0 trigger=False bounds=Center: (79.12, -4.00, 7.85), Extents: (1.00, 0.00, 1.00)
+NEIGHBOR wallBottom_A (34) layer=0 trigger=False bounds=Center: (76.12, -2.00, 7.85), Extents: (2.00, 2.00, 1.00)
+NEIGHBOR wallBottom_pillar (11) layer=0 trigger=False bounds=Center: (76.12, -2.00, 9.85), Extents: (2.00, 2.00, 1.00)
+NEIGHBOR wallBottom_A (35) layer=0 trigger=False bounds=Center: (76.12, -2.00, 11.85), Extents: (2.00, 2.00, 1.00)
+NEIGHBOR wall_box (18) layer=14 trigger=False bounds=Center: (81.07, -1.01, 9.77), Extents: (1.00, 1.00, 1.00)
+NEIGHBOR wall_box (16) layer=14 trigger=False bounds=Center: (81.07, -1.01, 11.77), Extents: (1.00, 1.00, 1.00)
+NEIGHBOR wall_box (18) layer=14 trigger=False bounds=Center: (79.07, -1.04, 10.34), Extents: (1.00, 1.00, 1.00)
+NEIGHBOR wall_box (7) layer=14 trigger=False bounds=Center: (81.06, -1.01, 7.75), Extents: (1.00, 1.00, 1.00)
+NEIGHBOR wall_box (7) layer=14 trigger=False bounds=Center: (81.06, -2.01, 7.75), Extents: (0.50, 0.50, 0.50)
+ELEVATOR wall_box (17) key=UnothElevator:Orgate:WestPit01 position=(59.7356, 1.3242, 21.3193) rotation=(0.00, 180.00, 0.00) scale=(1.00, 1.00, 1.00) parent=Elevators (UnityEngine.Transform) auto=True top=ElevatorTopPoint_WestPit01 (4) (UnityEngine.Transform) (59.64, 1.39, 20.86) bottom=ElevatorBottomPoint_WestPit01 (4) (UnityEngine.Transform) (59.64, -1.11, 22.86) topChild=False bottomChild=False
+BODY kinematic=True gravity=False constraints=FreezeRotation interpolation=Interpolate detection=ContinuousSpeculative layer=14
+COLLIDER wall_box (17) type=MeshCollider enabled=False trigger=False bounds=Center: (59.74, 1.32, 21.32), Extents: (0.00, 0.00, 0.00) mesh=wall_box convex=False
+COLLIDER wall_box (17) type=BoxCollider enabled=True trigger=False bounds=Center: (59.74, 2.32, 21.32), Extents: (1.00, 1.00, 1.00) mesh= convex=False

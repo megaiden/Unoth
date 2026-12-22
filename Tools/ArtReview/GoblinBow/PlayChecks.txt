@@ -1,0 +1,45 @@
+Awake/Start do not recreate procedural animator
+Actual patrol uses walk (-1.00, 0.00, 0.00)
+Actual velocity selects direction (-1.00, 0.00, 0.00)
+Only RIGHT mirrors (-1.00, 0.00, 0.00)
+Actual patrol changes sprite frames (-1.00, 0.00, 0.00)
+Actual patrol uses walk (1.00, 0.00, 0.00)
+Actual velocity selects direction (1.00, 0.00, 0.00)
+Only RIGHT mirrors (1.00, 0.00, 0.00)
+Actual patrol changes sprite frames (1.00, 0.00, 0.00)
+Actual patrol uses walk (0.00, 0.00, 1.00)
+Actual velocity selects direction (0.00, 0.00, 1.00)
+Only RIGHT mirrors (0.00, 0.00, 1.00)
+Actual patrol changes sprite frames (0.00, 0.00, 1.00)
+Actual patrol uses walk (0.00, 0.00, -1.00)
+Actual velocity selects direction (0.00, 0.00, -1.00)
+Only RIGHT mirrors (0.00, 0.00, -1.00)
+Actual patrol changes sprite frames (0.00, 0.00, -1.00)
+Stopped patrol uses Idle
+Idle advances distinct breathing frames
+Real detection starts authored Aim/Attack
+No arrow before release frame
+Aim advances through distinct drawings
+Exactly one arrow at visual release
+Release uses fifth drawing
+Correct existing arrow sprite retained
+Arrow scale and sorting retained
+Arrow originates at the DOWN bow socket
+Arrow travels from bow toward locked target
+Recovery does not duplicate projectile
+Arrow artwork follows projected flight direction
+Network packet contains state/time/facing, no per-frame sprite RPC
+Photon stream roundtrip preserves attack direction and phase (local simulation)
+Cooldown chase uses accelerated Walk
+Second windup begins after cooldown reset in test
+Accepted authoritative damage selects Hurt over Attack
+Hurt cancels pending release
+Hurt changes actual sprites
+Lethal damage gives Death priority
+Death plays at least four distinct frames in actual Play Mode
+Death holds final corpse without looping
+Dead physics root remains still and damage collider disabled
+All presentation leaves visual transforms and physics hierarchy unchanged
+Interrupted windup and death never emit a delayed arrow
+Swept arrow collides with thin wall at 100 units/sec
+Multiple target colliders still receive exactly one arrow hit

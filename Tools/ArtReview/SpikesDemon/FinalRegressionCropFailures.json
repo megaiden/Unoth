@@ -1,0 +1,92 @@
+{
+  "GoblinBow": [
+    {
+      "state": "Idle",
+      "cutOpaquePixels": [
+        0,
+        38,
+        0,
+        0
+      ]
+    },
+    {
+      "state": "Death",
+      "cutOpaquePixels": [
+        89,
+        0,
+        0,
+        23,
+        96,
+        53
+      ]
+    }
+  ],
+  "GoblinStaff": [
+    {
+      "state": "Attack",
+      "cutOpaquePixels": [
+        18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "state": "Death",
+      "cutOpaquePixels": [
+        0,
+        0,
+        0,
+        0,
+        12,
+        83
+      ]
+    }
+  ],
+  "Cyclops": [
+    {
+      "state": "Idle",
+      "cutOpaquePixels": [
+        10,
+        146,
+        0,
+        0
+      ]
+    },
+    {
+      "state": "Attack",
+      "cutOpaquePixels": [
+        0,
+        12,
+        0,
+        0,
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "state": "Hurt",
+      "cutOpaquePixels": [
+        45,
+        190,
+        132,
+        95
+      ]
+    },
+    {
+      "state": "Death",
+      "cutOpaquePixels": [
+        0,
+        0,
+        0,
+        12,
+        42,
+        3
+      ]
+    }
+  ]
+}

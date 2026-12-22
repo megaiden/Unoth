@@ -1,0 +1,36 @@
+Implementation and test files touched by the current continuation (f9606cbe + 44fb564d).
+The worktree also contains extensive earlier/user changes; this is NOT the full Git diff.
+
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\Behaviors\PlayerActionsBehaviour.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Combat\NetworkHealth.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Combat\PlayerBowCombat.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Combat\PlayerArrowProjectile.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Combat\PlayerSwordCombat.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Enemies\EnemyAIController.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Enemies\EnemySpriteAnimator.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Enemies\GoblinStaffHealer.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Interactables\PushableObject.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Interactables\TorchInteractable.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Player\GameplayInputRouter.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Player\PlayerToolHolder.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Player\PlayerInteractor.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Player\PlayerActionPresentation.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Player\PlayerItemUseController.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Player\PlayerJumpAbility.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Player\PlayerRadarAbility.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Player\EnemyHealthBarUI.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Player\FrozenPresentation.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scripts\DemoGameplay\Tools\ToolPickup.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scenes\Multiplayer\Resources\Characters\Resources\Naika.prefab
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scenes\Multiplayer\Resources\Characters\Resources\Prefabs\DynamicItems\BowPickup.prefab
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Assets\Scenes\Multiplayer\Resources\Characters\Resources\Prefabs\Enemies\Cyclops.prefab
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\TuneBowGameplay.py
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\RunCombatExpansionChecks.ps1
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\UnityPlayerWeaponsTests.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\UnityNaikaBowTests.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\UnityBowRegressionTests.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\UnityBowBalancePickupTests.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\UnityBowMicroTests.cs
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\UnityCombatExpansionTests.cs
+
+Reports/evidence: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Tools\CombatReview

@@ -1,0 +1,79 @@
+{
+  "status": "Generated and inspected; integration in progress",
+  "generator": "built-in image_gen",
+  "sequences": [
+    {
+      "state": "Idle",
+      "cols": 3,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-2cf384cb-1c4f-4a40-aa66-8207006b2db3.png",
+      "file": "Assets/Art/Enemies/Goblin_Staff/Sheets/GoblinStaff_Idle.png",
+      "prompt": "Create a production transparent pixel-art sprite sheet for the EXACT Goblin Staff in the reference image; reference is character design, not an edit target. Preserve green skin, yellow eyes, crooked sharp teeth, red-brown pointed hood and ragged robe, tooth necklace, skull belt buckle, brown boots, wooden crooked staff with hanging turquoise crystal. Staff always in anatomical RIGHT hand, free anatomical LEFT hand, no added gear. Top-down RPG camera looking downward about 30 degrees from upright, consistent with reference; no diagonals. IDLE breathing: 3 columns by 3 rows, precisely equal square cells, output 1536x1536 if possible. Row1 DOWN front-facing toward bottom; row2 UP back-facing face NOT visible; row3 LEFT strict left-facing. Each row 3 genuinely drawn sequential poses: relaxed, inhale chest/shoulders, exhale. Keep feet planted on same baseline, consistent scale, opaque crisp pixelart interior, genuinely transparent empty background. Each complete character and whole staff fits inside own cell with generous 12% clear margin on ALL edges, never touches adjacent cell. Staff must not change shape/equipment between poses. All characters same scale, no labels, no numbers, no shadows/background, no effects obscuring anatomy. Actual subtle redraws, not duplicated static image. Preserve source rendering style and silhouette."
+    },
+    {
+      "state": "Walk",
+      "cols": 6,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-fc691b97-f5f8-4418-9b78-d958d87e6f0a.png",
+      "file": "Assets/Art/Enemies/Goblin_Staff/Sheets/GoblinStaff_Walk.png",
+      "prompt": "Production sprite sheet WALK cycle for the exact Goblin Staff from reference (not redesign). Pixel-art top-down RPG view, same rendering, green goblin, red-brown pointed hood/ragged robe, tooth necklace, skull belt, boots, crooked wood staff with hanging turquoise crystal in anatomical RIGHT hand consistently. 6 columns x3 equal square rows, aspect2:1 output1536x768. Row1 DOWN front, row2 UP back(no face), row3 LEFT profile. Six genuine walk poses in each row: leftfoot contact, compression, pass, rightfoot contact, compression, pass, seamless loop. Real alternating legs/feet, bent knees, coordinated robe and arms; staff retained always, same anatomy and equipment. Consistent scale and floor baseline all frames, orthographic view, no diagonals. Each whole character AND complete staff within own cell, generous 10% empty padding all sides, NO cross-cell overlap or cropping. Transparent alpha background, no text, numbers, shadows, panels. Crisp pixelart shading, no motion blur, no reused static images. Design identity exactly matches reference."
+    },
+    {
+      "state": "Attack",
+      "cols": 6,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-e14de978-4aa9-4721-bb4c-1a6db2ef639f.png",
+      "file": "Assets/Art/Enemies/Goblin_Staff/Sheets/GoblinStaff_Attack.png",
+      "prompt": "Create actual frame-by-frame HEALING CAST sprite sheet for exact reference Goblin Staff, transparent pixelart, no redesign. Same small green goblin yellow eyes, red-brown hood/ragged robe, tooth necklace, skull belt, boots, crooked brown staff hanging turquoise crystal always held anatomical RIGHT hand. 6 columns x3 rows of equal square cells (2:1). Row1 DOWN front; row2 UP back face invisible; row3 LEFT left profile. Orthographic top-down RPG slightly elevated camera same as reference, no diagonals. Each row action sequence: 1 ready staff upright; 2 raise staff and plant feet; 3 gathering small turquoise light in crystal with free hand drawn toward chest; 4 hold fully raised staff charged with compact light; 5 RELEASE extend free left hand toward facing direction, clear bright small turquoise healing sparks; 6 recover to ready, light fades. Actual arm/elbow/torso/robe redraws, no extra limbs, no changing equipment. Spell visible only small accents not obscuring character. Keep scale/feet baseline, whole staff inside each cell with 12% transparent margin, NO touching cell boundaries. Exact character proportions and source pixel-art texture. Genuinely transparent alpha background, no gridlines, text or labels. No staff turning into different weapon. No floating/projectile arrow."
+    },
+    {
+      "state": "Hurt",
+      "cols": 3,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-e4168032-ed8d-49cf-b403-e597566a1154.png",
+      "file": "Assets/Art/Enemies/Goblin_Staff/Sheets/GoblinStaff_Hurt.png",
+      "prompt": "Transparent pixel-art sprite sheet HURT reaction for EXACT Goblin Staff character reference. Retain green skin yelloweyes, redbrown hood ragged robe, tooth necklace skull belt boots, crooked woodstaff turquoise hanging crystal always anatomical RIGHT hand. 3 columns x3 rows square equal cells1536x1536. Row1 DOWN front; row2 UP back no face; row3 LEFT profile. Each row 3 distinct physical sequential hurt poses: sharp recoil head shoulders backward, compressed bentknees grimace clutching torso with free hand, settle ready recovering. Not duplicated/transformed static image. No weapon loss, staff and crystal maintained all frames, no extra limbs, no blood or spark overlays. Same orthographic slightly elevated top-down RPG camera rendering and proportions as reference. Consistent scale and footbaseline. Full body AND STAFF fit inside every cell with12% transparent margins. Transparent empty background no text labels panels or shadows. Crisp pixelart handdrawn shading."
+    },
+    {
+      "state": "Death",
+      "cols": 5,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-08573905-9389-41d9-9e66-f0a37365a846.png",
+      "file": "Assets/Art/Enemies/Goblin_Staff/Sheets/GoblinStaff_Death.png",
+      "prompt": "TARGETED CORRECTION ONLY of attached death animation sheet. Keep top row DOWN and bottom row LEFT pixel-for-pixel unchanged. Keep canvas dimensions,5columns3rows, transparency, all cell positions/scales exactly unchanged. ONLY edit the middle row (five UP/back-facing sprites): the staff is in the WRONG hand. It must be held in the character's anatomical RIGHT hand, which is SCREEN RIGHT for a character viewed from behind. Move/redraw the complete crooked staff and turquoise crystal and its gripping right arm to SCREEN RIGHT in ALL FIVE middle-row frames. Free left arm/hand goes screenleft. Preserve each of the five existing collapse poses, clothing, hood, proportions, body orientation facing away, skullbelt, boots, renderingstyle, and death progression. No other edits, no new frames, no added limbs, do NOT flip the top or bottom row, do not change grid. Genuinely transparent background."
+    }
+  ],
+  "unusedDrafts": [
+    {
+      "state": "Death",
+      "prompt": "Exact Goblin Staff from supplied character reference: create DEATH frame-by-frame transparent pixel-art sheet,5 columns x3 rows equal square cells, aspect5:3. Preserve redbrown hood raggedrobe, toothnecklace, skullbelt, brownboots, greenskin, wooden crooked staff hanging turquoise crystal. Staff kept with body throughout, no gear disappears, no extra limbs, no gore. Row1 DOWN front; row2 UP back(face invisible); row3 LEFT profile. Each row 5 clearly different sequential drawings: 1 hit losing balance knees bend;2 knees give way crouch lower;3 falling with free hand reaching ground;4 lying on ground staff beside body;5 fully settled corpse eyesclosed still, final dead pose. Redraw anatomy folds limbs genuinely, no rotation/scaling of a standing sprite. Top-down RPG slightly elevated orthographic camera, all rows same reference pixelartstyle, scale and baseline. Need silhouette become horizontal in final frames, body stays within same cell. Every complete body AND full staff fit INSIDE own cell with12% empty margins; no cropping or overlap. Genuine transparent background, no panels, labels, text, shadows or particles.",
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-ea1b79ea-228d-45d4-a877-8fc6209b9ca2.png",
+      "reason": "Back-facing row held staff in wrong hand; corrected that row."
+    }
+  ]
+}

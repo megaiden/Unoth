@@ -1,0 +1,65 @@
+UNOTH — RESULTADO DE LA CONTINUACIÓN Y MICRO-STUN DEL ARCO
+11 noviembre 2026. Solicitudes f9606cbe y 44fb564d. Sin commit ni push.
+
+CAUSAS Y CORRECCIONES
+El arco seleccionado excluía explícitamente la espada, la lámpara requería estar seleccionada, y el estado ocupado del arco actuaba como bloqueo global. La posesión y la disponibilidad de acciones ahora se resuelven separadas de la selección y de la pose. GameplayInputRouter.TryPrepareAction da prioridad a una acción válida y cancela la carga sin proyectil. F/R siguen disponibles con Bow seleccionado; la pose vuelve al arco al terminar. Elegir Glove cancela la carga, E mantiene el agarre y soltar E libera. No se reescribió el sistema de cubos.
+
+Controles teclado / Xbox / PlayStation:
+Espada F / X / cuadrado. Lámpara R / Y / triángulo.
+Guante e interacción E / B / círculo. Radar T / View / Share.
+Salto Space / A / cruz. Consumible seleccionado G / RS / R3.
+Soltar Q / LS / L3. Cambiar ranura LB-RB / L1-R1.
+Arco seleccionado: mantener y soltar LMB / RT / R2; apuntar ratón / stick derecho.
+F mantiene la espada accesible; LMB no dispara simultáneamente espada y arco.
+Los indicadores usan esas asignaciones existentes. Las acciones contextuales conservan su elegibilidad.
+
+BALANCE MEDIDO
+Espada estándar configurada: 1. No se cambió su daño.
+Flecha rápida: 0.10. Media carga teórica: 0.175; medición a resolución de frame: 0.1759262.
+Carga completa de1.35s: 0.25. Mantener2.1s: 0.25.
+Diez flechas rápidas descontaron exactamente el equivalente a un golpe de espada.
+NetworkHealth conserva la API de HP enteros y acumula fracciones en la autoridad; el residuo se serializa con Photon. HUD y curación leen EffectiveHealth. La curación del Staff prioriza también heridas fraccionarias. La armadura/hitsPerHealthPoint existente se aplica por igual a espada y arco.
+Velocidad base preservada: paso físico normal0.060; seleccionado0.039(65%); cargando0.030(50%); hielo+carga0.0135(22.5%); hielo sin arco0.027(45%). Sin doble multiplicación.
+Intervalo mínimo entre disparos0.90s; recuperación0.45s. El spam se limitó a4 disparos en3.1s. Las pulsaciones durante cooldown no producen disparos posteriores automáticos.
+
+RECOGIDA
+El Master aceptaba el arco situado a8m porque faltaba validar distancia en la asignación. Ahora cliente y Master comparten CanPickup: máximo1.5m XZ, diferencia vertical1.25m, línea de visión sin sólidos, capacidad, identidad y gracia del jugador que lo soltó.
+Collider real Bow: Box0.7x0.7x0.7, escala raíz1; Visual separado. Bounds medidos: extents0.35 por eje. Cambiar escala visual8x no amplió el alcance.
+Pasaron límites1.5/1.501, distancias3/8m, pisos distintos, pared, mueble, cofre, movimiento, altura, gracia y20 ciclos de soltar/recoger/disparar. Dos Naika locales verificaron A->B: A pierde arco y B puede disparar conservando espada y lámpara. Esto no es transporte Photon real.
+La recogida sigue siendo automática por proximidad; no se añadió un falso prompt E para recoger.
+
+MICRO-STUN
+Configuración en el componente Bow de Naika: duración rápida0.10s, media0.16s, completa0.22s; protección0.65s después del fin. La carga comprometida determina daño y duración dentro de la autoridad.
+Una flecha aceptada usa NetworkHealth.MasterTakeBowDamage y el estado Hurt existente de EnemyAIController. Se pausa movimiento horizontal conservando física/objetivo y se acorta la reproducción del clip Hurt al tiempo real de reacción. Death tiene prioridad. La protección pertenece al enemigo y no se extiende por otro atacante; el daño y audio de impacto siguen entrando.
+Cíclope: multiplicador0.35, reacción completa0.077s; su ataque pesado mantiene estado y tiempo de impacto. BattleShip protegido rechaza daño y reacción; vulnerable conserva exactamente sus2.75s y recuperación. Araña vuelve a perseguir o retirarse según su lógica existente. Sus sprites usan su presentación Hurt existente; no se generó arte nuevo.
+Photon: un evento de reacción desde Master, temporizadores/protección en el flujo existente, sin RPC por frame. Se probaron colisiones duplicadas, dos identificadores de atacante y copia del estado para migración, sin clientes conectados.
+
+PULIDO VERIFICADO
+Barras:54x7px a1080p, compensación de escala del Canvas existente, valores fraccionarios, daño/curación/muerte, fuera de cámara y pared opaca. Revisadas capturas reales de la cámara de Orgate con goblins, cíclope, demonio y arañas.
+Hielo:2.8s/45%; tinte temporal por cámara que restaura propiedades/material. Revisado durante Bow/Sword/Lamp, después del parpadeo de daño y expirando durante él. Colores normales restaurados; muerte/respawn limpian estado. El test visual usa reloj real porque el parpadeo usa WaitForSecondsRealtime.
+Staff: curación prioritaria de daño fraccionario, liberación única del hielo, impacto único, trayectoria fija y bloqueo físico por pared fina.
+Puerta: dos impactos físicos disminuyen durabilidad y eliminan collider/obstáculo; replay reconstruye abertura. Puerta normal no recibe daño del adaptador. Timeout de carga no abre vulnerabilidad.
+
+VERIFICACIÓN EJECUTADA
+Compilación de las fuentes actuales con las referencias de Unity2021.2: sin errores,4 advertencias preexistentes (camera en dos clases, variable e, postRespawnPickupGrace).
+Escenarios automatizados de Play Mode sobre prefabs y copia de Orgate:
+- BowP0: 263 aserciones PASS; Final-BowP0.log.
+- BowBalance: 173 aserciones PASS; Final-BowBalance.log.
+- BowEdges: 87 aserciones PASS; Final-BowEdges.log.
+- SwordRun: 159 aserciones PASS; Final-SwordRun.log.
+- Features: 56 aserciones PASS; Final-Features.log.
+- BowOrgate: 25 aserciones PASS; Final-BowOrgate.log.
+- BowMicro: 80 aserciones PASS; Final-BowMicro.log.
+Total: 843 aserciones en estas últimas ejecuciones, sin sumar intentos anteriores.
+BowP0 incluye20 secuencias Sword->Bow->Lamp/torch->Bow->Glove/cube->Sword->Lamp->Bow y cierre con soltar/recoger Bow y Lamp sin cancelar manualmente poses.
+BowMicro usa colisiones de flechas reales contra IA en movimiento dentro de Orgate; posiciones Rigidbody verifican pausa y reanudación, además del estado y clips. Revisadas capturas Hurt/Resume de goblin y araña.
+No se regeneró NaikaBow.png, ningún diseño enemigo ni los24 clips Bow.
+Diff de código revisado y git diff --check Assets/Scripts pasa. El diff global conserva advertencias de espacios en YAML Unity de cambios acumulados; no se hizo limpieza ajena.
+
+ALCANCE Y PENDIENTES
+No hay aceptación de multijugador con dos clientes conectados. Faltan latencia real, cambio real de Master, desconexión y transferencia remota end-to-end. El mando se validó mediante entradas normalizadas y asignaciones; falta pulsarlo físicamente. La revisión de Orgate fue en Play Mode automatizado de una copia con sus assets/cámara reales, no una sesión humana en la ventana del usuario.
+El proyecto desechable muestra advertencias de scripts UI auxiliares no remapeados; no equivalen a una revisión completa de todos los componentes de la escena original. Los componentes y referencias de combate ejercitados cargaron y funcionaron.
+Falta la aceptación jugable del usuario en su ventana habitual; no se declara aprobación artística ni de multijugador.
+
+ARCHIVOS
+ChangedFiles-CurrentContinuation.txt contiene las rutas completas de los archivos de implementación/configuración/pruebas tocados en esta continuación. Los demás cambios previos del worktree se preservaron. Las capturas y logs de esta carpeta son evidencia; CONTINUATION.txt guarda el punto de reanudación. No se hizo commit ni push.

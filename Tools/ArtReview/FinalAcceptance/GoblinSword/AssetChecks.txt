@@ -1,0 +1,64 @@
+Actual prefab has 15 assigned directional clips and renderer
+Legacy procedural component removed only from Goblin Sword
+Idle Down clip assigned
+GoblinSword_Idle_Down changes sprites only
+GoblinSword_Idle_Down has distinct authored sprite references
+GoblinSword_Idle_Down loop setting
+Idle Left clip assigned
+GoblinSword_Idle_Left changes sprites only
+GoblinSword_Idle_Left has distinct authored sprite references
+GoblinSword_Idle_Left loop setting
+Idle Up clip assigned
+GoblinSword_Idle_Up changes sprites only
+GoblinSword_Idle_Up has distinct authored sprite references
+GoblinSword_Idle_Up loop setting
+Walk Down clip assigned
+GoblinSword_Walk_Down changes sprites only
+GoblinSword_Walk_Down has distinct authored sprite references
+GoblinSword_Walk_Down loop setting
+Walk Left clip assigned
+GoblinSword_Walk_Left changes sprites only
+GoblinSword_Walk_Left has distinct authored sprite references
+GoblinSword_Walk_Left loop setting
+Walk Up clip assigned
+GoblinSword_Walk_Up changes sprites only
+GoblinSword_Walk_Up has distinct authored sprite references
+GoblinSword_Walk_Up loop setting
+Attack Down clip assigned
+GoblinSword_Attack_Down changes sprites only
+GoblinSword_Attack_Down has distinct authored sprite references
+GoblinSword_Attack_Down loop setting
+Attack Left clip assigned
+GoblinSword_Attack_Left changes sprites only
+GoblinSword_Attack_Left has distinct authored sprite references
+GoblinSword_Attack_Left loop setting
+Attack Up clip assigned
+GoblinSword_Attack_Up changes sprites only
+GoblinSword_Attack_Up has distinct authored sprite references
+GoblinSword_Attack_Up loop setting
+Hurt Down clip assigned
+GoblinSword_Hurt_Down changes sprites only
+GoblinSword_Hurt_Down has distinct authored sprite references
+GoblinSword_Hurt_Down loop setting
+Hurt Left clip assigned
+GoblinSword_Hurt_Left changes sprites only
+GoblinSword_Hurt_Left has distinct authored sprite references
+GoblinSword_Hurt_Left loop setting
+Hurt Up clip assigned
+GoblinSword_Hurt_Up changes sprites only
+GoblinSword_Hurt_Up has distinct authored sprite references
+GoblinSword_Hurt_Up loop setting
+Death Down clip assigned
+GoblinSword_Death_Down changes sprites only
+GoblinSword_Death_Down has distinct authored sprite references
+GoblinSword_Death_Down loop setting
+Death Left clip assigned
+GoblinSword_Death_Left changes sprites only
+GoblinSword_Death_Left has distinct authored sprite references
+GoblinSword_Death_Left loop setting
+Death Up clip assigned
+GoblinSword_Death_Up changes sprites only
+GoblinSword_Death_Up has distinct authored sprite references
+GoblinSword_Death_Up loop setting
+Run reuses Walk
+Right reuses Left

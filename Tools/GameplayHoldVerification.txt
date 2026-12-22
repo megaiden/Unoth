@@ -1,0 +1,101 @@
+UNOTH - Item-specific hold controls and coherent poses - 2026-10-29
+
+This report supersedes the E-toggle and somersault design described in earlier
+verification reports. Existing unrelated changes were preserved. No commit/push.
+
+Files changed in this continuation (relative to project root)
+Assets/Scripts/DemoGameplay/Core/InventoryItemCatalog.cs
+Assets/Scripts/DemoGameplay/Player/GameplayInputRouter.cs
+Assets/Scripts/DemoGameplay/Player/PlayerInteractor.cs
+Assets/Scripts/DemoGameplay/Player/PlayerRadarAbility.cs
+Assets/Scripts/Behaviors/PlayerActionsBehaviour.cs
+Assets/Scripts/DemoGameplay/Interactables/PushableObject.cs
+Assets/Scripts/DemoGameplay/World/PlanarCollisionProbe.cs
+Assets/Scripts/DemoGameplay/Player/PlayerActionPresentation.cs
+Assets/Scenes/Multiplayer/Resources/Characters/Resources/Naika.prefab
+Tools/ValidateGameplayPolish.py
+Tools/UnityPolishProbeTests.cs
+Tools/UnityPolishIntegrationTests.cs
+Tools/GameplayHoldVerification.txt
+
+Controls and HUD
+- Added distinct Glove and Lamp actions, appended to preserve existing enum values.
+- Glove: hold E / Xbox B / PlayStation Circle, only while selected and eligible.
+  The interactor is the sole held-state dispatcher. Release ends grip immediately
+  during input update; movement and cube manipulation both require its held state.
+  Generic interaction no longer toggles grip or lights torches.
+- Lamp: press R / Xbox Y / PlayStation Triangle, only while selected and eligible.
+  Uses the existing successful-light gesture and Photon master validation.
+- The existing inventory catalog supplies these distinct actions to PlayerToolUI;
+  HUD and dispatch share eligibility. PlayerToolUI itself required no rewrite.
+- Radar retains R / face-top outside selected Lamp mode. While Lamp is selected,
+  Radar input/prompt are suppressed to prevent both abilities firing together.
+- Prefab bindings are explicitly assigned on GameplayInputRouter, not the old
+  PlayerInteractor keyboard field. Removed that obsolete serialized field.
+- Generic E interactions remain for non-Glove selection and exclude torches.
+  Automatic KeyDoor behavior was not modified.
+
+Presentation
+- Removed all full-turn jump rotation. Four-direction upright compatible pose,
+  mild lift/stretch, existing landing compression and restoration of locomotion.
+  No changes to jump physics, root Rigidbody/collider, or jump gameplay script.
+- Prior grip composition cut reach/walk frames into separate torso/feet sprites.
+  Independently cropped rectangles, pivots and phases produced an inconsistent
+  seam. Grip now samples ONE whole compatible reach frame with unified lean and
+  subtle movement-only effort. No Sprite.Create slices or separate stepping feet.
+- Existing GripFeet child/reference remains safely disabled, preserving the
+  prefab structure. The action Animator owns the full-body sprite presentation.
+- Lamp remains a short no-sword gesture. Existing art is reused; no images or
+  animation assets were regenerated. Effort is procedural, not a new walk cycle.
+
+Remaining stuck-case correction
+- Reproduced a false acquisition block beside a nonpenetrating adjacent corner.
+  The old reach sweep translated the entire player from its center to the cube
+  surface, projecting it much farther than the actual contact gap required.
+- Sweep now uses closest surface-to-surface displacement. The test demonstrates
+  old rejection and new successful grip/retreat with the same corner geometry.
+- Grip/contact/support and destination overlap checks now use bounds derived
+  from the physical Rigidbody pose, including Naika's rotated scaled capsule,
+  instead of mixing interpolated render bounds with physical movement origins.
+- Pair collision sweeps, support requirements, wall protection, pressure plates,
+  Photon exclusive-control lease and timeout behavior remain intact.
+- This fixes the reproduced case; it does not prove every reported intermittent
+  Orgate contact/network case is eliminated.
+
+Executed verification
+- Gameplay C# compilation: PASS, three pre-existing warnings (two camera member
+  hiding warnings and DropdownPropertyDrawer unused exception variable).
+- Static asset/reference suite: 12/12 PASS after final prefab binding correction.
+- Unity collision probe suite: 13/13 PASS, including physical bounds agreement
+  with Naika's nonuniform rotated capsule and existing floor overlap regression.
+- Unity integration suite: 194 assertions PASS. Includes actual compatible clips,
+  both items carried, separate Lamp R/Glove E HUD/dispatch, controller labels,
+  hold/release/regrab, no automatic push, four-direction push/pull, 40 successive
+  held direction changes, blocked recovery, pressure plates and 20 actual Orgate
+  floor/edge MeshColliders reconstructed with authored transforms.
+- Initial integration corner fixture did not reproduce the target obstruction;
+  corrected its geometry, then reran integration only. Final reproduction passed.
+- Focused release suite: 7 assertions PASS (stunned, webbed, dead, disconnect,
+  simulated competing control lease, unanswered authority timeout, Glove fixture).
+- Real Unity graphics render generated and visually inspected: four directional
+  jump phases plus push/pull/blocked/Lamp. Upright jumps and intact full-body poses.
+- git diff --check: PASS.
+- Orgate byte-identical to start-of-turn snapshot:
+  SHA256 D5355BD4FE647A66B3E8D5C1D807214C31B0B16F53BA00123E255C209B24D49E.
+
+Evidence (Unity may clear Temp)
+Temp/GameplayPolish/ProbeTests.log
+Temp/GameplayPolish/IntegrationTests.log
+Temp/GameplayPolish/HoldVisualPreview.log
+Temp/GameplayPolish/DirectionalPresentation.png
+
+Still requires manual acceptance
+- Actual Orgate Play Mode camera/lighting and continuous human keyboard/gamepad
+  input. Tests inject held state through the same dispatch method; no hardware
+  keyboard/gamepad events were injected. The rendered grid is not an Orgate video.
+- Pressure-plate tests combine geometry overlaps and explicit trigger callbacks,
+  not the complete native Play Mode lifecycle. Existing latched behavior retained.
+- Real two-client Photon transport, latency, simultaneous grabs, late join and
+  host migration. Simulated lease tests are NOT multiplayer acceptance.
+- If another intermittent blockage remains, capture cube/player position, facing,
+  nearby geometry and whether it occurs offline or with a remote owner.

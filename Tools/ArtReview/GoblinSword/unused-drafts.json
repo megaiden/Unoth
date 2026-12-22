@@ -1,0 +1,82 @@
+[
+  {
+    "dir": "Right",
+    "state": "Idle",
+    "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-4e2a05c9-1394-496a-a0fb-d267ce54f192.png",
+    "use": false,
+    "file": "",
+    "note": "Started before user clarified LEFT mirroring; never integrated."
+  },
+  {
+    "dir": "Right",
+    "state": "Walk",
+    "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-f07223eb-c5ed-4729-b4f2-ce804ad29f26.png",
+    "use": false,
+    "file": "",
+    "note": "Started before user clarified LEFT mirroring; never integrated."
+  },
+  {
+    "dir": "Right",
+    "state": "Run",
+    "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-f8f046cf-ed20-4eb4-ae16-b3447c7b4523.png",
+    "use": false,
+    "file": "",
+    "note": "Started before user clarified LEFT mirroring; never integrated."
+  },
+  {
+    "dir": "Right",
+    "state": "Attack",
+    "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-669b3ee4-d616-4cef-ba7c-5dd62a21de0f.png",
+    "use": false,
+    "file": "",
+    "note": "Started before user clarified LEFT mirroring; never integrated."
+  },
+  {
+    "dir": "Right",
+    "state": "Hurt",
+    "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-81e56302-644c-452f-a7c2-c4f0b6b5f785.png",
+    "use": false,
+    "file": "",
+    "note": "Started before user clarified LEFT mirroring; never integrated."
+  },
+  {
+    "dir": "Down",
+    "state": "Walk",
+    "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-da6b822d-d307-4f3d-8458-d2a9e7180246.png",
+    "use": false,
+    "file": "",
+    "note": "Superseded draft, retained in generator output folder."
+  },
+  {
+    "dir": "Down",
+    "state": "Run",
+    "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-5535dbe0-45ba-4c8d-b65d-3edd10377404.png",
+    "use": false,
+    "file": "",
+    "note": "Superseded draft, retained in generator output folder."
+  },
+  {
+    "dir": "Down",
+    "state": "Run",
+    "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-01a36c9f-9cb9-4f88-8dc3-3a20caf7eeda.png",
+    "use": false,
+    "file": "",
+    "note": "Superseded draft, retained in generator output folder."
+  },
+  {
+    "dir": "Down",
+    "state": "Attack",
+    "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-04541548-64f3-43c2-8b9e-d50ed5d2c85c.png",
+    "use": false,
+    "file": "",
+    "note": "Superseded draft, retained in generator output folder."
+  },
+  {
+    "dir": "Down",
+    "state": "Death",
+    "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-39569f83-f135-4343-95cb-47e385986186.png",
+    "use": false,
+    "file": "",
+    "note": "Superseded draft, retained in generator output folder."
+  }
+]

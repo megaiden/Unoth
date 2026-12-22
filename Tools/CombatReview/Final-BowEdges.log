@@ -1,0 +1,2150 @@
+[LicensingClient] Error "0x8000000a" attempting to connect to the Licensing Client on pipe: "LicenseClient-Mishael"
+[Licensing::Module] Error: Failed to connect to channel: "LicenseClient-Mishael"
+[LicensingClient] Error "0x8000000a" attempting to connect to the Licensing Client on pipe: "LicenseClient-Mishael-2021.2.0"
+[Licensing::Module] Error: Failed to connect to channel: "LicenseClient-Mishael-2021.2.0"
+IPC channel to LicensingClient doesn't exist; falling back to Legacy licensing
+
+LICENSE SYSTEM [20261111 18:31:47] Next license update check is after 2026-11-07T23:23:15
+
+
+LICENSE SYSTEM [20261111 18:31:48] Current license is already valid and activated. Skipping license activation process (Provided username/password will be ignored).
+Built from '2021.2/release' branch; Version is '2021.2.0f1 (4bf1ec4b23c9) revision 4977132'; Using compiler version '192829333'; Build Type 'Release'
+OS: 'Windows 10 Pro; OS build 19045.6466; Version 2009; 64bit' Language: 'en' Physical Memory: 16295 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1, IsPro: 0
+[Package Manager] Server::Start -- Port 59183 was selected
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\2021.2.0f1\Editor\Unity.exe
+-batchmode
+-force-d3d11
+-projectPath
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\CombatExpansion\Project
+-executeMethod
+UnityPlayerWeaponsTests.BowEdges
+-logFile
+C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\CombatExpansion\BowEdges.log
+Successfully changed project path to: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\CombatExpansion\Project
+C:/Users/Mishael/Documents/GitHub/InterdimensionalDungeon/Unoth/Temp/CombatExpansion/Project
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+[Package Manager] Restoring resolved packages state from cache
+[Package Manager] 
+Registered 13 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.modules.physics@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\CombatExpansion\Project\Library\PackageCache\com.unity.modules.physics@1.0.0)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\CombatExpansion\Project\Library\PackageCache\com.unity.modules.physics2d@1.0.0)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\CombatExpansion\Project\Library\PackageCache\com.unity.modules.audio@1.0.0)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\CombatExpansion\Project\Library\PackageCache\com.unity.modules.animation@1.0.0)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\CombatExpansion\Project\Library\PackageCache\com.unity.modules.imgui@1.0.0)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\CombatExpansion\Project\Library\PackageCache\com.unity.modules.ui@1.0.0)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\CombatExpansion\Project\Library\PackageCache\com.unity.modules.particlesystem@1.0.0)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\CombatExpansion\Project\Library\PackageCache\com.unity.modules.jsonserialize@1.0.0)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\CombatExpansion\Project\Library\PackageCache\com.unity.modules.terrain@1.0.0)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\CombatExpansion\Project\Library\PackageCache\com.unity.modules.terrainphysics@1.0.0)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\CombatExpansion\Project\Library\PackageCache\com.unity.modules.ai@1.0.0)
+    com.unity.modules.video@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\CombatExpansion\Project\Library\PackageCache\com.unity.modules.video@1.0.0)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\Temp\CombatExpansion\Project\Library\PackageCache\com.unity.modules.unitywebrequest@1.0.0)
+
+[Subsystems] No new subsystems found in resolved package list.
+Package Manager log level set to [2]
+[Package Manager] Done registering packages in 0.06s seconds
+Refreshing native plugins compatible for Editor in 3.23 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 2021.2.0f1 (4bf1ec4b23c9)
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/Mishael/Documents/GitHub/InterdimensionalDungeon/Unoth/Temp/CombatExpansion/Project/Assets
+Forcing GfxDevice: Direct3D 11
+GfxDevice: creating device client; threaded=0; jobified=0
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3080 (ID=0x2206)
+    Vendor:   NVIDIA
+    VRAM:     10053 MB
+    Driver:   32.0.15.9159
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56668
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/2021.2.0f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.010479 seconds.
+Native extension for WindowsStandalone target not found
+Native extension for Android target not found
+Native extension for WebGL target not found
+Refreshing native plugins compatible for Editor in 0.45 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Mono: successfully reloaded assembly
+- Completed reload, in  1.305 seconds
+Domain Reload Profiling:
+	ReloadAssembly (1306ms)
+		BeginReloadAssembly (68ms)
+			ExecutionOrderSort (0ms)
+			DisableScriptedObjects (0ms)
+			BackupInstance (0ms)
+			ReleaseScriptingObjects (0ms)
+			CreateAndSetChildDomain (1ms)
+		EndReloadAssembly (337ms)
+			LoadAssemblies (66ms)
+			RebuildTransferFunctionScriptingTraits (0ms)
+			SetupTypeCache (90ms)
+			ReleaseScriptCaches (0ms)
+			RebuildScriptCaches (26ms)
+			SetupLoadedEditorAssemblies (176ms)
+				LogAssemblyErrors (0ms)
+				InitializePlatformSupportModulesInManaged (48ms)
+				SetLoadedEditorAssemblies (0ms)
+				RefreshPlugins (0ms)
+				BeforeProcessingInitializeOnLoad (1ms)
+				ProcessInitializeOnLoadAttributes (89ms)
+				ProcessInitializeOnLoadMethodAttributes (37ms)
+				AfterProcessingInitializeOnLoad (0ms)
+				EditorAssembliesLoaded (0ms)
+			ExecutionOrderSort2 (0ms)
+			AwakeInstancesAfterBackupRestoration (0ms)
+Platform modules already initialized, skipping
+Application.AssetDatabase Initial Refresh Start
+Registering precompiled user dll's ...
+Registered in 0.983386 seconds.
+Starting: C:\Program Files\Unity\Hub\Editor\2021.2.0f1\Editor\Data\bee_backend.exe --profile="Library/Bee/backend_profiler0.traceevents" --stdin-canary --dagfile="Library/Bee/1900b0aEDbg.dag" --continue-on-failure ScriptAssemblies
+WorkingDir: C:/Users/Mishael/Documents/GitHub/InterdimensionalDungeon/Unoth/Temp/CombatExpansion/Project
+ExitCode: 0 Duration: 0s56ms
+*** Tundra build success (0.01 seconds), 0 items updated, 99 evaluated
+AssetDatabase: script compilation time: 0.226944s
+Begin MonoManager ReloadAssembly
+Native extension for WindowsStandalone target not found
+Native extension for Android target not found
+Native extension for WebGL target not found
+Refreshing native plugins compatible for Editor in 0.17 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Mono: successfully reloaded assembly
+- Completed reload, in  0.864 seconds
+Domain Reload Profiling:
+	ReloadAssembly (865ms)
+		BeginReloadAssembly (284ms)
+			ExecutionOrderSort (0ms)
+			DisableScriptedObjects (6ms)
+			BackupInstance (0ms)
+			ReleaseScriptingObjects (0ms)
+			CreateAndSetChildDomain (123ms)
+		EndReloadAssembly (487ms)
+			LoadAssemblies (71ms)
+			RebuildTransferFunctionScriptingTraits (0ms)
+			SetupTypeCache (124ms)
+			ReleaseScriptCaches (0ms)
+			RebuildScriptCaches (36ms)
+			SetupLoadedEditorAssemblies (176ms)
+				LogAssemblyErrors (0ms)
+				InitializePlatformSupportModulesInManaged (21ms)
+				SetLoadedEditorAssemblies (0ms)
+				RefreshPlugins (0ms)
+				BeforeProcessingInitializeOnLoad (20ms)
+				ProcessInitializeOnLoadAttributes (107ms)
+				ProcessInitializeOnLoadMethodAttributes (17ms)
+				AfterProcessingInitializeOnLoad (10ms)
+				EditorAssembliesLoaded (0ms)
+			ExecutionOrderSort2 (0ms)
+			AwakeInstancesAfterBackupRestoration (5ms)
+Platform modules already initialized, skipping
+Start importing Assets/Scenes/Multiplayer/Resources/Characters/Resources/MapRadar.prefab using Guid(302b0ccfa4b350b4c8c7e35af687ab67) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0a5c26a0331c54a93077bba0689580a9') in 0.014628 seconds 
+Refreshing native plugins compatible for Editor in 0.16 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh: Total: 2.411 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	Summary:
+		Imports: total=24 (actual=1, local cache=23, cache server=0)
+		Asset DB Process Time: managed=2 ms, native=225 ms
+		Asset DB Callback time: managed=41 ms, native=2 ms
+		Scripting: domain reloads=1, domain reload time=893 ms, compile time=228 ms, other=1016 ms
+		Project Asset Count: scripts=189, non-scripts=805
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 1
+	InvokeBeforeRefreshCallbacks: 0.612ms
+	ApplyChangesToAssetFolders: 0.019ms
+	Scan: 170.610ms
+	OnSourceAssetsModified: 0.000ms
+	InitializeImportedAssetsSnapshot: 0.653ms
+	GetAllGuidsForCategorization: 0.071ms
+	CategorizeAssets: 11.895ms
+	ImportOutOfDateAssets: 2161.986ms (1910.328ms without children)
+		ImportManagerImport: 23.168ms (8.277ms without children)
+			ImportInProcess: 14.877ms
+			UpdateCategorizedAssets: 0.014ms
+		CompileScripts: 228.205ms
+		ReloadImportedAssets: 0.002ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.099ms
+		InitializingProgressBar: 0.006ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.080ms
+		OnDemandSchedulerStart: 0.097ms
+	ReloadSourceAssets: 0.048ms
+	UnloadImportedAssets: 0.183ms
+	PostProcessAllAssets: 43.735ms
+	Hotreload: 0.554ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.000ms
+	UnloadStreamsBegin: 0.257ms
+	LoadedImportedAssetsSnapshotReleaseGCHandles: 0.009ms
+	GetLoadedSourceAssetsIDs: 0.065ms
+	GetLoadedSourceAssetsSnapshot: 0.078ms
+	PersistCurrentRevisions: 0.028ms
+	UnloadStreamsEnd: 0.001ms
+	GenerateScriptTypeHashes: 0.451ms
+	Untracked: 63.674ms
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
+Scanning for USB devices : 13.129ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Project
+ProgressiveSceneManager::Cancel()
+Unloading 28 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 50 unused Assets / (0.9 MB). Loaded Objects now: 817.
+Memory consumption went from 57.8 MB to 56.9 MB.
+Total: 2.331300 ms (FindLiveObjects: 0.059200 ms CreateObjectMapping: 0.010000 ms MarkObjects: 2.018400 ms  DeleteObjects: 0.243100 ms)
+
+Asset Pipeline Refresh: Total: 0.018 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Opening scene 'Assets/Scenes/Multiplayer/Orgate.unity'
+Unloading 8 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/Scenes/Multiplayer/Orgate.unity'
+	Deserialize:            355.420 ms
+	Integration:            266.488 ms
+	Integration of assets:  1.194 ms
+	Thread Wait Time:       -0.002 ms
+	Total Operation Time:   623.100 ms
+Unloading 28 unused Assets / (0.7 KB). Loaded Objects now: 23985.
+Memory consumption went from 146.8 MB to 146.8 MB.
+Total: 4.339000 ms (FindLiveObjects: 1.511900 ms CreateObjectMapping: 0.221100 ms MarkObjects: 2.568500 ms  DeleteObjects: 0.037000 ms)
+
+Asset 'NaikaAnimController': Transition 'AnyState -> spellCastDown' in state 'AnyState' doesn't have an Exit Time or any condition, transition will be ignored
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.PrefabUtility:InstantiatePrefab_internal (UnityEngine.Object,UnityEngine.SceneManagement.Scene,UnityEngine.Transform)
+UnityEditor.PrefabUtility:InstantiatePrefab (UnityEngine.Object)
+UnityPlayerWeaponsTests:Run () (at Assets/Editor/UnityPlayerWeaponsTests.cs:58)
+UnityPlayerWeaponsTests:BowEdges () (at Assets/Editor/UnityPlayerWeaponsTests.cs:41)
+
+[Assets/Editor/UnityPlayerWeaponsTests.cs line 58]
+
+Start importing Assets/PlayerWeaponsTest.unity using Guid(a687fda35d4c73e4d9e61525a7938dc3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5cd6134b061ba5563e056f7ccb1cc479') in 0.000878 seconds 
+Refreshing native plugins compatible for Editor in 0.11 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh: Total: 0.017 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[Project] Loading completed in 8.915 seconds
+	Project init time: 				0.000 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		0.000 seconds
+		Asset Database init time: 		0.000 seconds
+		Global illumination init time: 	0.000 seconds
+		Assemblies load time: 			0.000 seconds
+		Unity extensions init time: 	0.000 seconds
+		Asset Database refresh time: 	0.000 seconds
+	Scene opening time: 			0.000 seconds
+Reloading assemblies for play mode.
+Reloading assemblies after forced synchronous recompile.
+Begin MonoManager ReloadAssembly
+Native extension for WindowsStandalone target not found
+Native extension for Android target not found
+Native extension for WebGL target not found
+Refreshing native plugins compatible for Editor in 0.20 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Mono: successfully reloaded assembly
+- Completed reload, in  0.759 seconds
+Domain Reload Profiling:
+	ReloadAssembly (760ms)
+		BeginReloadAssembly (98ms)
+			ExecutionOrderSort (0ms)
+			DisableScriptedObjects (4ms)
+			BackupInstance (0ms)
+			ReleaseScriptingObjects (0ms)
+			CreateAndSetChildDomain (26ms)
+		EndReloadAssembly (574ms)
+			LoadAssemblies (61ms)
+			RebuildTransferFunctionScriptingTraits (0ms)
+			SetupTypeCache (121ms)
+			ReleaseScriptCaches (0ms)
+			RebuildScriptCaches (37ms)
+			SetupLoadedEditorAssemblies (209ms)
+				LogAssemblyErrors (0ms)
+				InitializePlatformSupportModulesInManaged (24ms)
+				SetLoadedEditorAssemblies (0ms)
+				RefreshPlugins (0ms)
+				BeforeProcessingInitializeOnLoad (23ms)
+				ProcessInitializeOnLoadAttributes (121ms)
+				ProcessInitializeOnLoadMethodAttributes (29ms)
+				AfterProcessingInitializeOnLoad (11ms)
+				EditorAssembliesLoaded (0ms)
+			ExecutionOrderSort2 (0ms)
+			AwakeInstancesAfterBackupRestoration (8ms)
+Platform modules already initialized, skipping
+Asset Pipeline Refresh: Total: 0.793 seconds - Initiated by StopAssetImportingV2(ForceSynchronousImport | ForceDomainReload)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=14 ms
+		Asset DB Callback time: managed=2 ms, native=0 ms
+		Scripting: domain reloads=1, domain reload time=774 ms, compile time=1 ms, other=0 ms
+		Project Asset Count: scripts=189, non-scripts=805
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeBeforeRefreshCallbacks: 0.584ms
+	ApplyChangesToAssetFolders: 0.022ms
+	Scan: 0.000ms
+	OnSourceAssetsModified: 0.000ms
+	InitializeImportedAssetsSnapshot: 2.227ms
+	GetAllGuidsForCategorization: 0.132ms
+	CategorizeAssets: 6.799ms
+	ImportOutOfDateAssets: 777.610ms (776.061ms without children)
+		CompileScripts: 1.296ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.125ms
+		InitializingProgressBar: 0.000ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.072ms
+		OnDemandSchedulerStart: 0.056ms
+	ReloadSourceAssets: 1.204ms
+	UnloadImportedAssets: 0.355ms
+	PostProcessAllAssets: 2.597ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.024ms
+	UnloadStreamsBegin: 0.092ms
+	LoadedImportedAssetsSnapshotReleaseGCHandles: 0.162ms
+	GetLoadedSourceAssetsSnapshot: 0.621ms
+	PersistCurrentRevisions: 0.028ms
+	UnloadStreamsEnd: 0.005ms
+	GenerateScriptTypeHashes: 0.536ms
+	Untracked: 3.514ms
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script on this Behaviour (Game Object 'TextItems') is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script on this Behaviour (Game Object 'Image (1)') is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script on this Behaviour (Game Object 'Image') is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script on this Behaviour (Game Object 'Image (2)') is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script on this Behaviour (Game Object 'Minimap') is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script on this Behaviour (Game Object 'Border') is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script on this Behaviour (Game Object 'Canvas') is missing!
+The referenced script on this Behaviour (Game Object 'Canvas') is missing!
+Refreshing native plugins compatible for Editor in 0.18 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+The referenced script on this Behaviour (Game Object 'Canvas') is missing!
+The referenced script on this Behaviour (Game Object 'Canvas') is missing!
+The referenced script on this Behaviour (Game Object 'Image') is missing!
+The referenced script on this Behaviour (Game Object 'Image (1)') is missing!
+The referenced script on this Behaviour (Game Object 'Image (2)') is missing!
+The referenced script on this Behaviour (Game Object 'TextItems') is missing!
+The referenced script on this Behaviour (Game Object 'Border') is missing!
+The referenced script on this Behaviour (Game Object 'Minimap') is missing!
+The referenced script on this Behaviour (Game Object 'Canvas') is missing!
+The referenced script on this Behaviour (Game Object 'Canvas') is missing!
+The referenced script on this Behaviour (Game Object 'Image') is missing!
+The referenced script on this Behaviour (Game Object 'Image (1)') is missing!
+The referenced script on this Behaviour (Game Object 'Image (2)') is missing!
+The referenced script on this Behaviour (Game Object 'TextItems') is missing!
+The referenced script on this Behaviour (Game Object 'Border') is missing!
+The referenced script on this Behaviour (Game Object 'Minimap') is missing!
+SendMessage cannot be called during Awake, CheckConsistency, or OnValidate
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Object:Instantiate (UnityEngine.Object,UnityEngine.Transform,bool)
+UnityEngine.Object:Instantiate<UnityEngine.GameObject> (UnityEngine.GameObject,UnityEngine.Transform,bool)
+UnityEngine.Object:Instantiate<UnityEngine.GameObject> (UnityEngine.GameObject,UnityEngine.Transform)
+Unoth.DemoGameplay.Player.PlayerToolUI:CreateMissingRuntimeSlots ()
+Unoth.DemoGameplay.Player.PlayerToolUI:OnValidate ()
+
+[C:\buildslave\unity\build\Runtime\BaseClasses\GameObject.cpp line 1273]
+
+SendMessage cannot be called during Awake, CheckConsistency, or OnValidate
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Object:Instantiate (UnityEngine.Object,UnityEngine.Transform,bool)
+UnityEngine.Object:Instantiate<UnityEngine.GameObject> (UnityEngine.GameObject,UnityEngine.Transform,bool)
+UnityEngine.Object:Instantiate<UnityEngine.GameObject> (UnityEngine.GameObject,UnityEngine.Transform)
+Unoth.DemoGameplay.Player.PlayerToolUI:CreateMissingRuntimeSlots ()
+Unoth.DemoGameplay.Player.PlayerToolUI:OnValidate ()
+
+[C:\buildslave\unity\build\Runtime\BaseClasses\GameObject.cpp line 1273]
+
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            4.142 ms
+	Integration:            81.688 ms
+	Integration of assets:  0.789 ms
+	Thread Wait Time:       0.001 ms
+	Total Operation Time:   86.621 ms
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Project
+PASS: Pickup prefab exists: Prefabs/DynamicItems/BowPickup
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests:Pickup (string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:69)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:23)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+LifecycleNaika inventory slot 1: Bow, pickup: -11884
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Unoth.DemoGameplay.Player.PlayerToolHolder:SetSlotLocally (int,Unoth.DemoGameplay.Core.ToolType,int)
+Unoth.DemoGameplay.Player.PlayerToolHolder:MasterEquipFromPickup (Unoth.DemoGameplay.Core.ToolType,int)
+Unoth.DemoGameplay.Tools.ToolPickup:MasterTryAssignToHolder (Unoth.DemoGameplay.Player.PlayerToolHolder,int)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:23)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityNaikaBowTests.cs Line: 23)
+
+PASS: Explicit-child Bow pickup assigned
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:23)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+Created GICache directory at C:/Users/Mishael/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.036s, timestamps: [9.872 - 9.907]
+Setting up 6 worker threads for Enlighten.
+PASS: Simulated right stick independent of left stick; deadzone retains angle 0
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:28)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Simulated right stick independent of left stick; deadzone retains angle 1
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:28)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Simulated right stick independent of left stick; deadzone retains angle 2
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:28)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Simulated right stick independent of left stick; deadzone retains angle 3
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:28)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Simulated right stick independent of left stick; deadzone retains angle 4
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:28)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Simulated right stick independent of left stick; deadzone retains angle 5
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:28)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Simulated right stick independent of left stick; deadzone retains angle 6
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:28)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Simulated right stick independent of left stick; deadzone retains angle 7
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:28)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Simulated RT press starts charge
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:30)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Simulated RT same-frame tap shoots exactly once
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:31)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Repeated released input does not duplicate
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:32)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Release during cooldown is not buffered
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:33)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Cooldown expiry does not fire without fresh input
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:34)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Mouse UI press does not start a shot
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:35)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Draw remains held until explicit release
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:36)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Begin before stun
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:38)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Stun cancels charge without phantom shot
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:39)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Begin before focus loss
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:40)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Focus loss cancels charge
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:40)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Begin before death
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:41)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Death cancels shot and restores no stale release
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:44)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Respawn restores Bow readiness
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:46)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Begin before owner callback
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:46)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Owner change cancels pending shot
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:47)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Begin before Master switch
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:48)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Master migration cancels unresolved charge
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:48)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Local harness enters non-owner/non-master PUN state
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:54)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Non-owner cannot charge
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:55)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Non-owner cannot drive owner aim
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:56)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Non-master cannot create damage projectile
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:58)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+Failed to find UI/Skin/Knob.psd
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Resources:GetBuiltinResource<UnityEngine.Sprite> (string)
+Unoth.DemoGameplay.Enemies.EnemyAIController:EnsureRuntimeWeakPoint ()
+Unoth.DemoGameplay.Enemies.EnemyAIController:ConfigureArchetypeFromPrefabName ()
+Unoth.DemoGameplay.Enemies.EnemyAIController:Awake ()
+UnityEngine.Object:Internal_InstantiateSingle (UnityEngine.Object,UnityEngine.Vector3,UnityEngine.Quaternion)
+UnityEngine.Object:Instantiate (UnityEngine.Object,UnityEngine.Vector3,UnityEngine.Quaternion)
+UnityEngine.Object:Instantiate<UnityEngine.GameObject> (UnityEngine.GameObject,UnityEngine.Vector3,UnityEngine.Quaternion)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:62)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+[Assets/Editor/UnityNaikaBowTests.cs line 62]
+
+The resource UI/Skin/Knob.psd could not be loaded from the resource file!
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Resources:GetBuiltinResource<UnityEngine.Sprite> (string)
+Unoth.DemoGameplay.Enemies.EnemyAIController:EnsureRuntimeWeakPoint ()
+Unoth.DemoGameplay.Enemies.EnemyAIController:ConfigureArchetypeFromPrefabName ()
+Unoth.DemoGameplay.Enemies.EnemyAIController:Awake ()
+UnityEngine.Object:Internal_InstantiateSingle (UnityEngine.Object,UnityEngine.Vector3,UnityEngine.Quaternion)
+UnityEngine.Object:Instantiate (UnityEngine.Object,UnityEngine.Vector3,UnityEngine.Quaternion)
+UnityEngine.Object:Instantiate<UnityEngine.GameObject> (UnityEngine.GameObject,UnityEngine.Vector3,UnityEngine.Quaternion)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:62)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+[Assets/Editor/UnityNaikaBowTests.cs line 62]
+
+PASS: Player arrow respects protected BattleShip health gate
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:67)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Four assigned idle clips
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:71)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowIdleDown
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowIdleDown
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowIdleUp
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowIdleUp
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowIdleLeft
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowIdleLeft
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowIdleRight
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowIdleRight
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Four assigned walk clips
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:71)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowWalkDown
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowWalkDown
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowWalkUp
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowWalkUp
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowWalkLeft
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowWalkLeft
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowWalkRight
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowWalkRight
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Four assigned draw clips
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:71)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowDrawDown
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowDrawDown
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowDrawUp
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowDrawUp
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowDrawLeft
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowDrawLeft
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowDrawRight
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowDrawRight
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Four assigned hold clips
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:71)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowHoldDown
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowHoldDown
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowHoldUp
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowHoldUp
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowHoldLeft
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowHoldLeft
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowHoldRight
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowHoldRight
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Four assigned release clips
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:71)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowReleaseDown
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowReleaseDown
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowReleaseUp
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowReleaseUp
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowReleaseLeft
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowReleaseLeft
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowReleaseRight
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowReleaseRight
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Four assigned recover clips
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:71)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowRecoveryDown
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowRecoveryDown
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowRecoveryUp
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowRecoveryUp
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowRecoveryLeft
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowRecoveryLeft
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: No missing or stray frame in NaikaBowRecoveryRight
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:74)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+PASS: Authored stride stays within6.5px ground baseline NaikaBowRecoveryRight
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Check (bool,string) (at Assets/Editor/UnityPlayerWeaponsTests.cs:25)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:76)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 25)
+
+COMBAT_BOW_EDGES_SCOPE simulated normalized stick/trigger + local PUN guards; no physical hardware or live room
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests/<BowEdgeChecks>d__5:MoveNext () (at Assets/Editor/UnityNaikaBowTests.cs:79)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:34)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityNaikaBowTests.cs Line: 79)
+
+COMBAT_PLAYER_LIFECYCLE_PASS 87
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityPlayerWeaponsTests:Tick () (at Assets/Editor/UnityPlayerWeaponsTests.cs:35)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/Editor/UnityPlayerWeaponsTests.cs Line: 35)
+
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+[Performance] WinEditorMain                                                                                                        :        1 samples, Peak.  58.0 ms (1.0x), Avg.  58.0 ms, Total. 58.01 ms (0.5%)
+[Performance] WinEditorMain.ConfigureCrashHandler                                                                                  :        1 samples, Peak.  20.7 us (1.0x), Avg.  20.7 us, Total. 20.70 us (0.0%)
+[Performance] WinEditorMain.CurlRequestInitialize                                                                                  :        1 samples, Peak.  1.49 ms (1.0x), Avg.  1.49 ms, Total. 1.488 ms (0.0%)
+[Performance] WinEditorMain.SetupLogFile                                                                                           :        1 samples, Peak.   781 us (1.0x), Avg.   781 us, Total. 781.1 us (0.0%)
+[Performance] WinEditorMain.RunNativeTestsIfRequiredAndExit                                                                        :        1 samples, Peak.   100 ns (1.0x), Avg.   100 ns, Total. 100.0 ns (0.0%)
+[Performance] WinEditorMain.Licensing                                                                                              :        1 samples, Peak.  47.8 ms (1.0x), Avg.  47.8 ms, Total. 47.77 ms (0.5%)
+[Performance] WinEditorMain.InitializeCrashHandler                                                                                 :        1 samples, Peak.   871 us (1.0x), Avg.   871 us, Total. 870.9 us (0.0%)
+[Performance] WinEditorMain.CreateApplication                                                                                      :        1 samples, Peak.   300 us (1.0x), Avg.   300 us, Total. 299.9 us (0.0%)
+[Performance] Application.InitializeProject                                                                                        :        1 samples, Peak.  5.92 s (1.0x), Avg.  5.92 s, Total. 5.921 s (55.9%)
+[Performance] Application.PackageManager.StartServer                                                                               :        1 samples, Peak.  3.80 ms (1.0x), Avg.  3.80 ms, Total. 3.800 ms (0.0%)
+[Performance] Application.AcquireProjectLock                                                                                       :        1 samples, Peak.  10.7 ms (1.0x), Avg.  10.7 ms, Total. 10.71 ms (0.1%)
+[Performance] Application.InitializeEngineNoGraphics                                                                               :        1 samples, Peak.  57.2 ms (1.0x), Avg.  57.2 ms, Total. 57.17 ms (0.5%)
+[Performance] Application.PackageManager.Initialize                                                                                :        1 samples, Peak.   953 ms (1.0x), Avg.   953 ms, Total. 953.2 ms (9.0%)
+[Performance] CurlRequestCheck                                                                                                     :       16 samples, Peak.  28.6 us (4.1x), Avg.  7.03 us, Total. 112.5 us (0.0%)
+[Performance] Application.EngineGraphics.Initialize                                                                                :        1 samples, Peak.   230 ms (1.0x), Avg.   230 ms, Total. 230.2 ms (2.2%)
+[Performance] Application.GI.Initialize                                                                                            :        1 samples, Peak.  1.93 ms (1.0x), Avg.  1.93 ms, Total. 1.928 ms (0.0%)
+[Performance] Application.LoadAllDefaultResourcesFromEditor                                                                        :        1 samples, Peak.  1.74 ms (1.0x), Avg.  1.74 ms, Total. 1.741 ms (0.0%)
+[Performance] Application.LoadMonoAssemblies                                                                                       :        1 samples, Peak.  1.32 s (1.0x), Avg.  1.32 s, Total. 1.317 s (12.4%)
+[Performance] RestoreManagedReferences                                                                                             :        3 samples, Peak.   151 ms (1.8x), Avg.  84.6 ms, Total. 253.8 ms (2.4%)
+[Performance] InitializeOnLoad LayerSettingsWindow                                                                                 :        3 samples, Peak.   319 us (2.8x), Avg.   113 us, Total. 338.6 us (0.0%)
+[Performance] InitializeOnLoad ParameterControllerEditor                                                                           :        3 samples, Peak.  13.2 us (1.0x), Avg.  13.1 us, Total. 39.20 us (0.0%)
+[Performance] InitializeOnLoad ServicesRepository                                                                                  :        3 samples, Peak.   544 us (1.1x), Avg.   494 us, Total. 1.481 ms (0.0%)
+[Performance] InitializeOnLoad AdsService                                                                                          :        3 samples, Peak.  5.60 ms (2.5x), Avg.  2.20 ms, Total. 6.609 ms (0.1%)
+[Performance] InitializeOnLoad AnalyticsService                                                                                    :        3 samples, Peak.   138 us (1.0x), Avg.   133 us, Total. 399.3 us (0.0%)
+[Performance] InitializeOnLoad BuildService                                                                                        :        3 samples, Peak.   124 us (1.1x), Avg.   117 us, Total. 350.0 us (0.0%)
+[Performance] InitializeOnLoad CloudBuildPoller                                                                                    :        3 samples, Peak.  95.9 us (1.0x), Avg.  92.7 us, Total. 278.2 us (0.0%)
+[Performance] InitializeOnLoad CollabService                                                                                       :        3 samples, Peak.   128 us (1.0x), Avg.   123 us, Total. 367.9 us (0.0%)
+[Performance] InitializeOnLoad CrashService                                                                                        :        3 samples, Peak.   118 us (1.0x), Avg.   116 us, Total. 348.8 us (0.0%)
+[Performance] InitializeOnLoad PurchasingService                                                                                   :        3 samples, Peak.  5.86 ms (1.1x), Avg.  5.35 ms, Total. 16.04 ms (0.2%)
+[Performance] InitializeOnLoad UDPService                                                                                          :        3 samples, Peak.   132 us (1.0x), Avg.   127 us, Total. 379.8 us (0.0%)
+[Performance] InitializeOnLoad UIDocumentHierarchyWatcher                                                                          :        3 samples, Peak.   635 us (1.0x), Avg.   615 us, Total. 1.845 ms (0.0%)
+[Performance] InitializeOnLoad RetainedMode                                                                                        :        3 samples, Peak.  1.55 ms (1.0x), Avg.  1.48 ms, Total. 4.440 ms (0.0%)
+[Performance] InitializeOnLoad EditorMonitor                                                                                       :        3 samples, Peak.   142 us (1.0x), Avg.   138 us, Total. 413.8 us (0.0%)
+[Performance] InitializeOnLoad EditorShaderLoader                                                                                  :        3 samples, Peak.   700 us (1.0x), Avg.   669 us, Total. 2.007 ms (0.0%)
+[Performance] InitializeOnLoad UXMLEditorFactories                                                                                 :        3 samples, Peak.  62.5 ms (1.2x), Avg.  53.8 ms, Total. 161.4 ms (1.5%)
+[Performance] InitializeOnLoad SearchMonitor                                                                                       :        3 samples, Peak.  23.3 ms (1.8x), Avg.  13.2 ms, Total. 39.46 ms (0.4%)
+[Performance] InitializeOnLoad PlayModeDownload                                                                                    :        3 samples, Peak.  1.21 ms (2.4x), Avg.   505 us, Total. 1.515 ms (0.0%)
+[Performance] InitializeOnLoad SearchWindow                                                                                        :        3 samples, Peak.   111 us (1.0x), Avg.   108 us, Total. 322.5 us (0.0%)
+[Performance] InitializeOnLoad EditMode                                                                                            :        3 samples, Peak.   370 us (1.1x), Avg.   327 us, Total. 982.1 us (0.0%)
+[Performance] InitializeOnLoad AssetStoreContext                                                                                   :        3 samples, Peak.  5.72 ms (1.3x), Avg.  4.35 ms, Total. 13.06 ms (0.1%)
+[Performance] InitializeOnLoad DrivenRectTransformUndo                                                                             :        3 samples, Peak.   208 us (1.1x), Avg.   185 us, Total. 553.7 us (0.0%)
+[Performance] InitializeOnLoad CacheServerWindow                                                                                   :        3 samples, Peak.  9.40 us (1.1x), Avg.  8.50 us, Total. 25.50 us (0.0%)
+[Performance] InitializeOnLoad ManagedDebuggerWindow                                                                               :        3 samples, Peak.   595 us (1.1x), Avg.   565 us, Total. 1.696 ms (0.0%)
+[Performance] InitializeOnLoad WindowLayout                                                                                        :        3 samples, Peak.  14.5 ms (2.9x), Avg.  5.00 ms, Total. 15.00 ms (0.1%)
+[Performance] InitializeOnLoad PrefabInstanceChangedListener                                                                       :        3 samples, Peak.   135 us (1.3x), Avg.   101 us, Total. 303.8 us (0.0%)
+[Performance] InitializeOnLoad SettingsService                                                                                     :        3 samples, Peak.  5.30 us (1.0x), Avg.  5.23 us, Total. 15.70 us (0.0%)
+[Performance] InitializeOnLoad NativeFormatImporterUtility                                                                         :        3 samples, Peak.  1.78 ms (1.0x), Avg.  1.70 ms, Total. 5.102 ms (0.0%)
+[Performance] InitializeOnLoad UISystemProfilerRenderService                                                                       :        3 samples, Peak.  7.30 us (1.1x), Avg.  6.77 us, Total. 20.30 us (0.0%)
+[Performance] InitializeOnLoad ShortcutIntegration                                                                                 :        3 samples, Peak.  54.8 us (1.0x), Avg.  53.9 us, Total. 161.8 us (0.0%)
+[Performance] InitializeOnLoad UnityConnect                                                                                        :        3 samples, Peak.  51.8 us (1.1x), Avg.  49.3 us, Total. 147.9 us (0.0%)
+[Performance] InitializeOnLoad ObjectSelectorSearch                                                                                :        3 samples, Peak.  2.82 ms (1.1x), Avg.  2.66 ms, Total. 7.979 ms (0.1%)
+[Performance] InitializeOnLoad ProjectSearch                                                                                       :        3 samples, Peak.   362 us (1.0x), Avg.   350 us, Total. 1.051 ms (0.0%)
+[Performance] InitializeOnLoad SceneSearch                                                                                         :        3 samples, Peak.   488 us (1.0x), Avg.   474 us, Total. 1.421 ms (0.0%)
+[Performance] InitializeOnLoad AddComponentWindow                                                                                  :        3 samples, Peak.   103 us (1.0x), Avg.  98.7 us, Total. 296.2 us (0.0%)
+[Performance] InitializeOnLoad Collab                                                                                              :        3 samples, Peak.  4.00 ms (1.1x), Avg.  3.48 ms, Total. 10.44 ms (0.1%)
+[Performance] InitializeOnLoad CloudBuild                                                                                          :        3 samples, Peak.  3.60 us (1.0x), Avg.  3.57 us, Total. 10.70 us (0.0%)
+[Performance] InitializeOnLoad MixerEffectDefinitionReloader                                                                       :        3 samples, Peak.  1.84 ms (1.2x), Avg.  1.54 ms, Total. 4.622 ms (0.0%)
+[Performance] InitializeOnLoad MenuItems                                                                                           :        3 samples, Peak.  89.3 us (1.1x), Avg.  83.7 us, Total. 251.2 us (0.0%)
+[Performance] InitializeOnLoad ManagedDebugger                                                                                     :        3 samples, Peak.  1.00 us (1.1x), Avg.   900 ns, Total. 2.700 us (0.0%)
+[Performance] InitializeOnLoad EditorDragAndDrop.RegisterEditorClient                                                              :        3 samples, Peak.   847 us (1.8x), Avg.   463 us, Total. 1.389 ms (0.0%)
+[Performance] InitializeOnLoad EditorDelegateRegistration.Initialize                                                               :        3 samples, Peak.  1.03 ms (1.5x), Avg.   673 us, Total. 2.018 ms (0.0%)
+[Performance] InitializeOnLoad LiveReloadTrackerCreator.Initialize                                                                 :        3 samples, Peak.   235 us (1.2x), Avg.   189 us, Total. 568.2 us (0.0%)
+[Performance] InitializeOnLoad PackageManagerHookGUIDConverter.RegisterPackagesEventHandler                                        :        3 samples, Peak.   182 us (1.3x), Avg.   136 us, Total. 408.9 us (0.0%)
+[Performance] InitializeOnLoad RuntimeEditorDelegateRegistration.Initialize                                                        :        3 samples, Peak.   243 us (1.3x), Avg.   189 us, Total. 566.1 us (0.0%)
+[Performance] InitializeOnLoad EditorEventCallbacks.InitializeFontAssetResourceChangeCallBacks                                     :        3 samples, Peak.  1.19 ms (1.2x), Avg.   983 us, Total. 2.948 ms (0.0%)
+[Performance] InitializeOnLoad SceneTemplateService.RegisterDefines                                                                :        3 samples, Peak.   203 us (1.3x), Avg.   158 us, Total. 474.5 us (0.0%)
+[Performance] InitializeOnLoad EntitlementsErrorChecker.OpenFirstEntitlementError                                                  :        3 samples, Peak.  21.8 ms (1.7x), Avg.  13.2 ms, Total. 39.50 ms (0.4%)
+[Performance] InitializeOnLoad ScopedRegistryAddedPopup.SubscribeToRegistriesAdded                                                 :        3 samples, Peak.   137 us (1.3x), Avg.   104 us, Total. 310.7 us (0.0%)
+[Performance] InitializeOnLoad DiagnosticSwitchesConsoleMessage.Init                                                               :        3 samples, Peak.  8.30 ms (1.7x), Avg.  4.83 ms, Total. 14.50 ms (0.1%)
+[Performance] InitializeOnLoad SysrootManager.Initialize                                                                           :        3 samples, Peak.  18.0 us (1.2x), Avg.  14.6 us, Total. 43.70 us (0.0%)
+[Performance] InitializeOnLoad AssetPostprocessingInternal.RefreshCustomDependencies                                               :        3 samples, Peak.  2.50 ms (1.3x), Avg.  1.95 ms, Total. 5.839 ms (0.1%)
+[Performance] InitializeOnLoad EditorWindow.Initialize                                                                             :        3 samples, Peak.   178 us (1.0x), Avg.   171 us, Total. 513.7 us (0.0%)
+[Performance] InitializeOnLoad SceneVisibilityManager.Initialize                                                                   :        3 samples, Peak.  4.58 ms (2.1x), Avg.  2.13 ms, Total. 6.401 ms (0.1%)
+[Performance] InitializeOnLoad MemoryProfilerCompilationGuard.InjectCompileGuard                                                   :        3 samples, Peak.   146 us (1.0x), Avg.   143 us, Total. 429.9 us (0.0%)
+[Performance] ProcessService.EditorAfterLoadAllAssemblies                                                                          :        3 samples, Peak.   299 us (1.2x), Avg.   257 us, Total. 771.7 us (0.0%)
+[Performance] Application.ReadLicenseInfo                                                                                          :        1 samples, Peak.   174 us (1.0x), Avg.   174 us, Total. 173.9 us (0.0%)
+[Performance] Application.InitialRefresh                                                                                           :        1 samples, Peak.  2.41 s (1.0x), Avg.  2.41 s, Total. 2.411 s (22.7%)
+[Performance] Compiling Scripts                                                                                                    :        1 samples, Peak.   227 ms (1.0x), Avg.   227 ms, Total. 227.0 ms (2.1%)
+[Performance] InitializeOnLoad PhotonEditorUtils                                                                                   :        2 samples, Peak.  4.84 ms (1.0x), Avg.  4.72 ms, Total. 9.441 ms (0.1%)
+[Performance] InitializeOnLoad UnityPlayerWeaponsTests                                                                             :        2 samples, Peak.   162 us (1.0x), Avg.   161 us, Total. 322.6 us (0.0%)
+[Performance] InitializeOnLoad UnityCombatExpansionTests                                                                           :        2 samples, Peak.   287 us (1.0x), Avg.   283 us, Total. 566.8 us (0.0%)
+[Performance] InitializeOnLoad PhotonView.SetPhotonViewExecutionOrder                                                              :        2 samples, Peak.  1.92 ms (1.0x), Avg.  1.90 ms, Total. 3.807 ms (0.0%)
+[Performance] DidReloadScriptsAdvancedDropdownWindow.OnScriptReload                                                                :        2 samples, Peak.   304 us (1.3x), Avg.   233 us, Total. 466.6 us (0.0%)
+[Performance] PresetManagerPostProcessor.OnPreprocessAsset                                                                         :        2 samples, Peak.   294 us (1.9x), Avg.   154 us, Total. 308.5 us (0.0%)
+[Performance] CancelSplashScreenOnAssetChange.OnPreprocessAsset                                                                    :        2 samples, Peak.   120 us (2.0x), Avg.  61.4 us, Total. 122.8 us (0.0%)
+[Performance] AssetDatabase.ImportAssets                                                                                           :        6 samples, Peak.   900 ns (2.2x), Avg.   417 ns, Total. 2.500 us (0.0%)
+[Performance] VersionControl.Task.Wait                                                                                             :        1 samples, Peak.  9.10 us (1.0x), Avg.  9.10 us, Total. 9.100 us (0.0%)
+[Performance] RetainedModeAssetPostprocessor.OnPostprocessAllAssets                                                                :        4 samples, Peak.  1.85 ms (2.0x), Avg.   913 us, Total. 3.652 ms (0.0%)
+[Performance] UIDocumentAssetPostProcessor.OnPostprocessAllAssets                                                                  :        4 samples, Peak.   494 us (2.0x), Avg.   248 us, Total. 993.7 us (0.0%)
+[Performance] BuilderAssetPostprocessor.OnPostprocessAllAssets                                                                     :        4 samples, Peak.  3.18 ms (2.0x), Avg.  1.62 ms, Total. 6.481 ms (0.1%)
+[Performance] TextAssetPostProcessor.OnPostprocessAllAssets                                                                        :        4 samples, Peak.   377 us (2.0x), Avg.   191 us, Total. 762.7 us (0.0%)
+[Performance] AssetChangedListener.OnPostprocessAllAssets                                                                          :        4 samples, Peak.  8.80 ms (2.0x), Avg.  4.51 ms, Total. 18.02 ms (0.2%)
+[Performance] AudioMixerPostprocessor.OnPostprocessAllAssets                                                                       :        4 samples, Peak.   347 us (2.0x), Avg.   175 us, Total. 701.9 us (0.0%)
+[Performance] AssetEvents.OnPostprocessAllAssets                                                                                   :        8 samples, Peak.   202 us (3.1x), Avg.  65.1 us, Total. 520.8 us (0.0%)
+[Performance] ArtifactBrowserPostProcessor.OnPostprocessAllAssets                                                                  :        4 samples, Peak.   235 us (2.0x), Avg.   115 us, Total. 459.0 us (0.0%)
+[Performance] ModelImporterPostProcessor.OnPostprocessAllAssets                                                                    :        4 samples, Peak.  5.83 ms (2.0x), Avg.  2.96 ms, Total. 11.83 ms (0.1%)
+[Performance] StyleCatalogPostProcessor.OnPostprocessAllAssets                                                                     :        4 samples, Peak.  17.4 ms (2.0x), Avg.  8.72 ms, Total. 34.88 ms (0.3%)
+[Performance] BuildCatalog                                                                                                         :        1 samples, Peak.  16.7 ms (1.0x), Avg.  16.7 ms, Total. 16.71 ms (0.2%)
+[Performance] SyncVS.PostprocessSyncProject                                                                                        :        3 samples, Peak.  1.20 ms (1.6x), Avg.   764 us, Total. 2.291 ms (0.0%)
+[Performance] Application.ImportPackagesAndSetTemplateWhenCreatingProject                                                          :        1 samples, Peak.  11.5 ms (1.0x), Avg.  11.5 ms, Total. 11.47 ms (0.1%)
+[Performance] Application.SyncCurrentColorSpace                                                                                    :        1 samples, Peak.   542 ms (1.0x), Avg.   542 ms, Total. 541.7 ms (5.1%)
+[Performance] Application.OnUsbDevicesChanged                                                                                      :        1 samples, Peak.  13.2 ms (1.0x), Avg.  13.2 ms, Total. 13.19 ms (0.1%)
+[Performance] Application.AssetInstanceCacheUpdate                                                                                 :        1 samples, Peak.   600 ns (1.0x), Avg.   600 ns, Total. 600.0 ns (0.0%)
+[Performance] Application.UnityExtensions.Initialize                                                                               :        1 samples, Peak.   778 us (1.0x), Avg.   778 us, Total. 778.4 us (0.0%)
+[Performance] Application.InitializeManagedCompilationPipeline                                                                     :        1 samples, Peak.  21.9 ms (1.0x), Avg.  21.9 ms, Total. 21.87 ms (0.2%)
+[Performance] Application.ExecuteStartups                                                                                          :        1 samples, Peak.  87.5 ms (1.0x), Avg.  87.5 ms, Total. 87.48 ms (0.8%)
+[Performance] Menu.RegisterMenuInterface                                                                                           :       26 samples, Peak.  1.90 us (8.7x), Avg.   219 ns, Total. 5.700 us (0.0%)
+[Performance] Gizmo.RebuildRenderers                                                                                               :        3 samples, Peak.  86.8 ms (2.8x), Avg.  30.7 ms, Total. 92.15 ms (0.9%)
+[Performance] Gizmo.AddGizmoRenderers                                                                                              :      102 samples, Peak.  1.42 ms (27.9x), Avg.  51.0 us, Total. 5.200 ms (0.0%)
+[Performance] Application.editorInitializingProject                                                                                :        1 samples, Peak.  21.7 us (1.0x), Avg.  21.7 us, Total. 21.70 us (0.0%)
+[Performance] Application.FinishLoadingProject                                                                                     :        1 samples, Peak.  2.80 s (1.0x), Avg.  2.80 s, Total. 2.796 s (26.4%)
+[Performance] Application.InitializeMenu                                                                                           :        1 samples, Peak.  1.10 s (1.0x), Avg.  1.10 s, Total. 1.100 s (10.4%)
+[Performance] Menu.RebuildAll                                                                                                      :        1 samples, Peak.  1.10 s (1.0x), Avg.  1.10 s, Total. 1.100 s (10.4%)
+[Performance] Menu.BuildRegisteredMenuInterfaces                                                                                   :        1 samples, Peak.  1.10 s (1.0x), Avg.  1.10 s, Total. 1.097 s (10.3%)
+[Performance] Menu.FilterMenuItem                                                                                                  :     1225 samples, Peak.  11.6 ms (1123.7x), Avg.  10.3 us, Total. 12.65 ms (0.1%)
+[Performance] UpdateAllMenus                                                                                                       :        1 samples, Peak.   407 us (1.0x), Avg.   407 us, Total. 406.8 us (0.0%)
+[Performance] Menu.RebuildOSMainMenu                                                                                               :        2 samples, Peak.  2.43 ms (1.1x), Avg.  2.20 ms, Total. 4.391 ms (0.0%)
+[Performance] EditorSceneManager.sceneClosing: UnityEditor.SceneVisibilityManager.EditorSceneManagerOnSceneClosing                 :        4 samples, Peak.   292 us (2.0x), Avg.   147 us, Total. 588.3 us (0.0%)
+[Performance] EditorSceneManager.activeSceneChangedInEditMode: callback in UnityEditor.Search.SearchMonitor                        :        3 samples, Peak.  59.2 us (2.9x), Avg.  20.7 us, Total. 62.20 us (0.0%)
+[Performance] GUIView.RepaintAll.PlayerLoopController                                                                              :      148 samples, Peak.  1.70 us (4.5x), Avg.   377 ns, Total. 55.80 us (0.0%)
+[Performance] EditorSceneManager.newSceneCreated: UnityEditor.SceneVisibilityManager.EditorSceneManagerOnNewSceneCreated           :        2 samples, Peak.   285 us (2.0x), Avg.   145 us, Total. 289.7 us (0.0%)
+[Performance] EditorSceneManager.newSceneCreated: UnityEditor.SceneManagement.StageNavigationManager.OnNewSceneCreated             :        2 samples, Peak.  52.3 us (2.0x), Avg.  26.7 us, Total. 53.50 us (0.0%)
+[Performance] Application.InvokeFinishedLoadingProject                                                                             :        1 samples, Peak.  56.4 ms (1.0x), Avg.  56.4 ms, Total. 56.42 ms (0.5%)
+[Performance] ProcessService.OnProjectLoaded                                                                                       :        1 samples, Peak.  36.9 us (1.0x), Avg.  36.9 us, Total. 36.90 us (0.0%)
+[Performance] AssetDatabase.Refresh                                                                                                :        1 samples, Peak.  18.5 ms (1.0x), Avg.  18.5 ms, Total. 18.47 ms (0.2%)
+[Performance] EditorSceneManager.sceneOpening: UnityEditor.SceneVisibilityManager.EditorSceneManagerOnSceneOpening                 :        1 samples, Peak.   151 us (1.0x), Avg.   151 us, Total. 151.2 us (0.0%)
+[Performance] Inspector.InitOrRebuild                                                                                              :        2 samples, Peak.   627 us (1.1x), Avg.   546 us, Total. 1.092 ms (0.0%)
+[Performance] EditorSceneManager.sceneOpened: UnityEditor.SceneVisibilityManager.EditorSceneManagerOnSceneOpened                   :        1 samples, Peak.   194 us (1.0x), Avg.   194 us, Total. 194.3 us (0.0%)
+[Performance] EditorSceneManager.sceneOpened: UnityEditor.SceneManagement.StageNavigationManager.OnSceneOpened                     :        1 samples, Peak.  49.9 us (1.0x), Avg.  49.9 us, Total. 49.90 us (0.0%)
+[Performance] BuilderAssetModificationProcessor.OnWillSaveAssets                                                                   :        2 samples, Peak.   387 us (1.1x), Avg.   353 us, Total. 705.6 us (0.0%)
+[Performance] TerrainModificationProcessor.OnWillSaveAssets                                                                        :        2 samples, Peak.   594 us (1.0x), Avg.   591 us, Total. 1.183 ms (0.0%)
+[Performance] EditorSceneManager.sceneSaving: UnityEditor.SceneVisibilityManager.EditorSceneManagerOnSceneSaving                   :        1 samples, Peak.   217 us (1.0x), Avg.   217 us, Total. 217.0 us (0.0%)
+[Performance] AssetDatabase.ImportAsset                                                                                            :        1 samples, Peak.  17.3 ms (1.0x), Avg.  17.3 ms, Total. 17.31 ms (0.2%)
+[Performance] ShaderImporter.SourceAssetModified                                                                                   :        1 samples, Peak.   300 ns (1.0x), Avg.   300 ns, Total. 300.0 ns (0.0%)
+[Performance] ShaderIncludeImporter.SourceAssetModified                                                                            :        1 samples, Peak.   700 ns (1.0x), Avg.   700 ns, Total. 700.0 ns (0.0%)
+[Performance] EditorSceneManager.sceneSaved: UnityEditor.SceneVisibilityManager.EditorSceneManagerOnSceneSaved                     :        1 samples, Peak.   241 us (1.0x), Avg.   241 us, Total. 241.3 us (0.0%)
+[Performance] EditorApplication.playModeStateChanged                                                                               :        1 samples, Peak.  1.01 ms (1.0x), Avg.  1.01 ms, Total. 1.013 ms (0.0%)
+[Performance] EditorApplication.playModeStateChanged: UnityEditor.SceneManagement.EditorSceneManager.PlayModeStateChangedCallback  :        2 samples, Peak.  62.0 us (1.1x), Avg.  56.0 us, Total. 112.1 us (0.0%)
+[Performance] EditorApplication.playModeStateChanged: UnityEditor.PackageManager.UI.Internal.PlayModeDownload.PlayModeStateChanged :        2 samples, Peak.   295 us (1.3x), Avg.   235 us, Total. 469.4 us (0.0%)
+[Performance] EditorApplication.playModeStateChanged: UnityEditor.PackageManager.UI.Internal.ApplicationProxy.PlayModeStateChanged :        2 samples, Peak.   264 us (1.2x), Avg.   223 us, Total. 446.7 us (0.0%)
+[Performance] EditorApplication.playModeStateChanged: UnityEditor.SceneVisibilityManager.EditorApplicationPlayModeStateChanged     :        2 samples, Peak.  57.3 us (1.2x), Avg.  48.1 us, Total. 96.10 us (0.0%)
+[Performance] Application.InvokeProjectWasLoaded                                                                                   :        1 samples, Peak.  37.9 us (1.0x), Avg.  37.9 us, Total. 37.90 us (0.0%)
+[Performance] Application.Message                                                                                                  :      147 samples, Peak.  26.7 us (65.1x), Avg.   410 ns, Total. 60.30 us (0.0%)
+[Performance] Application.Message.WM_0031F                                                                                         :        1 samples, Peak.  8.40 us (1.0x), Avg.  8.40 us, Total. 8.400 us (0.0%)
+[Performance] Application.Tick                                                                                                     :      146 samples, Peak.  1.12 s (134.0x), Avg.  8.39 ms, Total. 1.224 s (11.5%)
+[Performance] License.Tick                                                                                                         :        6 samples, Peak.  3.40 us (1.7x), Avg.  2.02 us, Total. 12.10 us (0.0%)
+[Performance] Application.TickVersionControl                                                                                       :      147 samples, Peak.  1.50 us (4.0x), Avg.   378 ns, Total. 55.50 us (0.0%)
+[Performance] MonoCompiler.Tick                                                                                                    :        2 samples, Peak.   948 ms (2.0x), Avg.   474 ms, Total. 948.1 ms (8.9%)
+[Performance] Application.EnterPlayMode                                                                                            :        1 samples, Peak.   947 ms (1.0x), Avg.   947 ms, Total. 946.6 ms (8.9%)
+[Performance] Application.Reload                                                                                                   :        1 samples, Peak.   794 ms (1.0x), Avg.   794 ms, Total. 793.5 ms (7.5%)
+[Performance] AssemblyReloadEvents.beforeAssemblyReload: UnityEditor.Search.SearchMonitor.OnBeforeAssemblyReload                   :        1 samples, Peak.   459 us (1.0x), Avg.   459 us, Total. 459.0 us (0.0%)
+[Performance] SceneDataContainer.TransformHierarchyChangedSetParentCallback                                                        :       84 samples, Peak.  12.4 us (9.5x), Avg.  1.30 us, Total. 109.3 us (0.0%)
+[Performance] SceneVisibilityState.IsFlagSetInParents                                                                              :      261 samples, Peak.  2.30 us (5.9x), Avg.   388 ns, Total. 101.3 us (0.0%)
+[Performance] UnityConnect.Tick                                                                                                    :        1 samples, Peak.  5.42 ms (1.0x), Avg.  5.42 ms, Total. 5.417 ms (0.1%)
+[Performance] Collab.Tick                                                                                                          :        1 samples, Peak.  3.70 us (1.0x), Avg.  3.70 us, Total. 3.700 us (0.0%)
+[Performance] CurlRequest.Tick                                                                                                     :        3 samples, Peak.  1.20 us (1.3x), Avg.   933 ns, Total. 2.800 us (0.0%)
+[Performance] WebSocketClient.Tick                                                                                                 :        3 samples, Peak.   600 ns (1.2x), Avg.   500 ns, Total. 1.500 us (0.0%)
+[Performance] AssetDatabase.Tick                                                                                                   :        3 samples, Peak.  84.4 us (3.0x), Avg.  28.4 us, Total. 85.10 us (0.0%)
+[Performance] SceneBackgroundTask.Tick                                                                                             :        2 samples, Peak.   500 ns (1.1x), Avg.   450 ns, Total. 900.0 ns (0.0%)
+[Performance] Scheduler.Tick                                                                                                       :       10 samples, Peak.  2.71 ms (9.8x), Avg.   276 us, Total. 2.764 ms (0.0%)
+[Performance] RepaintAllProfilerWindows                                                                                            :        1 samples, Peak.   352 us (1.0x), Avg.   352 us, Total. 351.9 us (0.0%)
+[Performance] PlayerUpdates.Tick                                                                                                   :        4 samples, Peak.  23.0 us (1.2x), Avg.  19.1 us, Total. 76.40 us (0.0%)
+[Performance] Application.TickGlobalCallbacks                                                                                      :      147 samples, Peak.  32.7 ms (138.9x), Avg.   235 us, Total. 34.55 ms (0.3%)
+[Performance] EditorAnalytics.Tick                                                                                                 :        2 samples, Peak.  18.3 us (2.0x), Avg.  9.35 us, Total. 18.70 us (0.0%)
+[Performance] Video.Update                                                                                                         :      147 samples, Peak.  1000 ns (4.6x), Avg.   217 ns, Total. 31.90 us (0.0%)
+[Performance] Application.TickProgress                                                                                             :      147 samples, Peak.  2.79 ms (145.3x), Avg.  19.2 us, Total. 2.818 ms (0.0%)
+[Performance] Application.TickSceneTracker                                                                                         :      146 samples, Peak.  21.7 ms (67.6x), Avg.   321 us, Total. 46.83 ms (0.4%)
+[Performance] EditorApplication.update                                                                                             :      146 samples, Peak.  21.7 ms (68.2x), Avg.   318 us, Total. 46.44 ms (0.4%)
+[Performance] EditorApplication.update: UnityPlayerWeaponsTests.Tick                                                               :      146 samples, Peak.  21.7 ms (72.3x), Avg.   300 us, Total. 43.76 ms (0.4%)
+[Performance] EditorApplication.update: UnityCombatExpansionTests.Tick                                                             :      146 samples, Peak.   225 us (101.2x), Avg.  2.22 us, Total. 324.7 us (0.0%)
+[Performance] EditorApplication.update: UnityEditor.PackageManager.UI.Internal.ApplicationProxy.OnUpdate                           :      146 samples, Peak.   393 us (102.1x), Avg.  3.85 us, Total. 562.5 us (0.0%)
+[Performance] EditorApplication.update: UnityEditor.SceneManagement.StageNavigationManager.Update                                  :      146 samples, Peak.   393 us (127.7x), Avg.  3.08 us, Total. 449.2 us (0.0%)
+[Performance] ConsoleLog.Tick                                                                                                      :        2 samples, Peak.   216 us (1.9x), Avg.   112 us, Total. 223.6 us (0.0%)
+[Performance] HierarchyWindow.Tick                                                                                                 :        2 samples, Peak.   520 us (1.6x), Avg.   319 us, Total. 638.4 us (0.0%)
+[Performance] EditorApplication.hierarchyChanged: Unity.UIElements.Editor.UIDocumentHierarchyWatcher.OnHierarchyChanged            :        2 samples, Peak.   119 us (2.0x), Avg.  59.9 us, Total. 119.9 us (0.0%)
+[Performance] Inspector.Tick                                                                                                       :        2 samples, Peak.  27.1 ms (2.0x), Avg.  13.5 ms, Total. 27.09 ms (0.3%)
+[Performance] EditorApplication.delayCall: UnityEditor.ShortcutManagement.ShortcutIntegration.EnsureShortcutControllerCreated      :        1 samples, Peak.  25.6 ms (1.0x), Avg.  25.6 ms, Total. 25.63 ms (0.2%)
+[Performance] EditorApplication.delayCall: callback in UnityEditor.EditorWindow                                                    :        1 samples, Peak.  1.14 ms (1.0x), Avg.  1.14 ms, Total. 1.137 ms (0.0%)
+[Performance] EditorApplication.delayCall: callback in UnityEditor.SceneVisibilityManager                                          :        1 samples, Peak.  83.5 us (1.0x), Avg.  83.5 us, Total. 83.50 us (0.0%)
+[Performance] Tooltip.Tick                                                                                                         :        4 samples, Peak.  2.40 us (2.7x), Avg.   900 ns, Total. 3.600 us (0.0%)
+[Performance] Application.RequestRepaintForPanels                                                                                  :      146 samples, Peak.   296 us (76.6x), Avg.  3.86 us, Total. 563.8 us (0.0%)
+[Performance] Application.UpdateScene                                                                                              :      146 samples, Peak.  89.8 ms (85.8x), Avg.  1.05 ms, Total. 152.8 ms (1.4%)
+[Performance] PackageImporter.Tick                                                                                                 :        1 samples, Peak.  1.10 us (1.0x), Avg.  1.10 us, Total. 1.100 us (0.0%)
+[Performance] InspectorBackground.Tick                                                                                             :        1 samples, Peak.   600 ns (1.0x), Avg.   600 ns, Total. 600.0 ns (0.0%)
+[Performance] Application.ChangeLayoutIfNeeded                                                                                     :      146 samples, Peak.   200 ns (3.2x), Avg.  61.6 ns, Total. 9.000 us (0.0%)
+[Performance] AsyncReadManager.ForceCloseFiles                                                                                     :        1 samples, Peak.  81.2 us (1.0x), Avg.  81.2 us, Total. 81.20 us (0.0%)
+[Performance] Application.Shutdown.CollabTerminate                                                                                 :        1 samples, Peak.  1.30 us (1.0x), Avg.  1.30 us, Total. 1.300 us (0.0%)
+[Performance] Application.Shutdown.CollabCleanup                                                                                   :        1 samples, Peak.  69.8 us (1.0x), Avg.  69.8 us, Total. 69.80 us (0.0%)
+[Performance] Application.Shutdown.SaveDefaultWindowPreferences                                                                    :        1 samples, Peak.   108 us (1.0x), Avg.   108 us, Total. 108.3 us (0.0%)
+[Performance] Application.Shutdown.CleanupAllContainerWindows                                                                      :        1 samples, Peak.   900 ns (1.0x), Avg.   900 ns, Total. 900.0 ns (0.0%)
+[Performance] EditorApplication.quitting: callback in UnityEditor.TextCore.Text.EditorEventCallbacks                               :        1 samples, Peak.  15.8 ms (1.0x), Avg.  15.8 ms, Total. 15.80 ms (0.1%)
+[Performance] EditorApplication.quitting: UnityEditor.Search.SearchMonitor.OnQuitting                                              :        1 samples, Peak.   484 us (1.0x), Avg.   484 us, Total. 484.0 us (0.0%)
+[Performance] Application.Shutdown.PauseProfilerSession                                                                            :        1 samples, Peak.  29.8 us (1.0x), Avg.  29.8 us, Total. 29.80 us (0.0%)
+[Performance] Application.Shutdown.PauseAssetImportWorkers                                                                         :        1 samples, Peak.  63.1 us (1.0x), Avg.  63.1 us, Total. 63.10 us (0.0%)
+[Performance] Application.Shutdown.SaveAssets                                                                                      :        1 samples, Peak.  4.83 ms (1.0x), Avg.  4.83 ms, Total. 4.835 ms (0.0%)
+[Performance] Application.Shutdown.CleanupRenderPipeline                                                                           :        1 samples, Peak.   257 us (1.0x), Avg.   257 us, Total. 256.7 us (0.0%)
+[Performance] Application.Shutdown.StopPreloadManager                                                                              :        1 samples, Peak.  9.18 ms (1.0x), Avg.  9.18 ms, Total. 9.181 ms (0.1%)
+[Performance] Application.Shutdown.DestroyWorld                                                                                    :        1 samples, Peak.  4.04 ms (1.0x), Avg.  4.04 ms, Total. 4.035 ms (0.0%)
+[Performance] Application.Shutdown.CleanupAfterLoad                                                                                :        1 samples, Peak.  2.51 ms (1.0x), Avg.  2.51 ms, Total. 2.511 ms (0.0%)
+[Performance] Application.Shutdown.Progress                                                                                        :        1 samples, Peak.  1.80 us (1.0x), Avg.  1.80 us, Total. 1.800 us (0.0%)
+[Performance] Application.Shutdown.GICleanupManagers                                                                               :        1 samples, Peak.   732 us (1.0x), Avg.   732 us, Total. 732.3 us (0.0%)
+[Performance] Application.Shutdown.MenuCleanupClass                                                                                :        1 samples, Peak.   172 us (1.0x), Avg.   172 us, Total. 172.2 us (0.0%)
+[Performance] Application.Shutdown.ADBSaveStateBeforeShutdown                                                                      :        1 samples, Peak.  6.80 us (1.0x), Avg.  6.80 us, Total. 6.800 us (0.0%)
+[Performance] Application.Shutdown.RemoteShutdown                                                                                  :        1 samples, Peak.   800 ns (1.0x), Avg.   800 ns, Total. 800.0 ns (0.0%)
+[Performance] Application.Shutdown.CleanupVCProvider                                                                               :        1 samples, Peak.  12.4 us (1.0x), Avg.  12.4 us, Total. 12.40 us (0.0%)
+[Performance] Application.Shutdown.InputShutdown                                                                                   :        1 samples, Peak.   300 ns (1.0x), Avg.   300 ns, Total. 300.0 ns (0.0%)
+[Performance] Application.Shutdown.GizmoManagerDestroy                                                                             :        1 samples, Peak.   636 us (1.0x), Avg.   636 us, Total. 636.3 us (0.0%)
+[Performance] Application.Shutdown.ProfilerSession                                                                                 :        1 samples, Peak.   108 us (1.0x), Avg.   108 us, Total. 107.8 us (0.0%)
+[Performance] Application.Shutdown.CleanupEngine                                                                                   :        1 samples, Peak.  85.3 ms (1.0x), Avg.  85.3 ms, Total. 85.32 ms (0.8%)
+[Performance] Application.Shutdown.CleanupAssetDatabase                                                                            :        1 samples, Peak.  3.53 ms (1.0x), Avg.  3.53 ms, Total. 3.525 ms (0.0%)
+[Performance] Application.Shutdown.ScriptCompilationCleanUp                                                                        :        1 samples, Peak.  2.30 us (1.0x), Avg.  2.30 us, Total. 2.300 us (0.0%)
+[Performance] Application.Shutdown.DestroyJobSystem                                                                                :        1 samples, Peak.  63.2 us (1.0x), Avg.  63.2 us, Total. 63.20 us (0.0%)
+[Performance] Application.Shutdown.CleanupPersistentManager                                                                        :        1 samples, Peak.  1.02 ms (1.0x), Avg.  1.02 ms, Total. 1.020 ms (0.0%)
+[Performance] Application.Shutdown.CleanupAsyncReadManager                                                                         :        1 samples, Peak.   401 us (1.0x), Avg.   401 us, Total. 400.9 us (0.0%)
+[Performance] Application.Shutdown.CleanupProgressBar                                                                              :        1 samples, Peak.   300 ns (1.0x), Avg.   300 ns, Total. 300.0 ns (0.0%)
+[Performance] Application.Shutdown.CleanupMono                                                                                     :        1 samples, Peak.  41.3 ms (1.0x), Avg.  41.3 ms, Total. 41.25 ms (0.4%)
+[Performance] Application.Shutdown.CleanupStdConverters                                                                            :        1 samples, Peak.  8.90 us (1.0x), Avg.  8.90 us, Total. 8.900 us (0.0%)
+[Performance] Application.Shutdown.UnloadAllPlatformSupportModuleNativeDlls                                                        :        1 samples, Peak.   300 ns (1.0x), Avg.   300 ns, Total. 300.0 ns (0.0%)
+[Performance] Application.Shutdown.UnloadAllPlatformSupportNativeLibraries                                                         :        1 samples, Peak. 100.0 ns (1.0x), Avg. 100.0 ns, Total. 100.00 ns (0.0%)
+[Performance] Application.Shutdown.CleanupAutoDocumentation                                                                        :        1 samples, Peak.   339 us (1.0x), Avg.   339 us, Total. 339.1 us (0.0%)
+[Performance] Application.Shutdown.ShaderNameManagerDestroy                                                                        :        1 samples, Peak.  43.1 us (1.0x), Avg.  43.1 us, Total. 43.10 us (0.0%)
+[Performance] Application.Shutdown.CleanupCacheServer                                                                              :        1 samples, Peak.   200 ns (1.0x), Avg.   200 ns, Total. 200.0 ns (0.0%)
+[Performance] Application.Shutdown.Virtualization_Shutdown                                                                         :        1 samples, Peak.   300 ns (1.0x), Avg.   300 ns, Total. 300.0 ns (0.0%)
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server::Kill -- Server was shutdown
+Memory Statistics:
+[ALLOC_TEMP_TLS] TLS Allocator
+  StackAllocators : 
+    [ALLOC_TEMP_CurlRequest]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 0 B
+      Overflow Count 0
+    [ALLOC_TEMP_MAIN]
+      Peak usage frame count: [4.0 KB-8.0 KB]: 6 frames, [8.0 KB-16.0 KB]: 139 frames, [32.0 KB-64.0 KB]: 1 frames, [64.0 KB-128.0 KB]: 1 frames, [8.0 MB-16.0 MB]: 2 frames
+      Initial Block Size 16.0 MB
+      Current Block Size 16.0 MB
+      Peak Allocated Bytes 8.4 MB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 8]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 4]
+      Initial Block Size 256.0 KB
+      Current Block Size 412.0 KB
+      Peak Allocated Bytes 409.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_AUDIO_FMOD mixer thread]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_AssetDatabase.FileHasherReader] x 4
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 168 B
+      Overflow Count 0
+    [ALLOC_TEMP_BakingJobs.Worker 5]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 11]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 3]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_BatchDeleteObjects]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_CoreBusinessMetricsCache]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 8.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_REST Message Handler]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_AssetDatabase.IOService]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 2]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 10]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.4 KB
+      Overflow Count 1
+    [ALLOC_TEMP_Loading.PreloadManager] x 2
+      Initial Block Size 32.0 MB
+      Current Block Size 32.0 MB
+      Peak Allocated Bytes 2.5 MB
+      Overflow Count 0
+    [ALLOC_TEMP_Profiler.Dispatcher]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 0 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 3]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 9.1 KB
+      Overflow Count 1
+    [ALLOC_TEMP_Background Job.Worker 5]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_CurlRequest]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 0 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 13]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 2]
+      Initial Block Size 256.0 KB
+      Current Block Size 412.0 KB
+      Peak Allocated Bytes 409.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 9]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 0]
+      Initial Block Size 256.0 KB
+      Current Block Size 412.0 KB
+      Peak Allocated Bytes 409.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 5]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.4 KB
+      Overflow Count 0
+    [ALLOC_TEMP_ReadCacheIndex] x 2
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 0.5 KB
+      Overflow Count 0
+    [ALLOC_TEMP_EnlightenWorker] x 6
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_DirMonitor]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 1.2 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 9]
+      Initial Block Size 256.0 KB
+      Current Block Size 412.0 KB
+      Peak Allocated Bytes 409.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 6]
+      Initial Block Size 256.0 KB
+      Current Block Size 412.0 KB
+      Peak Allocated Bytes 409.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_BakingJobs.Worker 1]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Loading.AsyncRead]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 0.5 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 10]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 6]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_AUDIO_FMOD (WASAPI) feeder thread]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 168 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 1]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_AUDIO_FMOD stream thread]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_AssetDatabase.FileHasherHasher] x 4
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 141 B
+      Overflow Count 0
+    [ALLOC_TEMP_BakingJobs.Worker 2]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 15]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 7]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 8]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.3 KB
+      Overflow Count 1
+    [ALLOC_TEMP_Job.Worker 1]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.3 KB
+      Overflow Count 1
+    [ALLOC_TEMP_BakingJobs.Worker 0]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 0.7 KB
+      Overflow Count 0
+    [ALLOC_TEMP_BakingJobs.Worker 3]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_EditorTaskManager]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 0 B
+      Overflow Count 0
+    [ALLOC_TEMP_BakingJobs.Worker 4]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 12]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_HTTP REST Server]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 156 B
+      Overflow Count 0
+    [ALLOC_TEMP_AssetGarbageCollectorHelper] x 11
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 0 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 0]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 4]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 14]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 7]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.4 KB
+      Overflow Count 1
+[ALLOC_MEMORYPROFILER]
+  Peak usage frame count: [64.0 KB-128.0 KB]: 1 frames, [1.0 MB-2.0 MB]: 148 frames
+  Requested Block Size 1.0 MB
+  Peak Block count 2
+  Peak Allocated memory 1.3 MB
+  Peak Large allocation bytes 0 B
+[ALLOC_DEFAULT] Dual Thread Allocator
+  Peak main deferred allocation count 1474
+    [ALLOC_BUCKET]
+      Large Block size 32.0 MB
+      Used Block count 1
+      Peak Allocated bytes 8.2 MB
+    [ALLOC_DEFAULT_MAIN]
+      Peak usage frame count: [16.0 MB-32.0 MB]: 149 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 3
+      Peak Allocated memory 35.5 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_DEFAULT_THREAD]
+      Peak usage frame count: [1.0 MB-2.0 MB]: 148 frames, [4.0 MB-8.0 MB]: 1 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 1
+      Peak Allocated memory 5.6 MB
+      Peak Large allocation bytes 0 B
+[ALLOC_TEMP_JOB_1_FRAME]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_2_FRAMES]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_4_FRAMES (JobTemp)]
+  Initial Block Size 2.0 MB
+  Used Block Count 5
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_ASYNC (Background)]
+  Initial Block Size 1.0 MB
+  Used Block Count 6
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_GFX] Dual Thread Allocator
+  Peak main deferred allocation count 0
+    [ALLOC_BUCKET]
+      Large Block size 32.0 MB
+      Used Block count 1
+      Peak Allocated bytes 8.2 MB
+    [ALLOC_GFX_MAIN]
+      Peak usage frame count: [4.0 MB-8.0 MB]: 1 frames, [32.0 MB-64.0 MB]: 148 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 5
+      Peak Allocated memory 58.9 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_GFX_THREAD]
+      Peak usage frame count: [0-1.0 KB]: 1 frames, [64.0 KB-128.0 KB]: 148 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 1
+      Peak Allocated memory 109.3 KB
+      Peak Large allocation bytes 0 B
+[ALLOC_CACHEOBJECTS] Dual Thread Allocator
+  Peak main deferred allocation count 332
+    [ALLOC_BUCKET]
+      Large Block size 32.0 MB
+      Used Block count 1
+      Peak Allocated bytes 8.2 MB
+    [ALLOC_CACHEOBJECTS_MAIN]
+      Peak usage frame count: [8.0 MB-16.0 MB]: 148 frames, [16.0 MB-32.0 MB]: 1 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 5
+      Peak Allocated memory 27.1 MB
+      Peak Large allocation bytes 10.7 MB
+    [ALLOC_CACHEOBJECTS_THREAD]
+      Peak usage frame count: [0-1.0 KB]: 1 frames, [2.0 MB-4.0 MB]: 147 frames, [16.0 MB-32.0 MB]: 1 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 6
+      Peak Allocated memory 24.5 MB
+      Peak Large allocation bytes 2.0 MB
+[ALLOC_TYPETREE] Dual Thread Allocator
+  Peak main deferred allocation count 1086
+    [ALLOC_BUCKET]
+      Large Block size 32.0 MB
+      Used Block count 1
+      Peak Allocated bytes 8.2 MB
+    [ALLOC_TYPETREE_MAIN]
+      Peak usage frame count: [128.0 KB-256.0 KB]: 1 frames, [0.5 MB-1.0 MB]: 146 frames, [2.0 MB-4.0 MB]: 1 frames, [8.0 MB-16.0 MB]: 1 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 6
+      Peak Allocated memory 9.9 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_TYPETREE_THREAD]
+      Peak usage frame count: [0-1.0 KB]: 1 frames, [128.0 KB-256.0 KB]: 148 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 1
+      Peak Allocated memory 189.6 KB
+      Peak Large allocation bytes 0 B
+[ALLOC_PROFILER]
+  Peak usage frame count: [32.0 KB-64.0 KB]: 1 frames, [64.0 KB-128.0 KB]: 148 frames
+  Requested Block Size 16.0 MB
+  Peak Block count 1
+  Peak Allocated memory 72.8 KB
+  Peak Large allocation bytes 0 B
+    [ALLOC_PROFILER_BUCKET]
+      Large Block size 32.0 MB
+      Used Block count 1
+      Peak Allocated bytes 2.1 KB
+[ALLOC_PROFILER_EDITOR]
+  Peak usage frame count: [0-1.0 KB]: 149 frames
+  Requested Block Size 1.0 MB
+  Peak Block count 0
+  Peak Allocated memory 0 B
+  Peak Large allocation bytes 0 B
+    [ALLOC_PROFILER_BUCKET]
+      Large Block size 32.0 MB
+      Used Block count 1
+      Peak Allocated bytes 2.1 KB
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1794439918732,"processId":21668,"allocatedMemory":7021581,"memoryLabels":[{"Default":10303},{"Permanent":15272},{"NewDelete":185138},{"Thread":4229300},{"Manager":33664},{"Geometry":-8568},{"Texture":168},{"Shader":67550},{"Material":24},{"GfxDevice":49432},{"Animation":248},{"Audio":3960},{"Physics":305},{"Serialization":9872},{"Input":14720},{"JobScheduler":200},{"Mono":40},{"ScriptingNativeRuntime":43568},{"BaseObject":1626988},{"Resource":1168},{"Renderer":1960},{"Transform":16},{"File":9302},{"WebCam":80},{"Culling":40},{"Terrain":1025},{"Wind":24},{"STL":48},{"String":54577},{"DynamicArray":80279},{"HashMap":14501},{"Utility":12294},{"Curl":4335},{"PoolAlloc":32424},{"AI":40},{"TypeTree":2080},{"ScriptManager":280},{"RuntimeInitializeOnLoadManager":80},{"SpriteAtlas":128},{"GI":3744},{"Unet":16},{"Director":7848},{"WebRequest":648},{"VR":45849},{"SceneManager":592},{"Video":72},{"LazyScriptCache":40},{"NativeArray":12},{"Camera":25},{"Secure":1},{"SerializationCache":624},{"APIUpdating":5872},{"Subsystems":392},{"VirtualTexturing":57896},{"StaticSafetyDebugInfo":327760},{"EditorGui":80},{"EditorUtility":7447},{"VersionControl":4},{"Undo":426},{"AssetDatabase":10520},{"RestService":960},{"EditorGi":368},{"License":40},{"UnityConnect":29480},{"Collab":737},{"Upm":1600},{"DrivenProperties":96},{"HubClient":40},{"ProfilerEditor":20085},{"CoreBusinessMetrics":1402},{"AssetReference":40}]}

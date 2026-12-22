@@ -1,0 +1,1 @@
+UNOTH_GOBLIN_PLAY_PASS 36 checks; actual prefab in Play Mode; no two-client Photon session

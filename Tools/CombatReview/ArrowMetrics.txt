@@ -1,0 +1,8 @@
+E length1080=46.76
+NE length1080=46.76
+N length1080=46.76
+NW length1080=46.76
+W length1080=46.76
+SW length1080=46.76
+S length1080=46.76
+SE length1080=46.76

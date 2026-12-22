@@ -1,0 +1,71 @@
+{
+  "status": "Generated and inspected; integration in progress",
+  "generator": "built-in image_gen",
+  "sequences": [
+    {
+      "state": "Idle",
+      "cols": 3,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-1ec6afa1-68a7-478c-8a31-fddb3a660e97.png",
+      "prompt": "UNOTH original final Goblin Bow character, exact identity of reference image. Green narrow-faced goblin, yellow eyes, charcoal-gray hood and ragged charcoal cape/tunic, brown leather belt bracers boots, wooden curved bow in anatomical LEFT hand, arrows in back quiver with RED fletching; anatomical RIGHT hand draws string. NO sword, no metal pauldron, no other equipment, no redesign. Same detailed outlined dark-fantasy pixel art as source. Top-down dungeon RPG sprite camera, see top of hood but body readable. Transparent alpha background outside every character silhouette, no background/halo/shadow/text/borders/grid/numbers. Each cell contains ONE anatomically coherent full character, two arms two legs, same scale, ample margin, ground anchor center at88percent of cell height. This is ONE animation sheet with THREE ROWS of different directions: TOP ROW DOWN (face toward camera); MIDDLE ROW UP (back of hood/cape/quiver, face invisible); BOTTOM ROW LEFT (face/torso/feet face left). Do NOT draw RIGHT or diagonals. Every frame newly drawn actual physical action, not rotated/scaled copies. All equipment stays consistent in every pose. Face, clothing and silhouette exactly same reference. Exactly THREE COLUMNS x THREE ROWS =9 square cells. Each row is three-frame breathing/ready loop: balanced, inhale small shoulder/arm shift, exhale relaxed knees. Bow held low naturally, right hand near string.",
+      "file": "Assets/Art/Enemies/Goblin_Bow/Sheets/GoblinBow_Idle.png"
+    },
+    {
+      "state": "Walk",
+      "cols": 6,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-1dcedaf2-6739-4bef-9258-91c4c65cfd9a.png",
+      "prompt": "UNOTH original final Goblin Bow character, exact identity of reference image. Green narrow-faced goblin, yellow eyes, charcoal-gray hood and ragged charcoal cape/tunic, brown leather belt bracers boots, wooden curved bow in anatomical LEFT hand, arrows in back quiver with RED fletching; anatomical RIGHT hand draws string. NO sword, no metal pauldron, no other equipment, no redesign. Same detailed outlined dark-fantasy pixel art as source. Top-down dungeon RPG sprite camera, see top of hood but body readable. Transparent alpha background outside every character silhouette, no background/halo/shadow/text/borders/grid/numbers. Each cell contains ONE anatomically coherent full character, two arms two legs, same scale, ample margin, ground anchor center at88percent of cell height. This is ONE animation sheet with THREE ROWS of different directions: TOP ROW DOWN (face toward camera); MIDDLE ROW UP (back of hood/cape/quiver, face invisible); BOTTOM ROW LEFT (face/torso/feet face left). Do NOT draw RIGHT or diagonals. Every frame newly drawn actual physical action, not rotated/scaled copies. All equipment stays consistent in every pose. Face, clothing and silhouette exactly same reference. Exactly SIX COLUMNS x THREE ROWS =18 square cells. Each row complete six-frame WALK loop. First frame right foot leads, second passing, third left knee lifting, fourth LEFT foot leads opposite stride, fifth opposite passing, sixth right knee lifting back into first. Arms swing subtly, hood/cape react, bow stays attached to left hand and quiver arrows stay visible.",
+      "file": "Assets/Art/Enemies/Goblin_Bow/Sheets/GoblinBow_Walk.png"
+    },
+    {
+      "state": "Attack",
+      "cols": 6,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-4f9a4ba5-3889-4151-a33f-7058f2dd6f1d.png",
+      "prompt": "UNOTH original final Goblin Bow character, exact identity of reference image. Green narrow-faced goblin, yellow eyes, charcoal-gray hood and ragged charcoal cape/tunic, brown leather belt bracers boots, wooden curved bow in anatomical LEFT hand, arrows in back quiver with RED fletching; anatomical RIGHT hand draws string. NO sword, no metal pauldron, no other equipment, no redesign. Same detailed outlined dark-fantasy pixel art as source. Top-down dungeon RPG sprite camera, see top of hood but body readable. Transparent alpha background outside every character silhouette, no background/halo/shadow/text/borders/grid/numbers. Each cell contains ONE anatomically coherent full character, two arms two legs, same scale, ample margin, ground anchor center at88percent of cell height. This is ONE animation sheet with THREE ROWS of different directions: TOP ROW DOWN (face toward camera); MIDDLE ROW UP (back of hood/cape/quiver, face invisible); BOTTOM ROW LEFT (face/torso/feet face left). Do NOT draw RIGHT or diagonals. Every frame newly drawn actual physical action, not rotated/scaled copies. All equipment stays consistent in every pose. Face, clothing and silhouette exactly same reference. Exactly SIX COLUMNS x THREE ROWS =18 square cells. Each row same complete bow attack: 1 raise bow with left arm, 2 nock arrow with right hand, 3 draw bowstring taut with right hand pulled back to cheek and left arm extends toward facing, 4 HOLD full draw and aim along arrow, 5 release right hand back and string snaps forward ARROW LEAVES BOW, 6 lower bow and recover. Arrow physically points along facing direction. Only one nocked arrow before release, no free-floating arrow. Bow curves and taut string readable. No extra hands.",
+      "file": "Assets/Art/Enemies/Goblin_Bow/Sheets/GoblinBow_Attack.png"
+    },
+    {
+      "state": "Hurt",
+      "cols": 3,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-509d506c-e1d1-4044-b005-ec4b41630375.png",
+      "prompt": "UNOTH original final Goblin Bow character, exact identity of reference image. Green narrow-faced goblin, yellow eyes, charcoal-gray hood and ragged charcoal cape/tunic, brown leather belt bracers boots, wooden curved bow in anatomical LEFT hand, arrows in back quiver with RED fletching; anatomical RIGHT hand draws string. NO sword, no metal pauldron, no other equipment, no redesign. Same detailed outlined dark-fantasy pixel art as source. Top-down dungeon RPG sprite camera, see top of hood but body readable. Transparent alpha background outside every character silhouette, no background/halo/shadow/text/borders/grid/numbers. Each cell contains ONE anatomically coherent full character, two arms two legs, same scale, ample margin, ground anchor center at88percent of cell height. This is ONE animation sheet with THREE ROWS of different directions: TOP ROW DOWN (face toward camera); MIDDLE ROW UP (back of hood/cape/quiver, face invisible); BOTTOM ROW LEFT (face/torso/feet face left). Do NOT draw RIGHT or diagonals. Every frame newly drawn actual physical action, not rotated/scaled copies. All equipment stays consistent in every pose. Face, clothing and silhouette exactly same reference. Exactly THREE COLUMNS x THREE ROWS =9 square cells. Each row: recoil from impact, compressed pained stagger, short recovery. Keep bow held with left hand, quiver and hood attached. Distinct anatomy/expression poses, no flashing or translucent duplicates.",
+      "file": "Assets/Art/Enemies/Goblin_Bow/Sheets/GoblinBow_Hurt.png"
+    },
+    {
+      "state": "Death",
+      "cols": 5,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-4b9fc62c-4337-41cf-aa3c-d35c9ba5ac79.png",
+      "prompt": "UNOTH original final Goblin Bow character, exact identity of reference image. Green narrow-faced goblin, yellow eyes, charcoal-gray hood and ragged charcoal cape/tunic, brown leather belt bracers boots, wooden curved bow in anatomical LEFT hand, arrows in back quiver with RED fletching; anatomical RIGHT hand draws string. NO sword, no metal pauldron, no other equipment, no redesign. Same detailed outlined dark-fantasy pixel art as source. Top-down dungeon RPG sprite camera, see top of hood but body readable. Transparent alpha background outside every character silhouette, no background/halo/shadow/text/borders/grid/numbers. Each cell contains ONE anatomically coherent full character, two arms two legs, same scale, ample margin, ground anchor center at88percent of cell height. This is ONE animation sheet with THREE ROWS of different directions: TOP ROW DOWN (face toward camera); MIDDLE ROW UP (back of hood/cape/quiver, face invisible); BOTTOM ROW LEFT (face/torso/feet face left). Do NOT draw RIGHT or diagonals. Every frame newly drawn actual physical action, not rotated/scaled copies. All equipment stays consistent in every pose. Face, clothing and silhouette exactly same reference. Exactly FIVE COLUMNS x THREE ROWS =15 square cells. Each row: lose balance, knees buckle, collapse using free right hand, falls toground with bow following body, final dead prone pose eyesclosed hood/quiver/bow preserved. UP row ends with back visible; LEFT row falls oriented left; DOWN row side face visible. No gore, no invented equipment. Do not shrink corpse relative to standing character.",
+      "file": "Assets/Art/Enemies/Goblin_Bow/Sheets/GoblinBow_Death.png"
+    }
+  ]
+}

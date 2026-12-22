@@ -1,0 +1,344 @@
+{
+  "enemyName": "GoblinStaff",
+  "outputFolder": "Assets/Art/Enemies/Goblin_Staff/Animation",
+  "sheets": [
+    {
+      "path": "Assets/Art/Enemies/Goblin_Staff/Sheets/GoblinStaff_Idle.png",
+      "action": "Idle",
+      "rowDirections": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "cols": 3,
+      "rows": 3,
+      "ppu": 355,
+      "pivotY": 0.062200956937799035,
+      "fps": 5
+    },
+    {
+      "path": "Assets/Art/Enemies/Goblin_Staff/Sheets/GoblinStaff_Walk.png",
+      "action": "Walk",
+      "rowDirections": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "cols": 6,
+      "rows": 3,
+      "ppu": 257,
+      "pivotY": 0.05084745762711862,
+      "fps": 8
+    },
+    {
+      "path": "Assets/Art/Enemies/Goblin_Staff/Sheets/GoblinStaff_Attack.png",
+      "action": "Attack",
+      "rowDirections": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "cols": 6,
+      "rows": 3,
+      "ppu": 216,
+      "pivotY": 0.0,
+      "fps": 10.526315789473685,
+      "rects": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 304,
+          "height": 283,
+          "pivotX": 0.5,
+          "pivotY": 0.02473498233215543
+        },
+        {
+          "x": 304,
+          "y": 0,
+          "width": 280,
+          "height": 283,
+          "pivotX": 0.5,
+          "pivotY": 0.02473498233215543
+        },
+        {
+          "x": 584,
+          "y": 0,
+          "width": 296,
+          "height": 283,
+          "pivotX": 0.5,
+          "pivotY": 0.02473498233215543
+        },
+        {
+          "x": 880,
+          "y": 0,
+          "width": 294,
+          "height": 283,
+          "pivotX": 0.5,
+          "pivotY": 0.02473498233215543
+        },
+        {
+          "x": 1174,
+          "y": 0,
+          "width": 307,
+          "height": 283,
+          "pivotX": 0.5,
+          "pivotY": 0.02473498233215543
+        },
+        {
+          "x": 1481,
+          "y": 0,
+          "width": 293,
+          "height": 283,
+          "pivotX": 0.5,
+          "pivotY": 0.02473498233215543
+        },
+        {
+          "x": 0,
+          "y": 283,
+          "width": 311,
+          "height": 300,
+          "pivotX": 0.5,
+          "pivotY": 0.026666666666666616
+        },
+        {
+          "x": 311,
+          "y": 283,
+          "width": 287,
+          "height": 300,
+          "pivotX": 0.5,
+          "pivotY": 0.026666666666666616
+        },
+        {
+          "x": 598,
+          "y": 283,
+          "width": 296,
+          "height": 300,
+          "pivotX": 0.5,
+          "pivotY": 0.026666666666666616
+        },
+        {
+          "x": 894,
+          "y": 283,
+          "width": 295,
+          "height": 300,
+          "pivotX": 0.5,
+          "pivotY": 0.026666666666666616
+        },
+        {
+          "x": 1189,
+          "y": 283,
+          "width": 299,
+          "height": 300,
+          "pivotX": 0.5,
+          "pivotY": 0.026666666666666616
+        },
+        {
+          "x": 1488,
+          "y": 283,
+          "width": 286,
+          "height": 300,
+          "pivotX": 0.5,
+          "pivotY": 0.026666666666666616
+        },
+        {
+          "x": 0,
+          "y": 583,
+          "width": 285,
+          "height": 304,
+          "pivotX": 0.5,
+          "pivotY": 0.05921052631578949
+        },
+        {
+          "x": 285,
+          "y": 583,
+          "width": 291,
+          "height": 304,
+          "pivotX": 0.5,
+          "pivotY": 0.05921052631578949
+        },
+        {
+          "x": 576,
+          "y": 583,
+          "width": 295,
+          "height": 304,
+          "pivotX": 0.5,
+          "pivotY": 0.05921052631578949
+        },
+        {
+          "x": 871,
+          "y": 583,
+          "width": 291,
+          "height": 304,
+          "pivotX": 0.5,
+          "pivotY": 0.05921052631578949
+        },
+        {
+          "x": 1162,
+          "y": 583,
+          "width": 296,
+          "height": 304,
+          "pivotX": 0.5,
+          "pivotY": 0.05921052631578949
+        },
+        {
+          "x": 1458,
+          "y": 583,
+          "width": 316,
+          "height": 304,
+          "pivotX": 0.5,
+          "pivotY": 0.05921052631578949
+        }
+      ]
+    },
+    {
+      "path": "Assets/Art/Enemies/Goblin_Staff/Sheets/GoblinStaff_Hurt.png",
+      "action": "Hurt",
+      "rowDirections": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "cols": 3,
+      "rows": 3,
+      "ppu": 330,
+      "pivotY": 0.04066985645933019,
+      "fps": 10
+    },
+    {
+      "path": "Assets/Art/Enemies/Goblin_Staff/Sheets/GoblinStaff_Death.png",
+      "action": "Death",
+      "rowDirections": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "cols": 5,
+      "rows": 3,
+      "ppu": 279,
+      "pivotY": 0.04334365325077394,
+      "fps": 8,
+      "rects": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 332,
+          "height": 318,
+          "pivotX": 0.5,
+          "pivotY": 0.02515723270440251
+        },
+        {
+          "x": 332,
+          "y": 0,
+          "width": 308,
+          "height": 318,
+          "pivotX": 0.5,
+          "pivotY": 0.02515723270440251
+        },
+        {
+          "x": 640,
+          "y": 0,
+          "width": 316,
+          "height": 318,
+          "pivotX": 0.5,
+          "pivotY": 0.02515723270440251
+        },
+        {
+          "x": 956,
+          "y": 0,
+          "width": 316,
+          "height": 318,
+          "pivotX": 0.5,
+          "pivotY": 0.02515723270440251
+        },
+        {
+          "x": 1272,
+          "y": 0,
+          "width": 348,
+          "height": 318,
+          "pivotX": 0.5,
+          "pivotY": 0.02515723270440251
+        },
+        {
+          "x": 0,
+          "y": 318,
+          "width": 338,
+          "height": 317,
+          "pivotX": 0.5,
+          "pivotY": 0.04416403785488954
+        },
+        {
+          "x": 338,
+          "y": 318,
+          "width": 310,
+          "height": 317,
+          "pivotX": 0.5,
+          "pivotY": 0.04416403785488954
+        },
+        {
+          "x": 648,
+          "y": 318,
+          "width": 305,
+          "height": 317,
+          "pivotX": 0.5,
+          "pivotY": 0.04416403785488954
+        },
+        {
+          "x": 953,
+          "y": 318,
+          "width": 321,
+          "height": 317,
+          "pivotX": 0.5,
+          "pivotY": 0.04416403785488954
+        },
+        {
+          "x": 1274,
+          "y": 318,
+          "width": 346,
+          "height": 317,
+          "pivotX": 0.5,
+          "pivotY": 0.04416403785488954
+        },
+        {
+          "x": 0,
+          "y": 635,
+          "width": 319,
+          "height": 336,
+          "pivotX": 0.5,
+          "pivotY": 0.09226190476190477
+        },
+        {
+          "x": 319,
+          "y": 635,
+          "width": 306,
+          "height": 336,
+          "pivotX": 0.5,
+          "pivotY": 0.09226190476190477
+        },
+        {
+          "x": 625,
+          "y": 635,
+          "width": 318,
+          "height": 336,
+          "pivotX": 0.5,
+          "pivotY": 0.09226190476190477
+        },
+        {
+          "x": 943,
+          "y": 635,
+          "width": 322,
+          "height": 336,
+          "pivotX": 0.5,
+          "pivotY": 0.09226190476190477
+        },
+        {
+          "x": 1265,
+          "y": 635,
+          "width": 355,
+          "height": 336,
+          "pivotX": 0.5,
+          "pivotY": 0.09226190476190477
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+    "entries": [
+        {
+            "action": "Idle",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/Goblin_Staff/Animation/GoblinStaff_Idle_Down.anim",
+            "clipGuid": "7e6e44fc62e8e034b875e7d1922e0a41",
+            "spriteGuid": "a2b6f3a69301b5444b2303dbed6af732",
+            "spriteId": -571007128,
+            "frames": 3
+        },
+        {
+            "action": "Idle",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/Goblin_Staff/Animation/GoblinStaff_Idle_Up.anim",
+            "clipGuid": "661e27132376c874b80a06e981e3a063",
+            "spriteGuid": "a2b6f3a69301b5444b2303dbed6af732",
+            "spriteId": 443526512,
+            "frames": 3
+        },
+        {
+            "action": "Idle",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/Goblin_Staff/Animation/GoblinStaff_Idle_Left.anim",
+            "clipGuid": "2dc21b4636996f645af61a310f1c93cc",
+            "spriteGuid": "a2b6f3a69301b5444b2303dbed6af732",
+            "spriteId": -649343227,
+            "frames": 3
+        },
+        {
+            "action": "Walk",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/Goblin_Staff/Animation/GoblinStaff_Walk_Down.anim",
+            "clipGuid": "d86b485c4d1cf20498687ff96bcda794",
+            "spriteGuid": "e577dec52a269cf4faabeda875cbcb7f",
+            "spriteId": -301593024,
+            "frames": 6
+        },
+        {
+            "action": "Walk",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/Goblin_Staff/Animation/GoblinStaff_Walk_Up.anim",
+            "clipGuid": "b49df1bbac9a76942a3141a292d585e7",
+            "spriteGuid": "e577dec52a269cf4faabeda875cbcb7f",
+            "spriteId": -1254552921,
+            "frames": 6
+        },
+        {
+            "action": "Walk",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/Goblin_Staff/Animation/GoblinStaff_Walk_Left.anim",
+            "clipGuid": "89ff1df7a0ca20d439d7c95b2f01e670",
+            "spriteGuid": "e577dec52a269cf4faabeda875cbcb7f",
+            "spriteId": -2084498713,
+            "frames": 6
+        },
+        {
+            "action": "Attack",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/Goblin_Staff/Animation/GoblinStaff_Attack_Down.anim",
+            "clipGuid": "be50cfee21e6f154e934fd25c2970077",
+            "spriteGuid": "0c5580460a4fc804cad03287a7f66a3d",
+            "spriteId": -1166332517,
+            "frames": 6
+        },
+        {
+            "action": "Attack",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/Goblin_Staff/Animation/GoblinStaff_Attack_Up.anim",
+            "clipGuid": "347bf05e9b5511443b972dabde4e6375",
+            "spriteGuid": "0c5580460a4fc804cad03287a7f66a3d",
+            "spriteId": -489218650,
+            "frames": 6
+        },
+        {
+            "action": "Attack",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/Goblin_Staff/Animation/GoblinStaff_Attack_Left.anim",
+            "clipGuid": "af2f6dc976c3fa54db78c810c11b95a0",
+            "spriteGuid": "0c5580460a4fc804cad03287a7f66a3d",
+            "spriteId": 351911985,
+            "frames": 6
+        },
+        {
+            "action": "Hurt",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/Goblin_Staff/Animation/GoblinStaff_Hurt_Down.anim",
+            "clipGuid": "3ac7aa24eaa229844af89dc82709282d",
+            "spriteGuid": "fbb3f91c7c9477f4eba6ad75e3df0ac9",
+            "spriteId": -2064718574,
+            "frames": 3
+        },
+        {
+            "action": "Hurt",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/Goblin_Staff/Animation/GoblinStaff_Hurt_Up.anim",
+            "clipGuid": "02ca370f63bb7544b954c0d028f4ba4c",
+            "spriteGuid": "fbb3f91c7c9477f4eba6ad75e3df0ac9",
+            "spriteId": -692550758,
+            "frames": 3
+        },
+        {
+            "action": "Hurt",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/Goblin_Staff/Animation/GoblinStaff_Hurt_Left.anim",
+            "clipGuid": "2d9ef3e017b77294fb7f5849d41bf59d",
+            "spriteGuid": "fbb3f91c7c9477f4eba6ad75e3df0ac9",
+            "spriteId": -2077145104,
+            "frames": 3
+        },
+        {
+            "action": "Death",
+            "direction": "Down",
+            "clipPath": "Assets/Art/Enemies/Goblin_Staff/Animation/GoblinStaff_Death_Down.anim",
+            "clipGuid": "a64ea08814738164194b22e21ede62a8",
+            "spriteGuid": "ae4712ec8a3dd204baf79516f29c532a",
+            "spriteId": 1538338471,
+            "frames": 5
+        },
+        {
+            "action": "Death",
+            "direction": "Up",
+            "clipPath": "Assets/Art/Enemies/Goblin_Staff/Animation/GoblinStaff_Death_Up.anim",
+            "clipGuid": "fd76f58e00b9b0c45a684ad6e3f9065d",
+            "spriteGuid": "ae4712ec8a3dd204baf79516f29c532a",
+            "spriteId": 912087893,
+            "frames": 5
+        },
+        {
+            "action": "Death",
+            "direction": "Left",
+            "clipPath": "Assets/Art/Enemies/Goblin_Staff/Animation/GoblinStaff_Death_Left.anim",
+            "clipGuid": "9342a74a4e8b5a34083324d23b11d7bd",
+            "spriteGuid": "ae4712ec8a3dd204baf79516f29c532a",
+            "spriteId": -461751382,
+            "frames": 5
+        }
+    ]
+}

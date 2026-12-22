@@ -1,0 +1,45 @@
+UNOTH targeted enemy animation and arrow visual update
+=======================================================
+
+Basis: the existing UNOTH_Enemies_Death_Updated working tree. The unchanged spiders retain their original animation system.
+
+Changed production scripts:
+ - Assets/Scripts/DemoGameplay/Enemies/EnemyProceduralAnimator.cs
+ - Assets/Scripts/DemoGameplay/Enemies/EnemyAIController.cs
+ - Assets/Scripts/DemoGameplay/Enemies/EnemyRangedAttack.cs
+ - Assets/Scripts/DemoGameplay/Enemies/EnemyProjectile.cs
+ - Assets/Scripts/DemoGameplay/Enemies/SpikesDemonCharge.cs
+
+Changed prefabs:
+ - BattleShip_SpikesDemon.prefab
+ - Cyclops.prefab
+ - Goblin_Bow.prefab
+ - Goblin_Sword.prefab
+ - Goblin_Staff.prefab (kept consistent with other goblins)
+ - Projectiles/ArrowProjectile.prefab
+
+Added 65 PNG frame assets and corresponding Unity meta files under:
+ Assets/Resources/EnemyAnimations/{SpikesDemon,Cyclops,GoblinBow,GoblinSword,GoblinStaff}/
+
+Why enemies appeared frozen:
+ - Original Goblin, Cyclops and SpikesDemon artwork is one static placeholder sprite per archetype, not a walk/attack/death spritesheet.
+ - The previous procedural code only bobbed and leaned the entire sprite by a small amount.
+ - The modified controller plays four derived walk poses, four attack poses, two hurt poses and three death/collapse poses in addition to the original static idle image.
+ - These frames preserve and deform the EXISTING artwork; they are NOT hand-drawn limb animation. Fully articulated walk cycles need new original artwork.
+
+Archer projectile:
+ - ArrowProjectile.prefab's prior Visual was a cube/mesh with a material whose texture was unassigned.
+ - It now uses the actual ArrowProjectile.png as a SpriteRenderer.
+ - SpriteRenderers are camera-facing; the arrow's +X sprite axis aligns to the trajectory projected in each local gameplay camera.
+ - The bow attack enters a configurable aiming windup and checks line of sight again at release; arrow spawns in front of the body.
+ - The arrow's Photon movement and projectile hit collider remain unchanged.
+
+Spikes Demon charge:
+ - While its AI controller is disabled during special charge, a dedicated visual roll state now continues animating the sprite.
+ - Start/stop of that roll is replicated to clients through its existing PhotonView RPC authority.
+
+Validation limitations:
+ - Tools/VerifyEnemyAnimationChanges.py provides static references, PNG/frame, GUID and source-structure checks.
+ - Unity Editor C# compilation and actual Play Mode tests cannot be run here; do not call runtime behavior verified.
+ - Playtest the five listed enemy prefabs in Orgate, especially: idle->patrol->chase->attack->hurt->death, bow firing/impact and elevated-platform spawn. Test remote clients and charge cancellation.
+ - The new pose frames are derived from existing placeholders and should be regarded as provisional art. Authoring real directional limb animation is a separate art task.

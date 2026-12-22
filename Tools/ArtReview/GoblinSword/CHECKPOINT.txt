@@ -1,0 +1,51 @@
+GOBLIN SWORD CHECKPOINT - 2026-11-04
+
+Integrated into the existing Goblin_Sword.prefab (original GUID preserved).
+15 clips: Idle/Walk/Attack/Hurt/Death for Down, Left and Up. 75 sliced sprites.
+Right mirrors Left with SpriteRenderer.flipX. Run reuses Walk at 1.5x.
+No DOWN art was missing: all approved front sheets reused unchanged.
+Left and Up sheets preserved; only previously failed/missing Up Death retried.
+Old Run sheets and generated Right drafts remain unused; do not regenerate them.
+
+Runtime: EnemySpriteAnimator selects real Animator states using the existing AI
+state, velocity, retained facing and authoritative time. Sprite-only clips.
+EnemyAIController bypasses placeholder/procedural initialization for authored
+prefabs; only Goblin Sword currently has this component. Spiders unchanged.
+Attack impact is at .32 seconds, slash frame index 3; recovery .64 seconds.
+Hurt lasts .3 seconds; Death ends at .75 seconds and holds its final sprite.
+No root transform animation, collider flipping, or per-frame sprite RPCs.
+
+Verified in Unity 2021.2.0f1 isolated project, using a copy of the ACTUAL prefab
+and compiled CURRENT gameplay code. Script references remapped only in that
+test copy, not in repository assets.
+AssetChecks.txt: 64 asset/clip checks passed.
+PlayChecks.txt: 36 Play Mode checks passed. AI patrol/chase/attack, damage once,
+Hurt, Death, all four movement directions, stable transforms, mirror and local
+PhotonStream serialization/receive phase simulation.
+UnityEvidence/*.png are renders captured during those Play Mode checks.
+This was NOT a live two-client Photon session and NOT visual Orgate playtesting.
+Orgate instances reference the original prefab GUID and inherit its new driver.
+
+First trial found SampleAnimation did not bind SpriteRenderer curves at runtime.
+Fixed with an assigned Animator and sprite-only controller states. Test confirms
+the initial sprite no longer remains static. Do not revert to unbound sampling.
+
+Preview: directions.html (four directions, actual sprite playback).
+Asset inventory: asset-inventory.json. No existing PNG pixels were changed.
+Production settings: import-layout.json; clip references: clip-catalog.json.
+Prompts/sources: manifest.json and directional-inventory.json.
+
+Relevant tools:
+PrepareGoblinSwordArt.py: measures art, prepares isolated import project.
+BuildGoblinSwordClips.cs: Unity Sprite Data Provider import, creates clips/controller.
+IntegrateGoblinSwordArt.py: exports metadata/clips and preserves prefab identity.
+RunGoblinSwordChecks.ps1 / UnityGoblinSwordTests.cs: compile and Play Mode checks.
+
+Pending manual: inspect Orgate at gameplay camera scale, two-client Photon
+attack/hurt/death synchronization including late join and master migration.
+Remaining enemies: Goblin Bow, Goblin Staff, Cyclops, Spikes Demon. Do not
+claim their new art or special combat mechanics complete based on this checkpoint.
+No commit or push.
+
+Unity Sprite Data Provider reference:
+https://docs.unity.cn/Packages/com.unity.2d.sprite%401.0/manual/DataProvider.html

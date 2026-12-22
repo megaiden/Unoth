@@ -1,0 +1,48 @@
+UNOTH Goblin Sword - art review v01
+
+HISTORICAL REVIEW: user subsequently approved this front artwork. Integration
+and actual Unity tests are recorded in CHECKPOINT.txt and directions.html.
+
+STATUS: Six new front/down sprite sheets created for visual review. Not approved,
+not assigned to the Unity prefab, and not a finished gameplay implementation.
+The user's workflow explicitly requires visual review before integration.
+
+Open index.html for playback, numbered cells, pause, single-step, speed and
+background controls. All frames are displayed left-to-right then next row.
+Idle 4 frames; Walk 6; Run 6; Attack 6; Hurt 3; Death 6 (31 total).
+Idle/Walk/Run loop; Attack/Hurt/Death stop on the final frame.
+
+Source: existing Assets/Art/Enemies/Placeholders/EnemyPlaceholderSheet.png.
+The original file was not changed or copied. Only Goblin Sword was generated.
+All artwork was generated/edited using the built-in image_gen tool.
+manifest.json contains the source hash, output paths and complete prompt set.
+The phrase 'approved-for-consistency' in an internal prompt refers to a chosen
+draft reference, NOT approval by the user. None of these drafts is user-approved.
+
+Review observations:
+- New anatomical poses, sword windup/cut/recovery, recoil and collapse exist.
+- Walk and Run alternate lead legs after targeted corrections.
+- The single shoulder plate and sword remain on the intended sides.
+- Alpha was preserved. Browser rendering on checker and light backgrounds
+  shows cutout characters; raw RGB inspection can display hidden background
+  colors even where alpha is zero. Some near-zero alpha pixels remain.
+- Sheets have different cell dimensions and apparent body sizes. They are not
+  yet normalized for shared Unity scale or pivots. Idle is visibly smaller.
+- Review resemblance to the original, gait continuity and equipment detail
+  before accepting. Generated frames can still exhibit drawing drift.
+
+Checks actually performed:
+- PNG RGBA mode, valid grid divisions, transparency, distinct cell hashes.
+  Distinct hashes alone do not prove good animation; sheets were also inspected.
+- Headless Edge loaded all six sheets and displayed all 31 cells.
+- Playback advances loop frames, ends one-shot sequences, pauses, selects and
+  steps frames correctly. No browser page errors were reported.
+- Screenshots inspected on checker and light backgrounds.
+- Original reference SHA256 unchanged; no existing code/prefab edits this task.
+Detailed results: verification.json. Review screenshot: preview.png.
+
+Pending after visual acceptance: any requested art corrections; consistent
+production scale/pivots; other required directions; Unity slicing/clips and
+prefab state wiring; actual gameplay and Photon tests; remaining four enemies
+and their special combat mechanics. Existing systems were left in place.
+No commit or push was performed.

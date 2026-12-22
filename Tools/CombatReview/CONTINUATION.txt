@@ -1,0 +1,22 @@
+UNOTH checkpoint — 11 Nov2026, f9606cbe + additional44fb564d
+Implementation and focused verification finished; no commit/push. Read FINAL-REPORT.txt and ChangedFiles-CurrentContinuation.txt before further edits. Preserve all dirty work.
+
+Current settings: Sword1; Bow .10-.25 Sword; .65equipped/.50charging; .90fireInterval/.45recovery; pickup1.5XZ/1.25Y/.7Box; hitstun.10-.22 +.65protection; Cyclops.35resistance and preserveAttack.
+Shared router preserves carried SwordF/LampR with selectedBow. No globalBowlock. Fractional damage uses authoritative accumulation/PUN snapshot. Micro-stun uses existing EnemyAI.Hurt, timed authoredHurt, per-enemy protection; no new art.
+
+FINAL PASSES (logs copied here):
+BowP0: 263
+BowBalance: 173
+BowEdges: 87
+SwordRun: 159
+Features: 56
+BowOrgate: 25
+BowMicro: 80
+No active test process remains. Last sequential run BowEdges/SwordRun/BowP0/BowBalance/Features exited0. BowMicro80 and BowOrgate25 separately passed. Actual Orgate camera captures reviewed. Finalreport documents limits.
+
+Important test lessons: explicit pickup tests disable nextLocalRequestTime to prevent automatic triggers interleaving while waiting grace; keep colliders real. Synchronize Rigidbody move before measuring bounds after teleport in fixtures. Damage blink uses realtime, so BowOrgate visual section captureFramerate=0. Chase test waits natural attack completion when resetting starting distance; no manual AI cancel.
+Old BowRun entry now delegates current balance tests; obsolete sword-exclusion/intdamage assertions removed. LampLifecycle now respects grace and no manualposecancel.
+
+Only manual/connected acceptance remains: physicalcontroller, actual two-clientPhoton/latency/ownership/disconnect/remoteHUD/ice/doors, userplaytest. Do NOT describe local packet/source-id tests as live networking.
+Do NOT rerun ConfigureNaikaBowAssets.py: it is old production setup and can rebuild24clips/resetdefaults. No Naika/enemyart modified this continuation. TuneBowGameplay.py is targetedbalance only.
+Use Tools/RunCombatExpansionChecks.ps1 -Method <X> -TestClass UnityPlayerWeaponsTests -SkipPrepare; Features uses defaultclass. Fullprepare copies sourceassets into Temp/CombatExpansion/Project. Main user Unity untouched. Review fresh request first, do not restart old audits.

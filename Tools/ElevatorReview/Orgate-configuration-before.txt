@@ -1,0 +1,239 @@
+--- !u!114 &27475716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 27475714}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 045df6239c0ea4f439b223c33338d8e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  elevatorId: WestPit01
+  platformBody: {fileID: 27475717}
+  topPoint: {fileID: 272060263}
+  bottomPoint: {fileID: 39786329}
+  lever: {fileID: 0}
+  startAutomatically: 1
+  descentSeconds: 3.5
+  ascentSeconds: 3.5
+  lowerPauseSeconds: 2.5
+  upperPauseSeconds: 2.5
+  leverAnimationSeconds: 0.8
+
+--- !u!114 &339798901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 339798899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 045df6239c0ea4f439b223c33338d8e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  elevatorId: WestPit01
+  platformBody: {fileID: 339798902}
+  topPoint: {fileID: 2045897274}
+  bottomPoint: {fileID: 396343045}
+  lever: {fileID: 1641766972}
+  startAutomatically: 0
+  descentSeconds: 3.5
+  ascentSeconds: 3.5
+  lowerPauseSeconds: 2.5
+  upperPauseSeconds: 2.5
+  leverAnimationSeconds: 0.8
+
+--- !u!114 &603492459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 603492457}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 045df6239c0ea4f439b223c33338d8e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  elevatorId: WestPit01
+  platformBody: {fileID: 603492460}
+  topPoint: {fileID: 272060263}
+  bottomPoint: {fileID: 39786329}
+  lever: {fileID: 0}
+  startAutomatically: 1
+  descentSeconds: 3.5
+  ascentSeconds: 3.5
+  lowerPauseSeconds: 2.5
+  upperPauseSeconds: 2.5
+  leverAnimationSeconds: 0.8
+
+--- !u!114 &749713791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 749713789}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 045df6239c0ea4f439b223c33338d8e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  elevatorId: WestPit01
+  platformBody: {fileID: 749713792}
+  topPoint: {fileID: 272060263}
+  bottomPoint: {fileID: 39786329}
+  lever: {fileID: 0}
+  startAutomatically: 1
+  descentSeconds: 3.5
+  ascentSeconds: 3.5
+  lowerPauseSeconds: 2.5
+  upperPauseSeconds: 2.5
+  leverAnimationSeconds: 0.8
+
+--- !u!114 &955140157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 955140155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 045df6239c0ea4f439b223c33338d8e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  elevatorId: WestPit01
+  platformBody: {fileID: 955140158}
+  topPoint: {fileID: 57460735}
+  bottomPoint: {fileID: 2130137294}
+  lever: {fileID: 0}
+  startAutomatically: 1
+  descentSeconds: 3.5
+  ascentSeconds: 3.5
+  lowerPauseSeconds: 2.5
+  upperPauseSeconds: 2.5
+  leverAnimationSeconds: 0.8
+
+--- !u!114 &1010463774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1010463772}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 045df6239c0ea4f439b223c33338d8e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  elevatorId: WestPit01
+  platformBody: {fileID: 1010463775}
+  topPoint: {fileID: 272060263}
+  bottomPoint: {fileID: 39786329}
+  lever: {fileID: 0}
+  startAutomatically: 1
+  descentSeconds: 3.5
+  ascentSeconds: 3.5
+  lowerPauseSeconds: 2.5
+  upperPauseSeconds: 2.5
+  leverAnimationSeconds: 0.8
+
+--- !u!114 &1074592980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1074592978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 045df6239c0ea4f439b223c33338d8e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  elevatorId: WestPit01
+  platformBody: {fileID: 1074592981}
+  topPoint: {fileID: 330429069}
+  bottomPoint: {fileID: 1032647357}
+  lever: {fileID: 0}
+  startAutomatically: 1
+  descentSeconds: 3.5
+  ascentSeconds: 3.5
+  lowerPauseSeconds: 2.5
+  upperPauseSeconds: 2.5
+  leverAnimationSeconds: 0.8
+
+--- !u!114 &1145873083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1145873078}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 045df6239c0ea4f439b223c33338d8e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  elevatorId: WestPit01
+  platformBody: {fileID: 1145873084}
+  topPoint: {fileID: 1967922412}
+  bottomPoint: {fileID: 1314994123}
+  lever: {fileID: 0}
+  startAutomatically: 1
+  descentSeconds: 3.5
+  ascentSeconds: 3.5
+  lowerPauseSeconds: 2.5
+  upperPauseSeconds: 2.5
+  leverAnimationSeconds: 0.8
+
+--- !u!114 &1743876237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1743876235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 045df6239c0ea4f439b223c33338d8e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  elevatorId: WestPit01
+  platformBody: {fileID: 1743876238}
+  topPoint: {fileID: 272060263}
+  bottomPoint: {fileID: 39786329}
+  lever: {fileID: 0}
+  startAutomatically: 1
+  descentSeconds: 3.5
+  ascentSeconds: 3.5
+  lowerPauseSeconds: 2.5
+  upperPauseSeconds: 2.5
+  leverAnimationSeconds: 0.8
+
+--- !u!114 &1823591863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1823591861}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 045df6239c0ea4f439b223c33338d8e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  elevatorId: WestPit01
+  platformBody: {fileID: 1823591864}
+  topPoint: {fileID: 470102544}
+  bottomPoint: {fileID: 302695404}
+  lever: {fileID: 0}
+  startAutomatically: 1
+  descentSeconds: 2
+  ascentSeconds: 2
+  lowerPauseSeconds: 1
+  upperPauseSeconds: 1
+  leverAnimationSeconds: 0.8

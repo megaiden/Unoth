@@ -1,0 +1,90 @@
+UNOTH - regression continuation checkpoint - 2026-10-26
+
+STATUS
+Code/assets are integrated; full playable acceptance remains OPEN.
+This checkpoint supersedes the glove, movement and animation status in
+GameplayPolishVerification.txt. No commit/push. Orgate was not edited in this
+continuation, and the existing dirty working tree was preserved.
+
+ALREADY PRESENT BEFORE THIS RESUME
+A/B. Original Glove source/icon, Resources pickup, pickup-backed inventory,
+     pickup/drop/repick, chest reward mapping and GloveChest prefab variant.
+C/D. Active (not merely owned) Glove gating, Master request checks, coupled
+     push/pull, physical-pose contact queries and initial-overlap handling.
+E/F/G. Contextual Lamp/Glove prompts, common keycap height/baseline, bindings.
+H/I. Four-facing visual-only procedural somersault; grip/effort/reverse steps
+     using existing Naika artwork. These are not newly drawn animation frames.
+J. Existing prefab/scene wiring and test runner. Naika had five missing refs.
+
+CHANGES IN THIS CONTINUATION
+Assets/Scenes/Multiplayer/Resources/Characters/Resources/Naika.prefab
+  Assigned the existing Glove icon and four directional grip clips. Removed
+  trailing whitespace in the presentation component; no art regenerated.
+Tools/UnityPolishIntegrationTests.cs
+  Corrected isolated fixture setup: runtime Naika rotation constraints; fresh
+  cube initialized at authored Orgate Y rather than a stale frozen-Y anchor;
+  gravity/settling before locomotion on raised tile edges. Added diagnostics.
+  The west raised corner is an expected obstruction, not free travel.
+Tools/GameplayRegressionVerification.txt
+  This checkpoint. Paths above are relative to
+  C:\Users\Mishael\Documents\GitHub\InterdimensionalDungeon\Unoth\
+
+ACTUAL VERIFICATION
+11/11 static checks passed, including Glove assets, GUID references, all 20
+presentation clips, unique serialized IDs and unchanged current Orgate snapshot.
+Full gameplay C# assembly compiled successfully with three existing warnings:
+two camera-member hiding warnings and one unused DropdownPropertyDrawer variable.
+12/12 Unity physics-probe checks passed (walls, overlaps, triggers, sweeps).
+95/95 Unity integration assertions passed after fixture corrections.
+Initial integration attempts failed; no production collision rules were relaxed
+to make tests pass. Only the failed integration suite was repeated thereafter.
+Final git diff --check passed (line-ending notices only).
+
+Integration coverage: actual imported Glove prefab/icon and chest reward path;
+offline pickup/drop/repick; selection/status/disconnect grip release; Naika's
+real tilted capsule push/pull in four directions on flat ground; coupled XZ
+movement; contextual prompts; keycap sizes/layout/binding changes; four-facing
+presentation transitions and physics-root preservation; pressure-plate hold and
+latched-door logic; 20 original nearby Orgate floor MeshColliders.
+Orgate geometry: four initial pushes pass, three reverse pulls pass, west reverse
+pull correctly stops at the raised floor_A (4)/(17) corner (escape normal around
+(.77,.61,-.18), real penetration increasing westward). Scene terrain unchanged.
+
+Evidence (temporary files, Unity may clear Temp):
+Temp/GameplayPolish/ProbeTests.log: UNOTH_PROBE_TESTS_PASS 12
+Temp/GameplayPolish/IntegrationTests.log: UNOTH_INTEGRATION_TESTS_PASS 95
+Runner: Tools/RunGameplayPolishChecks.ps1
+Python used: C:\Users\Mishael\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe
+
+LIMITATIONS / STILL PENDING
+These are isolated editor physics tests, not a complete Orgate Play Mode run.
+Pressure overlap was measured but callbacks were invoked explicitly in the test;
+native trigger dispatch remains unverified. Real two-client Photon transport,
+ownership contention/late join/disconnect, full-inventory chest behavior, timed
+repick lockout, physical controller input and visual/audio quality remain open.
+The GloveChest variant references were checked statically; its full rendered
+prefab has not been Play Mode tested. No chest reward in Orgate was overwritten.
+Somersault/gripping are procedural reuse of existing art: visual acceptance with
+and without Sword is pending. Do not describe all requested features as finished.
+
+MANUAL ORGATE ACCEPTANCE (DEFAULT KEYBOARD BINDINGS)
+1. For testing, set one existing ChestInteractable Reward Type to Glove in a
+   temporary scene copy, or add the provided GloveChest prefab. Keep production
+   chest rewards unless this is the intended permanent placement.
+2. Play, open chest with E, collect/select Glove. Confirm its icon. With Glove
+   active, walk into the cube to push; face it, hold E and move backward to pull.
+   Repeat four sides on clear floor. Release E; confirm normal movement resumes.
+3. Check walls/edges and pressure plates. At the raised west corner, both bodies
+   should stop; they must not tunnel or separate. Verify actual plate callbacks
+   open the linked door and preserve its existing latching behavior.
+4. Select another item while holding the cube: release immediately, hide Glove E,
+   prevent pushing/pulling even though Glove is still owned. Select Glove again.
+5. Q drops the selected Glove; wait at least one second and collect it again.
+   Also test full inventory and death/stun release.
+6. Select Lamp near an unlit usable torch: E appears; move away/light it: E hides.
+   Inspect letter/spacebar/controller prompts at 3 and 5 inventory slots.
+7. With Feather, Space jumps in all four directions, with and without Sword.
+   Inspect full midair tumble, landing, weapon attachment and static blocked grip.
+8. Repeat with two Photon clients: simultaneous cube requests, release/drop,
+   disconnect/master switch and late join. Check synchronized cube/player poses,
+   inventory ownership and plates. Actual network acceptance is still required.

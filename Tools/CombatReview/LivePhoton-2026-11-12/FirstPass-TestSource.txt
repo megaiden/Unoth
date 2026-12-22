@@ -1,0 +1,106 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEngine;
+using Photon.Pun;
+using Photon.Realtime;
+using Behaviors;
+using Unoth.DemoGameplay.Core;
+using Unoth.DemoGameplay.Player;
+using Unoth.DemoGameplay.Combat;
+using Unoth.DemoGameplay.Tools;
+using Unoth.DemoGameplay.Enemies;
+using Unoth.DemoGameplay.Dungeon;
+
+// Two independent editors, real PUN transport and actual copied game prefabs.
+[InitializeOnLoad]
+public static class UnityCombatPhotonTests
+{
+    [Serializable] public class Config { public string appId, room; }
+    const BindingFlags F=BindingFlags.NonPublic|BindingFlags.Instance;
+    static IEnumerator routine; static double deadline,resume; static int passed;
+    static void Set(object o,string n,object v)=>o.GetType().GetField(n,F).SetValue(o,v);
+    static void Check(bool ok,string text){if(!ok)throw new Exception(text);passed++;Debug.Log("PHOTON_PASS "+text);}
+    static UnityCombatPhotonTests(){EditorApplication.update+=Tick;}
+    public static void Run()
+    {
+        var flags=BindingFlags.NonPublic|BindingFlags.Static;
+        typeof(UnityCombatExpansionTests).GetMethod("Remap",flags).Invoke(null,null);
+        typeof(UnityCombatExpansionTests).GetMethod("Scene",flags).Invoke(null,null);
+        var lamp=UnityEngine.Object.FindObjectsOfType<ToolPickup>().First(p=>p.ToolType==ToolType.Lamp);
+        PrefabUtility.SaveAsPrefabAsset(lamp.gameObject,"Assets/Resources/NetworkTestLamp.prefab");
+        UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene);
+        var floor=GameObject.CreatePrimitive(PrimitiveType.Cube);floor.name="NetworkTestFloor";floor.transform.position=new Vector3(0,-.5f,0);floor.transform.localScale=new Vector3(100,1,100);
+        UnityEditor.SceneManagement.EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene(),"Assets/NetworkTest.unity");
+        SessionState.SetBool("CombatPhoton",true);EditorApplication.EnterPlaymode();
+    }
+    static void Tick()
+    {
+        if(!SessionState.GetBool("CombatPhoton",false)||!EditorApplication.isPlaying)return;
+        try{
+            if(routine==null){deadline=EditorApplication.timeSinceStartup+150;routine=Checks();}
+            if(EditorApplication.timeSinceStartup>deadline)throw new Exception("Network acceptance timed out: "+PhotonNetwork.NetworkClientState);
+            if(Time.timeAsDouble<resume)return;
+            foreach(var ai in UnityEngine.Object.FindObjectsOfType<EnemyAIController>())ai.enabled=false;
+            if(routine.MoveNext()){resume=Time.timeAsDouble+(routine.Current is float s?s:0);return;}
+            Debug.Log("PHOTON_TWO_CLIENT_PASS "+passed+" local role="+(PhotonNetwork.IsMasterClient?"master":"peer"));Finish(0);
+        }catch(Exception e){Debug.LogError("PHOTON_TEST_FAILED "+e.Message);Finish(1);}
+    }
+    static void Finish(int code){SessionState.SetBool("CombatPhoton",false);PhotonNetwork.Disconnect();EditorApplication.Exit(code);}
+    static bool Stage(string key)=>PhotonNetwork.CurrentRoom.CustomProperties.ContainsKey(key);
+    static void Mark(string key)=>PhotonNetwork.CurrentRoom.SetCustomProperties(new ExitGames.Client.Photon.Hashtable{{key,true}});
+    static IEnumerator Checks()
+    {
+        Application.runInBackground=true;Time.captureFramerate=0;
+        var config=JsonUtility.FromJson<Config>(File.ReadAllText("PhotonTestConfig.json"));
+        PhotonNetwork.PhotonServerSettings.AppSettings.AppIdRealtime=config.appId;
+        PhotonNetwork.PhotonServerSettings.AppSettings.FixedRegion="us";
+        PhotonNetwork.GameVersion="unoth-combat-acceptance-20261112";
+        PhotonNetwork.ConnectUsingSettings();
+        double connectDeadline=EditorApplication.timeSinceStartup+55;
+        while(!PhotonNetwork.IsConnectedAndReady){if(EditorApplication.timeSinceStartup>connectDeadline)throw new Exception("BLOCKED: connection to Photon did not become ready; state="+PhotonNetwork.NetworkClientState);yield return .1f;}
+        PhotonNetwork.JoinOrCreateRoom(config.room,new RoomOptions{MaxPlayers=2,IsVisible=false,EmptyRoomTtl=0},TypedLobby.Default);
+        while(!PhotonNetwork.InRoom)yield return .1f;
+        while(PhotonNetwork.CurrentRoom.PlayerCount!=2)yield return .1f;
+        Check(PhotonNetwork.PlayerList.Length==2,"Two distinct clients joined private test room");
+        bool master=PhotonNetwork.IsMasterClient;
+        var local=PhotonNetwork.Instantiate("Naika",master?Vector3.right*10:Vector3.zero,Quaternion.Euler(60,0,0));
+        local.GetComponent<PlayerActionsBehaviour>().enabled=false;local.GetComponent<PlayerToolHolder>().enabled=false;local.GetComponent<PlayerInteractor>().enabled=false;
+        var localBow=local.GetComponent<PlayerBowCombat>();Set(localBow,"input",null);Set(localBow,"focused",true);
+        while(UnityEngine.Object.FindObjectsOfType<PlayerBowCombat>().Length<2)yield return .1f;
+        var owner=UnityEngine.Object.FindObjectsOfType<PlayerBowCombat>().Single(b=>b.photonView.OwnerActorNr!=PhotonNetwork.MasterClient.ActorNumber);
+        var holder=owner.GetComponent<PlayerToolHolder>();
+        if(master){
+            var enemy=PhotonNetwork.InstantiateRoomObject("Prefabs/Enemies/Goblin_Sword",new Vector3(0,0,-4),Quaternion.identity).GetComponent<NetworkHealth>();
+            var item=PhotonNetwork.InstantiateRoomObject("Prefabs/DynamicItems/BowPickup",Vector3.right*.7f+Vector3.up*.55f,Quaternion.identity).GetComponent<ToolPickup>();
+            yield return .2f;Check(holder.FindSlotContainingPickup(item.PickupId)>=0 || item.MasterTryAssignToHolder(holder),"Master assigns actual Bow to remote owner");yield return .3f;
+            var lamp=PhotonNetwork.InstantiateRoomObject("NetworkTestLamp",Vector3.right*.7f+Vector3.up*.55f,Quaternion.identity).GetComponent<ToolPickup>();yield return .2f;
+            Check(holder.FindSlotContainingPickup(lamp.PickupId)>=0 || lamp.MasterTryAssignToHolder(holder),"Master assigns actual Lamp after Bow");Mark("equipped");
+            while(!Stage("drawing"))yield return .05f;yield return .3f;
+            Check(owner.IsCharging&&Vector3.Dot(owner.Aim,Vector3.back)>.99f,"Remote charging and precise aim arrive through PUN stream");
+            while(!Stage("released"))yield return .05f;yield return 1f;
+            Check(enemy.EffectiveHealth<enemy.MaxHealth,"Remote owner release causes authoritative physical arrow damage");
+            owner.GetComponent<PlayerStatusController>().MasterApply(PlayerStatusType.Frozen,2.8f);Mark("ice");
+            var door=PhotonNetwork.InstantiateRoomObject("Prefabs/DynamicItems/ChargeBreakableDoor",Vector3.right*6,Quaternion.identity).GetComponent<ChargeBreakableDoor>();yield return .2f;
+            var collider=door.GetComponent<Collider>();Check(door.MasterChargeImpact(collider,100),"Master charge breaks actual door");Mark("door");
+            while(!Stage("peerVerified"))yield return .1f;
+            Check(PhotonNetwork.CurrentRoom.PlayerCount==2,"Both clients remained connected through damage ice and door replication");Mark("complete");yield return 1f;
+        }else{
+            while(!Stage("equipped")||!holder.HasToolType(ToolType.Bow)||!holder.HasToolType(ToolType.Lamp))yield return .05f;
+            Check(holder.SelectedTool==ToolType.Lamp,"Remote inventory preserves actual Bow then Lamp pickup order");
+            owner.ProcessBowButton(false);owner.ProcessBowButton(true);owner.SetAim(Vector3.back);
+            Check(owner.IsCharging&&owner.MovementMultiplier==.5f,"Owner draws carried Bow while Lamp remains selected");Mark("drawing");yield return 1.6f;
+            owner.ProcessBowButton(false);Check(owner.MovementMultiplier==1,"Owner immediately regains full movement on release");Mark("released");
+            while(!Stage("ice"))yield return .05f;yield return .2f;
+            Check(owner.GetComponent<PlayerStatusController>().IsFrozen&&owner.GetComponent<PlayerStatusController>().MovementMultiplier==.45f,"Remote player receives authoritative ice and45 percent movement");
+            while(!Stage("door"))yield return .05f;yield return .4f;
+            var door=UnityEngine.Object.FindObjectOfType<ChargeBreakableDoor>();Check(door!=null&&door.GetComponent<BreakableWall>().IsDestroyed&&!door.GetComponent<Collider>().enabled,"Peer receives broken door and passable collision");
+            var enemy=UnityEngine.Object.FindObjectOfType<EnemyAIController>().GetComponent<NetworkHealth>();Check(enemy.EffectiveHealth<enemy.MaxHealth,"Peer receives fractional health damage snapshot");
+            yield return 2.8f;Check(!owner.GetComponent<PlayerStatusController>().IsFrozen,"Ice expires on remote owner without stale movement penalty");
+            Mark("peerVerified");while(!Stage("complete"))yield return .1f;
+        }
+    }
+}

@@ -1,0 +1,77 @@
+UNOTH - Enemy movement/presentation and player death checkpoint implementation
+Project: Unity 2021.2.0f1 / Photon PUN
+Source archive: Unoth(20261101-202527).zip
+
+SCOPE IMPLEMENTED IN THIS WORKING COPY
+
+1. Player death inventory drop
+- Added PlayerToolHolder.MasterDropOneRandomAt.
+- It chooses one occupied, registered, currently-taken pickup slot on the authoritative MasterClient.
+- Backpack and DungeonKey are excluded to avoid reducing capacity or discarding progression keys.
+- Exactly one selected ToolPickup is returned to the world through the existing MasterForceDrop flow.
+- Other inventory slots are preserved.
+- A short owner repick lock is applied by the existing ToolPickup drop mechanism.
+- Drop placement uses the player's death position plus a forward offset and attempts to settle at nearby ground height.
+- The old MasterDropAllAt method remains for compatibility with unrelated callers; PlayerDeathRespawn no longer calls it.
+
+2. Death / respawn lifecycle
+- Reworked PlayerDeathRespawn to commit one death transaction only once.
+- Default death delay remains 2.5 seconds.
+- Only MasterClient drops the item and runs authoritative respawn.
+- Player is movement-locked while dead.
+- Added a visual-only fall/tilt, slight scale change and fade on the ActionVisual child where present. Physics root/collider are not animated.
+- Added checkpoint state (ID, position, rotation), defaulting to the actual spawn transform.
+- Added RequestCheckpoint(id, position, rotation) API for a future Bonfire/checkpoint trigger.
+- In Photon rooms, checkpoint writes are requested by the owning client, validated by MasterClient for ownership and proximity, then buffered to observers.
+- Respawn teleports the existing owner player object to the last registered checkpoint, restores full health using existing PlayerHealth API, clears statuses and restores visual/movement state.
+- Dropped item owner repick delay is configurable (default 3.5 seconds); other players are not blocked.
+
+3. Enemy movement / grounding
+- EnemyAIController already used Rigidbody movement, planar collision sweeps and a fixed spawn-height plane. This implementation preserves that single movement authority; no NavMeshAgent was added.
+- Added a configurable max chase distance from the enemy's spawn/home point to prevent endless cross-dungeon pursuit.
+- Added lightweight steering alternatives around directly blocking geometry, still validated by PlanarCollisionProbe.
+- Added optional ground support validation using Default and Ground layers. It activates only when a valid floor surface is found beneath the authored spawn point, then prevents patrol movement across unsupported edges at that same elevation.
+- Elevated flat platforms work when the enemy is spawned at the platform's actual floor height. This does not provide stair/ramp traversal or full graph pathfinding.
+
+4. Enemy procedural action presentation
+- Added EnemyProceduralAnimator and its .meta file.
+- EnemyAIController attaches it at runtime to non-spider enemies that have a SpriteRenderer (Goblin Sword, Bow, Staff, Cyclops and Spikes Demon).
+- It presents velocity-driven bob/lean for patrol/chase, distinct attack/action poses, hurt reaction and a death collapse pose.
+- Goblin ranged attacks, Staff healing, Cyclops windup and Spikes Demon charge/vulnerable actions trigger the procedural action pose through an authority-checked RPC so remote clients receive the same short action cue.
+- The uploaded project contains single-pose Goblin placeholder images, not directional walking/attack sprite sheets. Therefore this is procedural visual feedback, NOT a newly authored frame-by-frame walk cycle. Dedicated animation frames are still needed for true sprite animation.
+- SpiderSpriteAnimator and existing spider archetypes/abilities are preserved.
+
+5. Existing damage / hit feedback audit
+- PlayerHealth already applies authoritative damage, cooldown/invulnerability, updates PlayerHealthUI, and emits DamageReceived.
+- PlayerDamageFeedback already subscribes to accepted damage, blinks the character renderers, and plays the existing player impact sound on the owning client.
+- EnemyAIController already applies melee damage once at the attack impact time and preserves Red/Black poison buildup.
+- EnemyProjectile already applies ranged damage/status on authoritative collision.
+- No duplicate health or heart UI system was added.
+
+FILES MODIFIED
+- Assets/Scripts/DemoGameplay/Player/PlayerToolHolder.cs
+- Assets/Scripts/DemoGameplay/Player/PlayerDeathRespawn.cs
+- Assets/Scripts/DemoGameplay/Enemies/EnemyAIController.cs
+- Assets/Scripts/DemoGameplay/Enemies/EnemyRangedAttack.cs
+- Assets/Scripts/DemoGameplay/Enemies/GoblinStaffHealer.cs
+- Assets/Scripts/DemoGameplay/Enemies/CyclopsSmash.cs
+- Assets/Scripts/DemoGameplay/Enemies/SpikesDemonCharge.cs
+- Assets/Scripts/DemoGameplay/Enemies/EnemyProceduralAnimator.cs (new)
+- Assets/Scripts/DemoGameplay/Enemies/EnemyProceduralAnimator.cs.meta (new)
+- Tools/EnemyDeathImplementationReport.txt (new)
+
+NOT CLAIMED / REMAINING WORK
+- Unity Editor and Unity C# compiler were not available in this execution environment. No Unity compilation was run.
+- No live Orgate Play Mode test was run.
+- No two-client Photon test, MasterClient migration test or late-join test was run.
+- Full NavMesh/room graph navigation was NOT introduced. Current custom movement prevents direct collider penetration, performs bounded local steering and optional same-height floor-support checks. Enemies do not yet route around arbitrary complex multi-room mazes or traverse ramps/stairs between elevations.
+- Goblin placeholders are single sprites. Procedural movement/action poses are provided, but true multi-frame, four-direction walk/attack/hurt/death sprite animations still require authored sprite sheets/animation frames.
+- The Archer root remains constrained to its spawn floor plane. It should be spawned at the actual elevated platform height. Dynamic vertical traversal between different floors is not implemented.
+- The new checkpoint API is ready for future Bonfires, but no Bonfire prefab/trigger was added. Until a checkpoint is registered, respawn uses the player's initial Photon spawn position.
+- Player death visual is a procedural visual-only fall/fade, not a hand-authored death sprite animation.
+
+STATIC VALIDATION PERFORMED
+- Changed C# files passed basic balanced-brace and balanced-parenthesis checks.
+- New script GUID checked against project .meta files: no duplicate GUID found (3,221 unique GUID-bearing meta files).
+- Existing Unity .meta files and GUIDs were preserved.
+- No commit or push was made.

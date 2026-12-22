@@ -1,0 +1,188 @@
+{
+  "prefabModifiedThisTask": false,
+  "status": "ART_REVIEW_ONLY_NOT_APPROVED",
+  "browser": {
+    "passed": true,
+    "initial": [
+      {
+        "state": "Idle",
+        "loaded": true,
+        "frame": 1,
+        "count": 4,
+        "playing": true
+      },
+      {
+        "state": "Walk",
+        "loaded": true,
+        "frame": 1,
+        "count": 6,
+        "playing": true
+      },
+      {
+        "state": "Run",
+        "loaded": true,
+        "frame": 2,
+        "count": 6,
+        "playing": true
+      },
+      {
+        "state": "Attack",
+        "loaded": true,
+        "frame": 2,
+        "count": 6,
+        "playing": true
+      },
+      {
+        "state": "Hurt",
+        "loaded": true,
+        "frame": 2,
+        "count": 3,
+        "playing": true
+      },
+      {
+        "state": "Death",
+        "loaded": true,
+        "frame": 1,
+        "count": 6,
+        "playing": true
+      }
+    ],
+    "played": [
+      {
+        "state": "Idle",
+        "loaded": true,
+        "frame": 2,
+        "count": 4,
+        "playing": true
+      },
+      {
+        "state": "Walk",
+        "loaded": true,
+        "frame": 4,
+        "count": 6,
+        "playing": true
+      },
+      {
+        "state": "Run",
+        "loaded": true,
+        "frame": 2,
+        "count": 6,
+        "playing": true
+      },
+      {
+        "state": "Attack",
+        "loaded": true,
+        "frame": 5,
+        "count": 6,
+        "playing": false
+      },
+      {
+        "state": "Hurt",
+        "loaded": true,
+        "frame": 2,
+        "count": 3,
+        "playing": false
+      },
+      {
+        "state": "Death",
+        "loaded": true,
+        "frame": 5,
+        "count": 6,
+        "playing": false
+      }
+    ],
+    "checks": [
+      "six sheets loaded",
+      "31 cells shown",
+      "loop frames advance",
+      "one-shot animations stop",
+      "pause",
+      "frame selection",
+      "step",
+      "light/checker backgrounds"
+    ],
+    "pageErrors": []
+  },
+  "unityGameplayTested": false,
+  "photonTwoClientTested": false,
+  "pixels": [
+    {
+      "state": "Idle",
+      "size": [
+        1254,
+        1254
+      ],
+      "cell": [
+        627,
+        627
+      ],
+      "distinctCells": 4,
+      "alphaZeroFraction": 0.7679
+    },
+    {
+      "state": "Walk",
+      "size": [
+        1536,
+        1024
+      ],
+      "cell": [
+        512,
+        512
+      ],
+      "distinctCells": 6,
+      "alphaZeroFraction": 0.5394
+    },
+    {
+      "state": "Run",
+      "size": [
+        1536,
+        1024
+      ],
+      "cell": [
+        512,
+        512
+      ],
+      "distinctCells": 6,
+      "alphaZeroFraction": 0.6824
+    },
+    {
+      "state": "Attack",
+      "size": [
+        1536,
+        1024
+      ],
+      "cell": [
+        512,
+        512
+      ],
+      "distinctCells": 6,
+      "alphaZeroFraction": 0.7065
+    },
+    {
+      "state": "Hurt",
+      "size": [
+        2172,
+        724
+      ],
+      "cell": [
+        724,
+        724
+      ],
+      "distinctCells": 3,
+      "alphaZeroFraction": 0.7184
+    },
+    {
+      "state": "Death",
+      "size": [
+        1536,
+        1024
+      ],
+      "cell": [
+        512,
+        512
+      ],
+      "distinctCells": 6,
+      "alphaZeroFraction": 0.7382
+    }
+  ]
+}

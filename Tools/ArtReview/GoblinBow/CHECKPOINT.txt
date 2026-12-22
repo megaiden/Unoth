@@ -1,0 +1,7 @@
+GOBLIN BOW — INTEGRATED AND PLAY MODE VERIFIED (2026-11-04)
+5 generated sheets reused, no regeneration: Idle3/Walk6/Attack6/Hurt3/Death5 per direction; total69 sprites,15 clips. DOWN/UP/LEFT authored, RIGHT SpriteRenderer.flipX, RUN Walk1.5x.
+Existing Goblin_Bow prefab GUID preserved; real Animator/EnemySpriteAnimator assigned; procedural removed. Real visual grounded at .02. Arrow art preserved.
+Compilation passed (4 pre-existing warnings). 64 asset assertions and45 actual isolated Play Mode assertions passed. Test source Tools/UnityGoblinBowTests.cs; runner Tools/RunGoblinBowChecks.ps1. AssetChecks.txt, PlayChecks.txt, UnityEvidence/* are saved results.
+Verified patrol four directions, idle, chase, aim, release frame5 at.38s, one arrow, authored socket/direction, scale/sorting/orientation, hurt cancels windup, death frame hold, thinwall at100units/sec, one hit across two colliders. Local6-field Photon stream roundtrip only; NOT real two-client transport.
+Remaining manual: Orgate gameplay camera review; two-client Photon firing/hurt/death, latejoin/master migration.
+Next: GoblinStaff art+timed heal; Cyclops art+slam1.4s; SpikesDemon art+charge/contact-only vulnerability. Sword untouched. No commit/push.

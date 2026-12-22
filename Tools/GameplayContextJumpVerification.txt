@@ -1,0 +1,142 @@
+UNOTH - Contextual prompts, immediate item switching, jump contacts - 2026-10-30
+
+Continuation scope
+The interrupted diagnostic execution had saved only additions to the existing
+UnityPolishIntegrationTests.cs harness, plus temporary output. Production fixes
+below were applied during continuation. No assets regenerated, no commit/push.
+Existing dirty Orgate, Backpack, Photon settings, spider/audio and other changes
+were preserved. PushableObject itself was NOT changed by this correction.
+
+Immediate Lamp / Glove switching
+Reproduced cause: PlayerActionPresentation's Lamp pose retained BlocksNewActions
+after selected-item changes. Inventory changed immediately but input eligibility
+still saw the old Lamp gesture, blocking Glove acquisition until it ended.
+Previous tests explicitly advanced its timer/cancelled presentation before trying
+the Glove, concealing this transition defect.
+PlayerToolHolder now notifies presentation on selection/equipment changes; only
+an obsolete Lamp gesture is cancelled. Jump/landing physics are not cancelled.
+The updated integration test switches immediately after ignition, with no explicit
+Cancel, no timer advance and no item drop, then grips and moves the cube.
+Reverse switching while gripping also releases and permits Lamp activation.
+No independent possession-only permanent lock was reproduced; do not claim this
+single diagnosed transition proves every live Orgate/Photon case is eliminated.
+
+Final default bindings (existing Input Manager conventions)
+Action       Keyboard     Xbox         PlayStation
+Sword        F / mouse1   X            Square
+Jump         Space        A            Cross
+Glove hold   E            B            Circle
+Lamp         R            Y            Triangle
+Radar        T            View         Share
+Consumable   G            RS           R3
+Drop         Q            LS           L3
+Slot cycle   wheel/1..5    LB/RB        L1/R1
+Mouse1 above means the left mouse button (Unity button index 0).
+Radar moved off Lamp's keyboard AND gamepad binding. The old selected-Lamp Radar
+suppression was removed. Bindings and displayed controller labels share the router.
+Old enum/action metadata already distinguished Lamp and Glove and was retained.
+
+Prompt architecture
+- Retained PlayerToolUI and its five reusable inventory keycaps, compact spacebar
+  graphic and shared pixel-height sizing. Wider labels get width, not extra height.
+- Added ONE reusable WorldActionPrompt under the same existing Canvas/overlay.
+  No per-object Canvas or prompt component is installed on chests/cubes/torches.
+- PlayerInteractor.Resolve is shared by inventory contextual eligibility, world
+  target presentation and dispatch. PlayerActionsBehaviour exposes the same
+  eligible/current GripTarget used by acquisition, not a second proximity system.
+- Closed eligible chest: E; open/out of range/unavailable: hidden. Existing chest
+  execution/reward path is unchanged and tested for exactly one execution.
+- Selected Glove + valid cube: E; inactive Glove/incapacitation/invalid control:
+  hidden. E remains held, release immediate, never an automatic push or toggle.
+- Selected Lamp + eligible unlit torch: R; lit/inactive/unavailable: hidden.
+- Priority for the single world indicator: valid Glove cube, selected Lamp torch,
+  then generic eligible interaction. Valid cube reserves E; otherwise a chest may
+  still be opened with E while Glove is selected.
+- Small in-range target hysteresis reduces nearest-object label flicker; invalid
+  or out-of-range targets are never retained. World projection uses owner camera,
+  target collider bounds, and the existing screen-space Canvas conversion.
+- Automatic KeyDoor is excluded by its existing CanInteract/manual-mode rules;
+  no door/puzzle code was changed. Passive inventory items have no fake binding.
+
+Jump diagnosis and correction
+Measured actual Rigidbody.position each 0.02-second simulation step using Naika's
+rotated, nonuniformly scaled capsule dimensions and configured 1.6-unit jump height.
+These are isolated physics scenarios, not a live Orgate playthrough.
+
+Scenario                    Before peak / apex time      After peak / apex time
+Open                        1.544458 / 0.56 s            1.544458 / 0.56 s
+Into cube side              0.154872 / 0.16 s            1.544458 / 0.56 s
+Parallel beside cube        1.544458 / 0.56 s            1.544458 / 0.56 s
+Between two cubes           0.154872 / 0.16 s            1.544458 / 0.56 s
+Into wall side              0.154872 / 0.16 s            1.544458 / 0.56 s
+Glove selected, not gripping not measured separately      1.544458 / 0.56 s
+Jump directly from grip     previously rejected          1.544458 / 0.56 s
+Immediately after release   not measured separately      1.544458 / 0.56 s
+Actual overhead ceiling     side friction masked ceiling 0.589939 / 0.12 s
+
+Cause: tangential contact friction against lateral obstacles removed vertical
+velocity; this was physical shortening, not sprite offset. An initial diagnostic
+with only contact friction removed restored the normal arc while a real ceiling
+still reduced it. Jump impulse, distance and gravity were not increased/changed.
+During jump only, PlayerJumpAbility uses existing Slippery3D material (zero static
+and dynamic friction, Minimum combine). It restores original material on landing,
+interruption/disable. Prefab reference explicitly assigned. A runtime fallback
+supports dynamically constructed actors; it is destroyed with the component.
+Colliders and all normal collision response remain enabled; no IgnoreCollision
+or global collision disabling is used. Side penetration checks passed.
+Jump may now cancel a held grip BEFORE launch velocity is assigned, avoiding the
+grip release clearing new planar jump velocity. Ground detection uses physical
+bounds and excludes only the player's hierarchy, not a shared scene-container root.
+The upright visual pose is unchanged. All tested after-fix trajectories exited
+their jump lock and restored original contact material.
+
+Files modified for this correction
+Assets/Scripts/Behaviors/PlayerActionsBehaviour.cs
+Assets/Scripts/DemoGameplay/Player/GameplayInputRouter.cs
+Assets/Scripts/DemoGameplay/Player/PlayerInteractor.cs
+Assets/Scripts/DemoGameplay/Player/PlayerToolUI.cs
+Assets/Scripts/DemoGameplay/Player/PlayerJumpAbility.cs
+Assets/Scripts/DemoGameplay/Player/PlayerRadarAbility.cs
+Assets/Scripts/DemoGameplay/Player/PlayerToolHolder.cs
+Assets/Scripts/DemoGameplay/Player/PlayerActionPresentation.cs
+Assets/Scenes/Multiplayer/Resources/Characters/Resources/Naika.prefab
+Tools/UnityPolishIntegrationTests.cs
+Tools/ValidateGameplayPolish.py
+Tools/GameplayContextJumpVerification.txt
+
+Executed verification
+- 12 static checks PASS, including prefab bindings/material reference.
+- Gameplay compilation PASS; three pre-existing warnings (camera name hiding in
+  two classes, unused exception variable in DropdownPropertyDrawer).
+- 203 integration assertions PASS: immediate switching, contextual HUD/world
+  indicators, chest reward once, target reuse, inactive/lit/out-of-range hiding,
+  three/five-slot layout, four-direction cubes, blocked recovery, 40 continuous
+  direction changes, pressure plates, imported real Orgate floor geometry.
+- 42 targeted jump assertions PASS; peaks/apex times listed above, no stale
+  movement locks, original contact material restored, side/ceiling collision valid.
+- 21 targeted binding assertions PASS: six actions across keyboard/Xbox/PS plus
+  keyboard-only spacebar graphic selection.
+- Final relevant diff inspected. Script diff whitespace checks clean. Existing
+  whitespace notices remain in previously edited Naika/Backpack serialized YAML;
+  unrelated Backpack edits were not reformatted or overwritten.
+- Orgate unchanged during this correction (same as initial continuation snapshot):
+  SHA256 44C43E7AD927C83C4187F5D810E5E947D3D6AAED246368DBDF3B7534B66AE07F.
+
+Temporary evidence (Unity can clear Temp)
+Temp/GameplayPolish/JumpBefore.log
+Temp/GameplayPolish/JumpAfter.log
+Temp/GameplayPolish/IntegrationTests.log
+Temp/GameplayPolish/BindingsFinal.log
+
+Remaining acceptance / limitations
+- No actual keyboard/gamepad events injected. Tests use real action dispatch with
+  supplied held state, and real configured binding/label methods.
+- No new rendered visual capture of the world HUD, no Orgate camera/lighting
+  playthrough, and no native resolution sweep at 1920x1080/smaller sizes. Logical
+  dimensions/projection tests passed; visually verify these in Orgate.
+- Pressure plates use overlap checks with explicit callback invocation, not the
+  complete native Play Mode trigger lifecycle. Existing latching preserved.
+- No two-client Photon transport/latency/simultaneous-grab/late-join test ran.
+  Existing authority guards remain; synthetic checks are not multiplayer acceptance.
+- Recheck the original live Lamp-possession complaint if it persists beyond the
+  now-fixed immediate gesture transition; capture selected slot, target and owner.

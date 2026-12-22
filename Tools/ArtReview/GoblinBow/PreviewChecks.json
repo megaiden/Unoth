@@ -1,0 +1,126 @@
+{
+  "views": [
+    {
+      "state": "Idle",
+      "direction": "Down",
+      "frames": 3
+    },
+    {
+      "state": "Walk",
+      "direction": "Down",
+      "frames": 6
+    },
+    {
+      "state": "Run",
+      "direction": "Down",
+      "frames": 6
+    },
+    {
+      "state": "Attack",
+      "direction": "Down",
+      "frames": 6
+    },
+    {
+      "state": "Hurt",
+      "direction": "Down",
+      "frames": 3
+    },
+    {
+      "state": "Death",
+      "direction": "Down",
+      "frames": 5
+    },
+    {
+      "state": "Idle",
+      "direction": "Left",
+      "frames": 3
+    },
+    {
+      "state": "Walk",
+      "direction": "Left",
+      "frames": 6
+    },
+    {
+      "state": "Run",
+      "direction": "Left",
+      "frames": 6
+    },
+    {
+      "state": "Attack",
+      "direction": "Left",
+      "frames": 6
+    },
+    {
+      "state": "Hurt",
+      "direction": "Left",
+      "frames": 3
+    },
+    {
+      "state": "Death",
+      "direction": "Left",
+      "frames": 5
+    },
+    {
+      "state": "Idle",
+      "direction": "Right",
+      "frames": 3
+    },
+    {
+      "state": "Walk",
+      "direction": "Right",
+      "frames": 6
+    },
+    {
+      "state": "Run",
+      "direction": "Right",
+      "frames": 6
+    },
+    {
+      "state": "Attack",
+      "direction": "Right",
+      "frames": 6
+    },
+    {
+      "state": "Hurt",
+      "direction": "Right",
+      "frames": 3
+    },
+    {
+      "state": "Death",
+      "direction": "Right",
+      "frames": 5
+    },
+    {
+      "state": "Idle",
+      "direction": "Up",
+      "frames": 3
+    },
+    {
+      "state": "Walk",
+      "direction": "Up",
+      "frames": 6
+    },
+    {
+      "state": "Run",
+      "direction": "Up",
+      "frames": 6
+    },
+    {
+      "state": "Attack",
+      "direction": "Up",
+      "frames": 6
+    },
+    {
+      "state": "Hurt",
+      "direction": "Up",
+      "frames": 3
+    },
+    {
+      "state": "Death",
+      "direction": "Up",
+      "frames": 5
+    }
+  ],
+  "errors": [],
+  "source": "Browser playback of original PNG pixels; not a Unity gameplay test"
+}

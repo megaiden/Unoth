@@ -1,0 +1,78 @@
+{
+  "status": "Generated inspected; importing",
+  "generator": "built-in image_gen",
+  "sequences": [
+    {
+      "state": "Idle",
+      "cols": 3,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-265a3065-7e8e-4855-8c34-7f085fa3f772.png",
+      "file": "Assets/Art/Enemies/Cyclops/Sheets/Cyclops_Idle.png",
+      "prompt": "Create production transparent pixel-art IDLE sprite sheet of EXACT Cyclops reference: huge stocky muscular lavenderpurple one-eyed monster, single central orange/yellow eye black pupil, tusks, short dark crest, asymmetric bone/spiked leather shoulder armor on anatomical LEFT shoulder, leather forearmwraps and anklewraps, raggedbrown fur loincloth skullbelt, huge darkgray spiked mace in anatomical RIGHT hand. Ignore any unrelated tiny green sliver at reference left edge. Preserve design rendering proportions equipment. Elevated topdown RPG orthographic camera (same source view), only cardinaldirections. 3columns3rows equalsquarecells. Row1 DOWNfront;row2 UPback eye NOTvisible;row3 LEFTprofile. 3 real subtle breathing poses per row, stance heavy feetplanted, chestshoulders inhale/exhale, mace alwaysheld. Same scale/footbaseline, complete mace hornsbody fitwithinowncell with10% transparentpadding ALLsides. No bodyturning diagonally, no extraeyes/arms, no gearloss or redesign, no text/shadow/grid. Genuine alpha transparent empty background. Crisp pixelart shaded detail."
+    },
+    {
+      "state": "Walk",
+      "cols": 6,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-bc45cea1-a98e-48ec-9f18-f8fd92ca59ac.png",
+      "file": "Assets/Art/Enemies/Cyclops/Sheets/Cyclops_Walk.png",
+      "prompt": "Genuine six-frame HEAVY WALK animation for EXACT reference purple Cyclops. Single centralorangeeye, tusks, muscularstocky body, darkcrest, spikedbone leather LEFTshoulder, wraps, furloincloth skullbelt, heavy spikedmace anatomical RIGHThand. Same pixelartstyle, elevated topdown RPG orthographic camera.6columns3rows equal squarecells,2:1sheet. Row1 DOWNfront;row2 UPback noeye;row3 LEFTprofile. Each row six poses: leftfoot heavyplant, weightcompression onleft bentknee, rightlegpassing, rightfootheavyplant, weightcompression onright bentknee, leftlegpassing. Noticeable genuine alternating strides with groundweight, torsoshoulderweightshift and macecountermotion. All equipment stays same, no extra limbs/eyes. Entire figure and mace in everycell with10% emptytransparentpadding, consistentbody scale and footbaseline; no overlaps, cuts or diagonalview. Transparentalpha,no text or backgrounds. Do not merely bob/rotate duplicate static illustration. Ignore extraneous tiny green fragment at reference edge."
+    },
+    {
+      "state": "Attack",
+      "cols": 6,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-2f0ea452-c2f1-40e4-8bb6-49fe9e17c5a9.png",
+      "file": "Assets/Art/Enemies/Cyclops/Sheets/Cyclops_Attack.png",
+      "prompt": "BACKGROUND REMOVAL ONLY. This existing18-frame Cyclops animation sheet has an unwanted white/semitransparent background. Remove ALL white background and ground shadows to TRUE ALPHA0 transparency between and around sprites. Preserve the eighteen character drawings, pixelart outlines, purple skin, all weapons, exact sixcolumns three rows positions, scale, canvasdimensions and poses. Do not redraw character, rearrange rows, resize, change grid or add content. Preserve only characters/maces and tiny ground-contact impact debris immediately under mace in column5. No white matte, no semitransparent white haze, no baked checkerboard. The empty cell areas and all image corners MUST be alpha0. Return transparent PNG."
+    },
+    {
+      "state": "Hurt",
+      "cols": 3,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-a77855d9-d06a-4422-a689-c4683841cd36.png",
+      "file": "Assets/Art/Enemies/Cyclops/Sheets/Cyclops_Hurt.png",
+      "prompt": "Transparentpixelart HURT sheet for EXACT reference Cyclops monster: purple stockymuscular body, SINGLEcentralorangeeye, tusks,darkcrest,bone-spikedLEFTshoulder, leatherwraps,furloincloth,skullbelt,huge darkspikedmace in RIGHThand.3columns3rows squareequalcells. Row1DOWNfront,row2UPback noface,row3LEFTprofile. Three genuine physical hurt poses ineachrow: recoil shouldersback headflinch, hunchedcompression bentknees freehand tobody, recoverready. Keep mace inrighthand throughout andallarmor identical; no extraeyes/limbs, no blood or overlayeffects. Sameelevated topdownorthographicRPG camera pixelartrendering sourceproportions. Consistent scalebaseline; fullweapon andbody fitowncell with10% empty padding. True transparentALPHA0 background, not white/semitransparentmatte, no shadows/ground, no textnumbersgrids. Individualauthoreddrawings no duplicated standingimage."
+    },
+    {
+      "state": "Death",
+      "cols": 5,
+      "rows": 3,
+      "directions": [
+        "Down",
+        "Up",
+        "Left"
+      ],
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-af196ee4-9d78-4b12-b2a1-640dfb35ed8d.png",
+      "file": "Assets/Art/Enemies/Cyclops/Sheets/Cyclops_Death.png",
+      "prompt": "Create transparentpixelart DEATH sprite sheet EXACT reference Cyclops.5columns3rows equal squarecells5:3aspect. Each cell contains entire character/weapon inside generous15% clear margins; make consistent figure smaller to fit lying corpse. Original purple muscular singleorangeeyed monster,tusks,darkcrest,leftshoulder bone spikes, leatherwraps,furloincloth,skullbelt,gray spikedmace in anatomical RIGHThand. Row1DOWNfront;row2UPback noface withmace SCREENRIGHT;row3LEFTprofile.5 sequential deathdrawings eachrow:1 staggering kneesbent;2 dropone knee;3 falling forward using freehand;4 pronebody macealongside;5 fullysettledcorpse eyeclosed,finalstillpose. Realredrawn bentlimbs andcollapsingbody,not rotatingstandingimage. Keepallgear andmace present, no extraeyesarms, no gore. Sourcepixelartdetail and proportionselevatedtopdownorthographicRPGcamera. Consistent body size andgroundbaseline; no cropping, no overlappingcells. TrueALPHA0 transparentbackground, no shadows,white,grid,text,labels."
+    }
+  ],
+  "unusedDrafts": [
+    {
+      "source": "C:\\Users\\Mishael\\.codex\\generated_images\\01a00280-363d-7360-b466-7ff81d0c7c3e\\exec-324ea97e-c0e9-4124-8a89-87e41dba5975.png",
+      "prompt": "Production pixel-art GROUND SLAM animation of EXACT Cyclops reference. Purple muscular one-eyed brute orangeeye tusks darkcrest; bone spiked LEFTshoulder armor; leatherwraps furloincloth skullbelt; huge gray spikedmace in anatomical RIGHT hand. Transparentalpha sheet6columns3rows equal squarecells aspect2:1. Row1 DOWNfront;row2 UPback;row3 LEFTprofile. Six DIFFERENT physical poses eachrow:1 brace withmace low;2 lift rightarm mace;3 raise mace over head with freehand helping handle;4 tense full anticipation overhead;5 IMPACT driving mace head to ground in facingdirection, knees bend deep torsohunched, tiny contact dust;6 recover liftmace back toward ready. Clear heavy downward strike, no same standingimage repeated or rotated. UP shows back noface, mace moves upwardinimage atimpact; DOWN impact belowbody; LEFT impact towardleft. Preserveequipment no extraarms, no mace duplication. Same character size/groundbaseline, orthographic elevatedtopdownRPG camera. Entire raisedmace or slammedmace andbody fitwithin eachcell with10% empty margins; smaller consistent character scale to fit weapon arc. No croppedweapon, no diagonal camera, no labels/grid/background. Render exactly same detailedpixelart as original.",
+      "reason": "Unwanted semitransparent background; background-only correction selected."
+    }
+  ]
+}

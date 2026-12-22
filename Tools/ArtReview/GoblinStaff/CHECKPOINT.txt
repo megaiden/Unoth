@@ -1,0 +1,6 @@
+GOBLIN STAFF — INTEGRATED AND PLAY MODE VERIFIED (2026-11-04)
+5 selected sheets (one targeted death back-row correction, prior draft preserved in generator directory and manifest). Idle3/Walk6/Attack6/Hurt3/Death5 per direction =69 sprites/15clips. DOWN/UP/LEFT authored, RIGHT mirrors LEFT, RUN Walk1.5x.
+Actual Goblin_Staff prefab GUID preserved; all15 clips/controller/renderer assigned, old procedural removed. Healing deferred to frame5 at.38s, recovery.19s, original5-unit radius,2.5s cooldown,1point and most-injured selection retained. Cancels upon hurt/death and rechecks recipient range.
+Compilation passed,64 asset checks +41 actual isolated Unity Play Mode checks passed. Includes patrol four directions, idle,chase,heal release once,selection,range,cooldown,hurt/death,finalcorpse,local Photon6fieldroundtrip. Browser24views loaded without errors. Not two-client transport or Orgate playtest.
+Results AssetChecks.txt/PlayChecks.txt/UnityEvidence; preview directions.html. Prompts/sources and unused draft recorded manifest.json.
+Next Cyclops art/slam1.4s/stars, then SpikesDemon charge/contact-only vulnerability. Do not regenerate Sword/Bow/Staff. No commit/push.
