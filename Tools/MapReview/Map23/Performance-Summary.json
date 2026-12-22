@@ -1,0 +1,1166 @@
+{
+  "Before": {
+    "dense": {
+      "wall_ms": {
+        "mean": 16.57308875,
+        "p95": 35.9225,
+        "max": 40.0782,
+        "sum": 3977.5413
+      },
+      "main_ms": {
+        "mean": 0.0004775,
+        "p95": 0.0007,
+        "max": 0.001,
+        "sum": 0.11460000000000001
+      },
+      "gc_bytes": {
+        "mean": 546710.35,
+        "p95": 1233531.0,
+        "max": 1236879.0,
+        "sum": 131210484.0
+      },
+      "UNOTH.Map.Update_ms": {
+        "mean": 8.585749583333333,
+        "p95": 22.3068,
+        "max": 24.6234,
+        "sum": 2060.5799
+      },
+      "UNOTH.Map.Update_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      },
+      "UNOTH.Map.Layout_ms": {
+        "mean": 0.0561725,
+        "p95": 0.0669,
+        "max": 0.1729,
+        "sum": 13.4814
+      },
+      "UNOTH.Map.Layout_calls": {
+        "mean": 2.0,
+        "p95": 2.0,
+        "max": 2.0,
+        "sum": 480.0
+      },
+      "UNOTH.Map.Positions_ms": {
+        "mean": 6.018617916666667,
+        "p95": 7.0575,
+        "max": 8.915,
+        "sum": 1444.4683
+      },
+      "UNOTH.Map.Positions_calls": {
+        "mean": 2.158333333333333,
+        "p95": 3.0,
+        "max": 3.0,
+        "sum": 518.0
+      },
+      "UNOTH.Map.Registry_ms": {
+        "mean": 2.017727916666667,
+        "p95": 12.7202,
+        "max": 14.1316,
+        "sum": 484.2547
+      },
+      "UNOTH.Map.Registry_calls": {
+        "mean": 0.15833333333333333,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 38.0
+      },
+      "UNOTH.Map.Geometry_ms": {
+        "mean": 0.9282733333333334,
+        "p95": 5.7278,
+        "max": 7.0378,
+        "sum": 222.7856
+      },
+      "UNOTH.Map.Geometry_calls": {
+        "mean": 0.15833333333333333,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 38.0
+      },
+      "Canvas.BuildBatch_ms": {
+        "mean": 0.23730708333333334,
+        "p95": 0.3636,
+        "max": 0.9259,
+        "sum": 56.9537
+      },
+      "Canvas.BuildBatch_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      },
+      "Canvas.SendWillRenderCanvases_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Canvas.SendWillRenderCanvases_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Camera.Render_ms": {
+        "mean": 1.9488158333333334,
+        "p95": 2.0776,
+        "max": 2.3004,
+        "sum": 467.7158
+      },
+      "Camera.Render_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      }
+    },
+    "expanded": {
+      "wall_ms": {
+        "mean": 13.985555,
+        "p95": 29.6578,
+        "max": 31.2665,
+        "sum": 3356.5332
+      },
+      "main_ms": {
+        "mean": 0.00044125,
+        "p95": 0.0007,
+        "max": 0.0011,
+        "sum": 0.1059
+      },
+      "gc_bytes": {
+        "mean": 479221.0333333333,
+        "p95": 1073889.0,
+        "max": 1076569.0,
+        "sum": 115013048.0
+      },
+      "UNOTH.Map.Update_ms": {
+        "mean": 7.5480591666666665,
+        "p95": 17.8337,
+        "max": 19.018,
+        "sum": 1811.5342
+      },
+      "UNOTH.Map.Update_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      },
+      "UNOTH.Map.Layout_ms": {
+        "mean": 0.052533333333333335,
+        "p95": 0.0631,
+        "max": 0.0725,
+        "sum": 12.608
+      },
+      "UNOTH.Map.Layout_calls": {
+        "mean": 2.0,
+        "p95": 2.0,
+        "max": 2.0,
+        "sum": 480.0
+      },
+      "UNOTH.Map.Positions_ms": {
+        "mean": 6.0151025,
+        "p95": 7.0694,
+        "max": 9.1214,
+        "sum": 1443.6246
+      },
+      "UNOTH.Map.Positions_calls": {
+        "mean": 2.129166666666667,
+        "p95": 3.0,
+        "max": 3.0,
+        "sum": 511.0
+      },
+      "UNOTH.Map.Registry_ms": {
+        "mean": 1.2071429166666667,
+        "p95": 9.1086,
+        "max": 10.3653,
+        "sum": 289.7143
+      },
+      "UNOTH.Map.Registry_calls": {
+        "mean": 0.12916666666666668,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 31.0
+      },
+      "UNOTH.Map.Geometry_ms": {
+        "mean": 0.7587879166666667,
+        "p95": 5.692,
+        "max": 7.0727,
+        "sum": 182.1091
+      },
+      "UNOTH.Map.Geometry_calls": {
+        "mean": 0.12916666666666668,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 31.0
+      },
+      "Canvas.BuildBatch_ms": {
+        "mean": 0.2605175,
+        "p95": 0.7272,
+        "max": 1.1292,
+        "sum": 62.5242
+      },
+      "Canvas.BuildBatch_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      },
+      "Canvas.SendWillRenderCanvases_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Canvas.SendWillRenderCanvases_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Camera.Render_ms": {
+        "mean": 1.9284033333333332,
+        "p95": 2.0246,
+        "max": 2.3317,
+        "sum": 462.8168
+      },
+      "Camera.Render_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      }
+    },
+    "no_map": {
+      "wall_ms": {
+        "mean": 3.9479783333333334,
+        "p95": 4.8366,
+        "max": 7.0693,
+        "sum": 947.5148
+      },
+      "main_ms": {
+        "mean": 0.00040625,
+        "p95": 0.0006,
+        "max": 0.0009,
+        "sum": 0.0975
+      },
+      "gc_bytes": {
+        "mean": 30267.316666666666,
+        "p95": 42737.0,
+        "max": 84767.0,
+        "sum": 7264156.0
+      },
+      "UNOTH.Map.Update_ms": {
+        "mean": 0.00201,
+        "p95": 0.0024,
+        "max": 0.0032,
+        "sum": 0.4824
+      },
+      "UNOTH.Map.Update_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      },
+      "UNOTH.Map.Layout_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "UNOTH.Map.Layout_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "UNOTH.Map.Positions_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "UNOTH.Map.Positions_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "UNOTH.Map.Registry_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "UNOTH.Map.Registry_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "UNOTH.Map.Geometry_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "UNOTH.Map.Geometry_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Canvas.BuildBatch_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Canvas.BuildBatch_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Canvas.SendWillRenderCanvases_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Canvas.SendWillRenderCanvases_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Camera.Render_ms": {
+        "mean": 1.8528975,
+        "p95": 2.0551,
+        "max": 2.5042,
+        "sum": 444.6954
+      },
+      "Camera.Render_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      }
+    },
+    "small": {
+      "wall_ms": {
+        "mean": 7.6946925,
+        "p95": 23.4865,
+        "max": 26.7424,
+        "sum": 1846.7262
+      },
+      "main_ms": {
+        "mean": 0.0005054166666666667,
+        "p95": 0.0007,
+        "max": 0.0078,
+        "sum": 0.1213
+      },
+      "gc_bytes": {
+        "mean": 122082.68333333333,
+        "p95": 742909.0,
+        "max": 759794.0,
+        "sum": 29299844.0
+      },
+      "UNOTH.Map.Update_ms": {
+        "mean": 2.10528125,
+        "p95": 12.1919,
+        "max": 13.5198,
+        "sum": 505.2675
+      },
+      "UNOTH.Map.Update_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      },
+      "UNOTH.Map.Layout_ms": {
+        "mean": 0.0456475,
+        "p95": 0.0575,
+        "max": 0.0695,
+        "sum": 10.9554
+      },
+      "UNOTH.Map.Layout_calls": {
+        "mean": 2.0,
+        "p95": 2.0,
+        "max": 2.0,
+        "sum": 480.0
+      },
+      "UNOTH.Map.Positions_ms": {
+        "mean": 1.2057295833333332,
+        "p95": 1.4283,
+        "max": 2.5557,
+        "sum": 289.3751
+      },
+      "UNOTH.Map.Positions_calls": {
+        "mean": 2.075,
+        "p95": 3.0,
+        "max": 3.0,
+        "sum": 498.0
+      },
+      "UNOTH.Map.Registry_ms": {
+        "mean": 0.68918875,
+        "p95": 9.0213,
+        "max": 10.2626,
+        "sum": 165.4053
+      },
+      "UNOTH.Map.Registry_calls": {
+        "mean": 0.075,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 18.0
+      },
+      "UNOTH.Map.Geometry_ms": {
+        "mean": 0.42775291666666665,
+        "p95": 5.6518,
+        "max": 5.8911,
+        "sum": 102.6607
+      },
+      "UNOTH.Map.Geometry_calls": {
+        "mean": 0.075,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 18.0
+      },
+      "Canvas.BuildBatch_ms": {
+        "mean": 0.21087791666666666,
+        "p95": 0.2874,
+        "max": 0.6876,
+        "sum": 50.6107
+      },
+      "Canvas.BuildBatch_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      },
+      "Canvas.SendWillRenderCanvases_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Canvas.SendWillRenderCanvases_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Camera.Render_ms": {
+        "mean": 1.906935,
+        "p95": 2.053,
+        "max": 2.2253,
+        "sum": 457.6644
+      },
+      "Camera.Render_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      }
+    },
+    "toggle": {
+      "wall_ms": {
+        "mean": 11.93590625,
+        "p95": 30.6281,
+        "max": 42.8611,
+        "sum": 2864.6175
+      },
+      "main_ms": {
+        "mean": 0.0004370833333333333,
+        "p95": 0.0007,
+        "max": 0.001,
+        "sum": 0.10490000000000001
+      },
+      "gc_bytes": {
+        "mean": 333147.7166666667,
+        "p95": 1057769.0,
+        "max": 1439223.0,
+        "sum": 79955452.0
+      },
+      "UNOTH.Map.Update_ms": {
+        "mean": 5.087315416666667,
+        "p95": 15.6386,
+        "max": 22.2183,
+        "sum": 1220.9557
+      },
+      "UNOTH.Map.Update_calls": {
+        "mean": 1.025,
+        "p95": 1.0,
+        "max": 2.0,
+        "sum": 246.0
+      },
+      "UNOTH.Map.Layout_ms": {
+        "mean": 0.051830416666666664,
+        "p95": 0.0624,
+        "max": 0.1577,
+        "sum": 12.4393
+      },
+      "UNOTH.Map.Layout_calls": {
+        "mean": 2.075,
+        "p95": 2.0,
+        "max": 5.0,
+        "sum": 498.0
+      },
+      "UNOTH.Map.Positions_ms": {
+        "mean": 3.678295416666667,
+        "p95": 7.0775,
+        "max": 9.7925,
+        "sum": 882.7909
+      },
+      "UNOTH.Map.Positions_calls": {
+        "mean": 2.175,
+        "p95": 3.0,
+        "max": 5.0,
+        "sum": 522.0
+      },
+      "UNOTH.Map.Registry_ms": {
+        "mean": 1.2028133333333333,
+        "p95": 9.345,
+        "max": 11.7579,
+        "sum": 288.6752
+      },
+      "UNOTH.Map.Registry_calls": {
+        "mean": 0.125,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 30.0
+      },
+      "UNOTH.Map.Geometry_ms": {
+        "mean": 1.03871,
+        "p95": 6.0692,
+        "max": 13.2731,
+        "sum": 249.2904
+      },
+      "UNOTH.Map.Geometry_calls": {
+        "mean": 0.17083333333333334,
+        "p95": 1.0,
+        "max": 2.0,
+        "sum": 41.0
+      },
+      "Canvas.BuildBatch_ms": {
+        "mean": 0.2030925,
+        "p95": 0.3876,
+        "max": 0.9334,
+        "sum": 48.7422
+      },
+      "Canvas.BuildBatch_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      },
+      "Canvas.SendWillRenderCanvases_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Canvas.SendWillRenderCanvases_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Camera.Render_ms": {
+        "mean": 1.9532208333333334,
+        "p95": 2.1187,
+        "max": 2.6385,
+        "sum": 468.773
+      },
+      "Camera.Render_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      }
+    }
+  },
+  "After": {
+    "dense": {
+      "wall_ms": {
+        "mean": 5.407166666666667,
+        "p95": 7.0226,
+        "max": 9.8676,
+        "sum": 1297.72
+      },
+      "main_ms": {
+        "mean": 0.0004529166666666667,
+        "p95": 0.0007,
+        "max": 0.0011,
+        "sum": 0.1087
+      },
+      "gc_bytes": {
+        "mean": 51262.879166666666,
+        "p95": 68009.0,
+        "max": 86367.0,
+        "sum": 12303091.0
+      },
+      "UNOTH.Map.Update_ms": {
+        "mean": 0.11151124999999999,
+        "p95": 1.0855,
+        "max": 1.4045,
+        "sum": 26.7627
+      },
+      "UNOTH.Map.Update_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      },
+      "UNOTH.Map.Layout_ms": {
+        "mean": 0.014890833333333334,
+        "p95": 0.0187,
+        "max": 0.0243,
+        "sum": 3.5738
+      },
+      "UNOTH.Map.Layout_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      },
+      "UNOTH.Map.Positions_ms": {
+        "mean": 0.07330166666666667,
+        "p95": 0.6922,
+        "max": 0.807,
+        "sum": 17.5924
+      },
+      "UNOTH.Map.Positions_calls": {
+        "mean": 0.10416666666666667,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 25.0
+      },
+      "UNOTH.Map.Registry_ms": {
+        "mean": 0.018806666666666666,
+        "p95": 0.3344,
+        "max": 0.402,
+        "sum": 4.5136
+      },
+      "UNOTH.Map.Registry_calls": {
+        "mean": 0.05416666666666667,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 13.0
+      },
+      "UNOTH.Map.Geometry_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "UNOTH.Map.Geometry_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Canvas.BuildBatch_ms": {
+        "mean": 0.023764583333333332,
+        "p95": 0.2185,
+        "max": 0.387,
+        "sum": 5.7035
+      },
+      "Canvas.BuildBatch_calls": {
+        "mean": 0.10416666666666667,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 25.0
+      },
+      "Canvas.SendWillRenderCanvases_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Canvas.SendWillRenderCanvases_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Camera.Render_ms": {
+        "mean": 1.89915375,
+        "p95": 2.0542,
+        "max": 2.2403,
+        "sum": 455.7969
+      },
+      "Camera.Render_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      }
+    },
+    "expanded": {
+      "wall_ms": {
+        "mean": 4.300279583333333,
+        "p95": 5.5745,
+        "max": 7.5759,
+        "sum": 1032.0671
+      },
+      "main_ms": {
+        "mean": 0.00042166666666666665,
+        "p95": 0.0007,
+        "max": 0.0009,
+        "sum": 0.1012
+      },
+      "gc_bytes": {
+        "mean": 30459.295833333334,
+        "p95": 42545.0,
+        "max": 69375.0,
+        "sum": 7310231.0
+      },
+      "UNOTH.Map.Update_ms": {
+        "mean": 0.07095958333333334,
+        "p95": 0.6156,
+        "max": 0.9902,
+        "sum": 17.0303
+      },
+      "UNOTH.Map.Update_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      },
+      "UNOTH.Map.Layout_ms": {
+        "mean": 0.013212083333333333,
+        "p95": 0.0163,
+        "max": 0.0705,
+        "sum": 3.1709
+      },
+      "UNOTH.Map.Layout_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      },
+      "UNOTH.Map.Positions_ms": {
+        "mean": 0.04323041666666667,
+        "p95": 0.4895,
+        "max": 0.6798,
+        "sum": 10.3753
+      },
+      "UNOTH.Map.Positions_calls": {
+        "mean": 0.08333333333333333,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 20.0
+      },
+      "UNOTH.Map.Registry_ms": {
+        "mean": 0.011360833333333334,
+        "p95": 0.0,
+        "max": 0.3146,
+        "sum": 2.7266
+      },
+      "UNOTH.Map.Registry_calls": {
+        "mean": 0.041666666666666664,
+        "p95": 0.0,
+        "max": 1.0,
+        "sum": 10.0
+      },
+      "UNOTH.Map.Geometry_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "UNOTH.Map.Geometry_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Canvas.BuildBatch_ms": {
+        "mean": 0.019480416666666667,
+        "p95": 0.2062,
+        "max": 0.346,
+        "sum": 4.6753
+      },
+      "Canvas.BuildBatch_calls": {
+        "mean": 0.08333333333333333,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 20.0
+      },
+      "Canvas.SendWillRenderCanvases_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Canvas.SendWillRenderCanvases_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Camera.Render_ms": {
+        "mean": 1.8713854166666666,
+        "p95": 2.022,
+        "max": 2.6517,
+        "sum": 449.1325
+      },
+      "Camera.Render_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      }
+    },
+    "no_map": {
+      "wall_ms": {
+        "mean": 3.72670625,
+        "p95": 4.5063,
+        "max": 6.4528,
+        "sum": 894.4095
+      },
+      "main_ms": {
+        "mean": 0.0004145833333333333,
+        "p95": 0.0007,
+        "max": 0.0009,
+        "sum": 0.0995
+      },
+      "gc_bytes": {
+        "mean": 29870.045833333334,
+        "p95": 42545.0,
+        "max": 68407.0,
+        "sum": 7168811.0
+      },
+      "UNOTH.Map.Update_ms": {
+        "mean": 0.0021595833333333332,
+        "p95": 0.0026,
+        "max": 0.0031,
+        "sum": 0.5183
+      },
+      "UNOTH.Map.Update_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      },
+      "UNOTH.Map.Layout_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "UNOTH.Map.Layout_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "UNOTH.Map.Positions_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "UNOTH.Map.Positions_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "UNOTH.Map.Registry_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "UNOTH.Map.Registry_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "UNOTH.Map.Geometry_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "UNOTH.Map.Geometry_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Canvas.BuildBatch_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Canvas.BuildBatch_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Canvas.SendWillRenderCanvases_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Canvas.SendWillRenderCanvases_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Camera.Render_ms": {
+        "mean": 1.79429375,
+        "p95": 1.9267,
+        "max": 2.4921,
+        "sum": 430.6305
+      },
+      "Camera.Render_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      }
+    },
+    "small": {
+      "wall_ms": {
+        "mean": 4.050253333333333,
+        "p95": 4.8241,
+        "max": 7.2096,
+        "sum": 972.0608
+      },
+      "main_ms": {
+        "mean": 0.00040875,
+        "p95": 0.0006,
+        "max": 0.0008,
+        "sum": 0.0981
+      },
+      "gc_bytes": {
+        "mean": 30175.1,
+        "p95": 42545.0,
+        "max": 68767.0,
+        "sum": 7242024.0
+      },
+      "UNOTH.Map.Update_ms": {
+        "mean": 0.05030041666666667,
+        "p95": 0.3882,
+        "max": 0.7439,
+        "sum": 12.0721
+      },
+      "UNOTH.Map.Update_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      },
+      "UNOTH.Map.Layout_ms": {
+        "mean": 0.012469583333333333,
+        "p95": 0.0146,
+        "max": 0.0544,
+        "sum": 2.9927
+      },
+      "UNOTH.Map.Layout_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      },
+      "UNOTH.Map.Positions_ms": {
+        "mean": 0.024867916666666667,
+        "p95": 0.3092,
+        "max": 0.4115,
+        "sum": 5.9683
+      },
+      "UNOTH.Map.Positions_calls": {
+        "mean": 0.07916666666666666,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 19.0
+      },
+      "UNOTH.Map.Registry_ms": {
+        "mean": 0.010220833333333334,
+        "p95": 0.0,
+        "max": 0.3017,
+        "sum": 2.453
+      },
+      "UNOTH.Map.Registry_calls": {
+        "mean": 0.0375,
+        "p95": 0.0,
+        "max": 1.0,
+        "sum": 9.0
+      },
+      "UNOTH.Map.Geometry_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "UNOTH.Map.Geometry_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Canvas.BuildBatch_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Canvas.BuildBatch_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Canvas.SendWillRenderCanvases_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Canvas.SendWillRenderCanvases_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Camera.Render_ms": {
+        "mean": 1.8389579166666667,
+        "p95": 1.9861,
+        "max": 2.087,
+        "sum": 441.3499
+      },
+      "Camera.Render_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      }
+    },
+    "toggle": {
+      "wall_ms": {
+        "mean": 4.490840416666667,
+        "p95": 7.2915,
+        "max": 12.132,
+        "sum": 1077.8017
+      },
+      "main_ms": {
+        "mean": 0.00045875,
+        "p95": 0.0007,
+        "max": 0.0009,
+        "sum": 0.1101
+      },
+      "gc_bytes": {
+        "mean": 30684.691666666666,
+        "p95": 42586.0,
+        "max": 85039.0,
+        "sum": 7364326.0
+      },
+      "UNOTH.Map.Update_ms": {
+        "mean": 0.10494958333333333,
+        "p95": 0.6648,
+        "max": 1.9302,
+        "sum": 25.1879
+      },
+      "UNOTH.Map.Update_calls": {
+        "mean": 1.025,
+        "p95": 1.0,
+        "max": 2.0,
+        "sum": 246.0
+      },
+      "UNOTH.Map.Layout_ms": {
+        "mean": 0.01314875,
+        "p95": 0.0167,
+        "max": 0.038,
+        "sum": 3.1557
+      },
+      "UNOTH.Map.Layout_calls": {
+        "mean": 1.025,
+        "p95": 1.0,
+        "max": 2.0,
+        "sum": 246.0
+      },
+      "UNOTH.Map.Positions_ms": {
+        "mean": 0.07492333333333333,
+        "p95": 0.5753,
+        "max": 1.4636,
+        "sum": 17.9816
+      },
+      "UNOTH.Map.Positions_calls": {
+        "mean": 0.1,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 24.0
+      },
+      "UNOTH.Map.Registry_ms": {
+        "mean": 0.01317,
+        "p95": 0.0,
+        "max": 0.2705,
+        "sum": 3.1608
+      },
+      "UNOTH.Map.Registry_calls": {
+        "mean": 0.05,
+        "p95": 0.0,
+        "max": 1.0,
+        "sum": 12.0
+      },
+      "UNOTH.Map.Geometry_ms": {
+        "mean": 0.00193,
+        "p95": 0.0,
+        "max": 0.0504,
+        "sum": 0.4632
+      },
+      "UNOTH.Map.Geometry_calls": {
+        "mean": 0.05,
+        "p95": 0.0,
+        "max": 1.0,
+        "sum": 12.0
+      },
+      "Canvas.BuildBatch_ms": {
+        "mean": 0.025196666666666666,
+        "p95": 0.2226,
+        "max": 0.3692,
+        "sum": 6.0472
+      },
+      "Canvas.BuildBatch_calls": {
+        "mean": 0.10416666666666667,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 25.0
+      },
+      "Canvas.SendWillRenderCanvases_ms": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Canvas.SendWillRenderCanvases_calls": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "Camera.Render_ms": {
+        "mean": 1.8616754166666667,
+        "p95": 2.0152,
+        "max": 2.1972,
+        "sum": 446.8021
+      },
+      "Camera.Render_calls": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "sum": 240.0
+      }
+    }
+  }
+}
