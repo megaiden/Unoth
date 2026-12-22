@@ -1,0 +1,13 @@
+MAP_PHOTON_PASS Actual Orgate and actual Naika map reference on independent client
+MAP_PHOTON_PASS Non-carrier has no UI access
+MAP_PHOTON_PASS Teammate carrying Map does not grant local access
+MAP_PHOTON_PASS Other client's overlay is not networked
+MAP_PHOTON_PASS Authoritative discovery snapshot received, still no map access
+MAP_PHOTON_PASS Peer collects same Map through live pickup RPC
+MAP_PHOTON_PASS Transferred discovery set preserved on peer
+MAP_PHOTON_PASS Transferred owner opens map
+MAP_PHOTON_PASS Peer overlay blocks local attack
+MAP_PHOTON_PASS Peer closing restores movement
+MAP_PHOTON_PASS Both independent Photon clients remained connected
+MAP_PHOTON_PASS No Play Mode exceptions on network client
+MAP_PHOTON_COMPLETE 12

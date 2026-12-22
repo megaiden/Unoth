@@ -1,0 +1,245 @@
+UNOTH MAP 2.3 — FINAL VERIFICATION
+2026-11-21, America/Toronto
+Repository: C:/Users/Mishael/Documents/GitHub/InterdimensionalDungeon/Unoth
+
+SCOPE AND CHECKPOINT
+Resumed the saved Map 2.3 implementation; preserved the dirty worktree and prior
+combat/inventory/theft changes. No commit, push, asset regeneration, room reauthoring,
+production scene modification or external Game-window automation in finalization.
+The 13 authored zones and 14 connections remain intact. Existing elevation metadata
+is retained for geometry and world behavior, but no longer divides the map UI.
+
+Latest saved local result is 85 PASS, not the earlier reported 83. The two extra
+assertions cover automatic persistent registration and fresh pooled-life registration.
+This finalization reviewed that run rather than repeating it. The affected real Photon
+run completed after the saved automatic-registration correction: 18 Master assertions
+and 22 peer assertions, 40 PASS total. Additional targeted lifecycle verification is
+recorded at the end of this report; its assertions are separate from these 40.
+
+CAUSE AND CORRECTIONS
+The southern treasure was excluded by the old secret/floor discovery policy. Map 2.3
+intentionally changes that policy: closed chest markers are globally visible without
+revealing their room or entrance. POI visibility now operates independently of visited
+geometry. Full authored XZ bounds include all four real Orgate chests immediately.
+The southern chest's room and entrance remain hidden until actually discovered.
+
+Floor selectors and manual Scan controls were removed from the authored dungeon map.
+T and controller View/Share toggle the unified map; controller routing uses Rewired
+center1 with the existing fallback binding. Opening/closing methods, ownership and
+movement-lock restoration were exercised; physical keys and controller hardware were
+NOT exercised. Page Up/Page Down and shoulder floor-switching are no longer required.
+
+Normal enemies use red skulls, special enemies orange skulls, bosses a distinct horned
+icon; carriers retain violet/gold markers and their persistent world-space aura.
+Items, all closed chests and supported puzzle interactables have compact markers.
+Overlapping markers use bounded offsets and relative-height hints without floor tabs.
+
+After automatic marker visibility replaced the previous tracking request path, the
+MasterClient's persistent tracked-life set could stay empty. ToolPickup.Tracking now
+reconciles active alive same-scene enemy lives in a reusable set once per second,
+registers additions and removes stale lives in one batch. It broadcasts only when the
+set changes. Existing enemy synchronization supplies positions; there are no added
+per-frame marker-position RPCs. Discovery and tracking remain on the physical Map.
+
+CACHING AND RENDERING
+- DungeonMapSceneIndex enumerates static chests/puzzle objects once per loaded scene,
+  including inactive authored objects. Component lifecycle hooks maintain additions
+  and chest removal; scene unload removes the index. Existing enemy/item registries
+  supply dynamic objects. No recurring full-scene hierarchy scans for markers.
+- Removed map-marker and player-floor raycasts from authored-map rendering.
+- Room polygon triangulation is cached in DungeonMapDefinition and shared by views.
+- DungeonMapGraphic caches the generated UIVertex stream. Revision/current-room,
+  rectangle or bounds-size changes invalidate it. Reopening copies retained geometry;
+  it does not re-triangulate all rooms. Small-map scrolling translates cached vertices.
+- Marker objects and scratch lists are reused. Position updates are independent of
+  static geometry; label/classification/sibling changes are applied only as needed.
+- Map work is bounded to 20 Hz; the registry refresh is bounded to 10 Hz. Layout caches
+  camera/projection/screen state. Opening no longer forces a synchronous whole-Canvas
+  update. Existing viewport RectMask2D clipping and CanvasRenderer requirement remain.
+- Remaining inexpensive work: LayoutDungeonUI still calls GetComponentInParent<Canvas>
+  once per Canvas callback and checks its short ancestor compensation list. Direct
+  component lookups also remain for eligibility. This is NOT zero hierarchy lookup
+  work, but the expensive repeated scene enumeration and marker raycasts are gone.
+  No further unmeasured optimization was substituted into the final profiled code.
+
+PERFORMANCE — MEASURED, NOT FPS ESTIMATES
+Unity 2021.2.0f1 Editor, D3D11, real copied Orgate and Naika assets, same camera at
+1920x1080, VSync disabled, identical test driver. Each phase has 45 warmup frames and
+240 sampled frames. The controlled scene has 26 stationary AI, or 38 in the dense
+phase. Patrol/chase speeds are zeroed for equivalent repeatable conditions. Results
+are Editor/Profiler measurements, not a standalone-build benchmark or a prediction
+of performance on another machine. Continuous player movement was not profiled.
+
+Map CPU is the UNOTH.Map.Update recorder. Allocation is TOTAL measured managed bytes
+per frame (Editor/test/world included), not an allocation counter isolated to the map.
+KiB = 1024 bytes; the older ~479 KB figure corresponds to ~468 KiB. The Main Thread
+counter was not useful here and is NOT reported as zero CPU. Canvas.BuildBatch is
+reported separately; Canvas.SendWillRenderCanvases returned zero and is not treated
+as a reliable complete measure of all Canvas work. Wall time is not CPU time.
+
+Phase | Map CPU ms/frame before -> after | Total KiB/frame before -> after
+no_map    | 0.0020 -> 0.0022 | 29.56 -> 29.17
+small     | 2.1053 -> 0.0503 | 119.22 -> 29.47
+expanded  | 7.5481 -> 0.0710 | 467.99 -> 29.75
+toggle    | 5.0873 -> 0.1049 | 325.34 -> 29.97
+dense     | 8.5857 -> 0.1115 | 533.90 -> 50.06
+
+Phase | Wall mean ms before -> after | Wall p95 ms before -> after | Canvas.BuildBatch mean ms before -> after
+no_map    | 3.948 -> 3.727 | 4.837 -> 4.506 | 0.0000 -> 0.0000
+small     | 7.695 -> 4.050 | 23.486 -> 4.824 | 0.2109 -> 0.0000
+expanded  | 13.986 -> 4.300 | 29.658 -> 5.574 | 0.2605 -> 0.0195
+toggle    | 11.936 -> 4.491 | 30.628 -> 7.292 | 0.2031 -> 0.0252
+dense     | 16.573 -> 5.407 | 35.922 -> 7.023 | 0.2373 -> 0.0238
+
+Closed expanded-map cost is represented by 'small' (holder still sees minimap).
+'no_map' is the no-access case. Repeated opening/closing ('toggle') changes state every
+20 frames: 12 transitions during the sample. Max wall time declined from 42.861 to
+12.132 ms. Geometry callbacks declined from 41 to 12, with mean geometry cost from
+1.0387 to 0.0019 ms/frame; those 12 callbacks reuse the retained stream. Stationary
+expanded geometry callbacks fell from 31 to zero during 240 samples. Dense geometry
+callbacks likewise fell from 38 to zero. These figures do not claim zero total UI work.
+
+Before/After CSVs and compressed Unity Profiler .raw captures are saved alongside this
+report. Decompress UnityProfile.raw.gz before loading into Unity Profiler. Full mean,
+p95, maximum and sums are in Performance-Summary.json, regenerated from final CSVs.
+
+LOCAL AND PHOTON EVIDENCE
+Local-Checks.log: COMBAT_MAP23_PASS 85. Real Orgate components/Naika prefab, controlled
+Play Mode fixture. Covers all four actual chest UI markers; inactive chest inclusion;
+secret geometry/entrance hiding and later discovery; full stable bounds; no floor or
+Scan UI; global automatic enemy registration and pooled identities; dead removal;
+compact puzzle/item/normal/special/boss/carrier icons; opened chest removal; overlap
+at different elevations; map access/loss and discovery retention; actual theft,
+35% health and 20% speed boost without stacking; aura and unique original-item recovery;
+environmental and upper-support placement; unexpected carrier destruction fallback.
+
+Photon-A.log: MAP23_PHOTON_COMPLETE 18 (Master).
+Photon-B.log: MAP23_PHOTON_COMPLETE 22 (peer).
+Two actual Unity processes connected to real Photon, using actual networked Naika,
+physical Map, spider and goblin. Observed persistent identity/discovery agreement,
+exclusive holder access, four global treasure UI markers, theft/removal of access,
+non-Master aura and exact health bonus, observer disconnect/reconnect reconstruction,
+original Map recovery through actual pickup RPC, discovery transfer, no duplicate Map,
+movement restoration on close, actual authoritative Orgate chest opening and removal
+of its marker on the other client while the secret chest stays, tracked death removal,
+and safe holder-disconnect item recovery. Both runs assert zero Play Mode exceptions.
+Original pre-registration interrupted Photon logs are retained for diagnosis, not
+counted as passing runs.
+
+UNITY COMPILATION AND CONSOLE
+The current production sources were compiled again using the project's Unity C#
+response/reference set: compiler exit 0. Compilation.log contains four existing
+warnings: MinigameManager.camera and PlayerActionsBehaviour.camera hide Component.camera;
+DropdownPropertyDrawer has an unused 'e'; PlayerDeathRespawn.postRespawnPickupGrace is
+assigned but unused. No new C# errors.
+
+The 85-check local run asserts zero Play Mode errors/exceptions; the 40-check Photon
+run asserts zero Play Mode exceptions. No MissingComponentException is present in
+these final logs. This is NOT a claim of an entirely empty user's Editor Console.
+Disposable test-project startup logs include licensing connection retries, API-updater
+import issues in the baseline, disabled-package/missing-script notices, pre-existing
+PlayerToolUI OnValidate SendMessage warnings, an ignored spellCastDown transition,
+and audio-listener warnings from the controlled multi-Naika fixture. The runs complete
+past those notices. The user's interactive Editor Console was not manipulated.
+
+VISUAL REVIEW — UNITY-RENDERED PNGs, NOT EXTERNAL WINDOW CAPTURES
+Inspected at 1920x1080:
+- Map23-Southern-Treasure-Unexplored.png: four gold chest markers, southern chest south
+  of Naika on black undiscovered space; secret room and entrance absent.
+- Map23-Secret-Discovered.png: the same southern chest with room and connection now
+  revealed by discovery. Other unexplored geometry remains hidden.
+- Map23-Small-Icon-Review.png: compact top-right minimap with player, enemy and carrier
+  markers, clipped correctly. No expanded-map controls visible.
+- Map23-Expanded-Icon-Review.png: unified full bounds, distinct normal/special/boss/
+  carrier icons, visited geometry and no floor selector or Scan control.
+- Map23-Overlap-Elevations.png: colocated item/chest markers remain separately visible,
+  compact height hints, opened chest marker removed.
+- Map23-Empowered-Spider.png: persistent violet/gold world aura and empowered health.
+- Map23-Recovered-Map.png: original physical Map visible after carrier death, aura off.
+All 15 final local-run PNGs are saved in this directory. The two Naika figures in the
+icon-review fixture deliberately exercise teammate markers; they are not evidence of
+a new production duplicate spawn. The dedicated Photon tests use real separate clients.
+
+Recorded expanded-panel dimensions: 1459.20 x 820.80 pixels at 1920 x 1080, 76% of each
+screen dimension (not 76% of screen area). Text/markers are compact and contained;
+existing unusual Naika Canvas transform compensation and viewport clipping remain.
+
+FILES IN THE MAP 2.3 CHANGE SET
+These are Map 2.3's production/tool paths, including resumed changes. The wider Git
+worktree also contains unrelated earlier work; that is not claimed as new Map 2.3 work.
+Assets/Scripts/DemoGameplay/Player/PlayerMapDisplay.cs
+Assets/Scripts/DemoGameplay/Player/PlayerMapDisplay.Dungeon.cs
+Assets/Scripts/DemoGameplay/Player/GameplayInputRouter.cs
+Assets/Scripts/DemoGameplay/Player/PlayerRadarAbility.cs
+Assets/Scripts/DemoGameplay/Radar/DungeonMapDefinition.cs
+Assets/Scripts/DemoGameplay/Radar/DungeonMapGraphic.cs
+Assets/Scripts/DemoGameplay/Radar/DungeonMapSceneIndex.cs
+Assets/Scripts/DemoGameplay/Radar/DungeonMapSceneIndex.cs.meta
+Assets/Scripts/DemoGameplay/Tools/ToolPickup.Map.cs
+Assets/Scripts/DemoGameplay/Tools/ToolPickup.Tracking.cs
+Assets/Scripts/DemoGameplay/Interactables/ChestInteractable.cs
+Assets/Scripts/DemoGameplay/Interactables/PressurePlateSwitch.cs
+Assets/Scripts/DemoGameplay/Dungeon/DoorController.cs
+Assets/Scripts/DemoGameplay/Dungeon/ChargeBreakableDoor.cs
+Tools/UnityMap23Tests.cs
+Tools/UnityMap23PhotonTests.cs
+Tools/UnityMap23Profile.cs
+Tools/UnityMap23LifecyclePhotonTests.cs
+
+Tools/MapReview/Map23/ contains this report, source hashes, before/after metrics and
+Profiler captures, compilation/test logs, before-source snapshots and 15 PNGs.
+No new production scene/prefab edit was needed during finalization; all authored
+Orgate data and existing runtime UI references were preserved. In this continuation,
+new code edits were confined to the supplementary test, not production gameplay.
+Focused source diff checks pass. A whole-worktree diff check still reports existing
+trailing whitespace in dirty Unity YAML scene/prefabs; those unrelated serialized
+files were deliberately not rewritten.
+
+REMAINING MANUAL / UNVERIFIED COVERAGE
+- Physical T and controller View/Share input and hands-on combat after closing the map
+  remain for the user's Editor. Method-level toggles/access/movement restoration were
+  tested; they are not mislabeled as physical input tests.
+- Photon tests cover actual reconnect/late observer reconstruction and holder disconnect,
+  not MasterClient migration, platform builds, hostile network impairment or soak tests.
+- Pooled lifecycle supplement explicitly deactivates/resets/reactivates the fixture on
+  both clients. It verifies new life identity propagation; it does not introduce or
+  certify a generic network object-pool activation protocol for other future systems.
+- Benchmarks cover a controlled stationary scene, not arbitrary moving-camera gameplay.
+- Existing unrelated warnings above remain; no blocking Map 2.3 production defect has
+  been reproduced in the completed local and principal Photon verification.
+
+SUPPLEMENTARY PHOTON LIFECYCLE RESULT
+Lifecycle-Photon-A.log: MAP23_LIFECYCLE_COMPLETE 10 (Master).
+Lifecycle-Photon-B.log: MAP23_LIFECYCLE_COMPLETE 9 (peer).
+19 additional PASS, giving 59 real-Photon assertions across the two focused suites.
+These are distinct assertions, not sums of retries. The latest run has zero Play Mode
+errors or exceptions on BOTH clients; the strict error check was retained.
+
+Three actual networked goblins receive nonempty unique authoritative life identities
+without scan requests. The holder renders exactly three enemy UI markers. A controlled
+world-position move changes the actual UI marker by more than 20 UI units and the peer
+receives the new position through the existing enemy synchronization. Death removes
+tracking and the rendered marker. Deactivate/reset/reactivate produces a fresh life
+and restores exactly three markers; both clients agree on all new identities. A real
+disconnect/reconnect reconstructs all three latest life identities without granting
+the observing peer Map access. An instrumented received-RPC counter first confirms
+that it sees tracking snapshots, then observes no new tracking snapshots for 2.3 seconds
+with an unchanged life set (more than two reconciliation intervals).
+
+Supplementary test preparation was corrected, without production changes:
+1. Separate actor spawn positions and tolerate an already successful local automatic
+   pickup before explicit assignment; the assertion still requires the exact Map holder.
+2. Wait for the reconnect milestone directly, avoiding an unflushed intermediate room
+   property immediately before disconnect.
+3. Restore the real project's Resources-loaded TMP assets in the disposable projects,
+   remap their MonoScripts to the compiled DLL, verify TMP Settings loads, then close
+   the now-unnecessary import wizard before Play Mode. The first strict run detected
+   actual TMP importer errors; they were not ignored or reclassified to manufacture a
+   pass. Diagnostic fixture logs are retained separately from the final passing logs.
+
+FINAL STATUS
+Production Map 2.3 implementation and focused local/network verification are complete
+with the manual/platform coverage limits listed above. 85 saved local checks and 59
+real-Photon checks pass. Current production compilation succeeds. No reproduced
+blocking Map 2.3 code defect remains. Physical T/controller verification remains manual.
+No commit or push performed.

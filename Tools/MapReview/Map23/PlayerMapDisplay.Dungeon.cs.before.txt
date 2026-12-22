@@ -1,0 +1,410 @@
+using Behaviors;
+using Photon.Pun;
+using UnityEngine;
+using UnityEngine.UI;
+using Unoth.DemoGameplay.Core;
+using Unoth.DemoGameplay.Combat;
+using Unoth.DemoGameplay.Radar;
+using Unoth.DemoGameplay.Tools;
+
+namespace Unoth.DemoGameplay.Player
+{
+    public partial class PlayerMapDisplay
+    {
+        [Header("Authored dungeon map")]
+        [SerializeField] private TextAsset dungeonMapAsset;
+        private DungeonMapDefinition dungeonDefinition;
+        private RectTransform expandedPanel;
+        private DungeonMapGraphic smallGraphic, expandedGraphic;
+        private Text roomLabel, closeLabel, smallHint;
+        private ToolPickup lastMapItem;
+        private float nextDiscoveryRequest;
+        private float nextConnectionRequest;
+        private string requestedRoom;
+        private bool wasNetworkRoom;
+        private bool disconnected;
+        private PlayerHealth mapHealth;
+        private bool healthSubscribed;
+        private Canvas mapCanvas;
+        private int mapCanvasSortingOrder;
+        private RectTransform projectionRoot;
+        private readonly System.Collections.Generic.List<Transform> projectionAncestors=new System.Collections.Generic.List<Transform>();
+        private readonly System.Collections.Generic.List<RectTransform> inverseScales=new System.Collections.Generic.List<RectTransform>();
+        private readonly System.Collections.Generic.List<RectTransform> inverseRotations=new System.Collections.Generic.List<RectTransform>();
+        public bool IsExpanded { get; private set; }
+        public int CurrentFloor { get; private set; } = 1;
+        public int SelectedFloor { get; private set; } = 1;
+        public int DisplayFloor => IsExpanded ? SelectedFloor : CurrentFloor;
+        private Text floorLabel;
+        public void SelectFloor(int floor)
+        {
+            if(!HasMapAccess || DungeonDefinition==null || System.Array.IndexOf(DungeonDefinition.logicalFloors,floor)<0)return;
+            SelectedFloor=floor;
+            nextMarkerRefresh=0;
+            smallGraphic?.SetVerticesDirty();expandedGraphic?.SetVerticesDirty();
+        }
+        public string CurrentMapRoomId { get; private set; }
+        public DungeonMapDefinition DungeonDefinition
+        {
+            get
+            {
+                if (dungeonDefinition == null && dungeonMapAsset != null)
+                    dungeonDefinition = DungeonMapDefinition.Load(dungeonMapAsset);
+                // Never apply Orgate coordinates to another dungeon.
+                return dungeonDefinition != null && gameObject.scene.name == dungeonDefinition.id ? dungeonDefinition : null;
+            }
+        }
+        public ToolPickup CarriedMapItem
+        {
+            get
+            {
+                if (toolHolder == null) toolHolder = GetComponent<PlayerToolHolder>();
+                int slot = toolHolder != null ? toolHolder.FindSlotContainingTool(ToolType.Radar) : -1;
+                return slot < 0 ? null : ToolPickup.FindById(toolHolder.GetPickupViewIdAtSlot(slot));
+            }
+        }
+        public bool HasMapAccess => isActiveAndEnabled && !disconnected && IsLocalPlayer && CarriedMapItem != null && CarriedMapItem.IsTaken &&
+            (GetComponent<PlayerHealth>() == null || !GetComponent<PlayerHealth>().IsDead);
+        public bool IsRoomDiscovered(string id) => CarriedMapItem != null && DungeonDefinition != null &&
+            CarriedMapItem.HasMapDiscovery(DungeonDefinition.id, id);
+        public bool CanShowRoom(MapRoom room) => room != null && IsRoomDiscovered(room.id);
+        private bool IsSecretHidden(MapRoom room) => room != null && room.secret && !IsRoomDiscovered(room.id);
+        public bool CanShowConnection(MapConnection connection)=>
+            !IsSecretHidden(DungeonDefinition.FindRoom(connection.from))&&!IsSecretHidden(DungeonDefinition.FindRoom(connection.to))&&
+            (IsRoomDiscovered(DungeonMapDefinition.ConnectionId(connection))||(IsRoomDiscovered(connection.from)&&IsRoomDiscovered(connection.to)));
+        public bool CanShowFloor(MapRoom room,MapShape floor)
+        {
+            if(!CanShowRoom(room)||floor.logicalFloor!=DisplayFloor)return false;
+            Vector2 center=Vector2.zero;foreach(var p in floor.points)center+=p;center/=floor.points.Length;
+            return !HiddenConnectionAt(new Vector3(center.x,floor.elevation,center.y));
+        }
+
+        public Rect MapWorldBounds(bool expanded)
+        {
+            if (!expanded) return new Rect(transform.position.x-10,transform.position.z-10,20,20);
+            Vector2 min=new Vector2(float.MaxValue,float.MaxValue),max=-min;
+            foreach(var room in DungeonDefinition.rooms) if(CanShowRoom(room))
+                foreach(var floor in room.floors) if(CanShowFloor(room,floor))
+                    foreach(var point in floor.points){min=Vector2.Min(min,point);max=Vector2.Max(max,point);}
+            foreach(var connection in DungeonDefinition.connections)if(connection.logicalFloor==DisplayFloor&&CanShowConnection(connection))
+                foreach(var point in connection.points){min=Vector2.Min(min,point);max=Vector2.Max(max,point);}
+            foreach(var marker in markers.Values) if(marker.Target!=null&&CanShowMapMarker(marker.Target,marker.Kind)){
+                Vector2 p=new Vector2(marker.Target.position.x,marker.Target.position.z);min=Vector2.Min(min,p);max=Vector2.Max(max,p);
+            }
+            if(min.x==float.MaxValue)return new Rect(transform.position.x-10,transform.position.z-10,20,20);
+            if(max.x-min.x<10){min.x-=5;max.x+=5;}if(max.y-min.y<10){min.y-=5;max.y+=5;}
+            return Rect.MinMaxRect(min.x-2,min.y-2,max.x+2,max.y+2);
+        }
+
+        public bool ToggleExpandedMap()
+        {
+            if(IsExpanded){CloseExpandedMap();return true;}
+            var router=GetComponent<GameplayInputRouter>();
+            if(!HasMapAccess || DungeonDefinition==null || (router!=null&&!router.IsActionAvailable(GameplayAction.Radar)))return false;
+            EnsureDungeonUI();
+            if(expandedPanel==null)return false;
+            GetComponent<PlayerBowCombat>()?.InterruptForAction();
+            IsExpanded=true;
+            SelectedFloor=CurrentFloor;
+            mapCanvas.sortingOrder=Mathf.Max(mapCanvasSortingOrder,100);
+            GetComponent<PlayerActionsBehaviour>()?.SetMovementLock(PlayerMovementLockReason.Map,true);
+            RefreshDungeonMap();
+            return true;
+        }
+
+        public void CloseExpandedMap()
+        {
+            IsExpanded=false;
+            if(mapCanvas!=null)mapCanvas.sortingOrder=mapCanvasSortingOrder;
+            GetComponent<PlayerActionsBehaviour>()?.SetMovementLock(PlayerMovementLockReason.Map,false);
+            if(expandedPanel!=null)expandedPanel.gameObject.SetActive(false);
+            if(smallGraphic!=null && markerRoot!=null) ReparentMarkers(smallGraphic.rectTransform);
+            if(mapRoot!=null)mapRoot.SetActive(HasMapAccess && DungeonDefinition!=null);
+        }
+
+        private void RefreshDungeonMap()
+        {
+            mapVisible=HasMapAccess;
+            if(!mapVisible)CloseExpandedMap();
+            if(minimapCamera!=null)minimapCamera.enabled=false;
+            if(mapRoot!=null)mapRoot.SetActive(mapVisible&&!IsExpanded);
+            if(!mapVisible){SetMarkersVisible(false);return;}
+            EnsureDungeonUI();
+            if(expandedPanel==null)return;
+            expandedPanel.gameObject.SetActive(IsExpanded);
+            ReparentMarkers((IsExpanded?expandedGraphic:smallGraphic).rectTransform);
+            LayoutDungeonUI();
+            Canvas.ForceUpdateCanvases();
+            nextMarkerRefresh=0;
+            UpdateDungeonMap();
+        }
+
+        private void UpdateDungeonMap()
+        {
+            if(wasNetworkRoom&&!PhotonNetwork.InRoom){disconnected=true;CloseExpandedMap();if(mapRoot!=null)mapRoot.SetActive(false);mapVisible=false;return;}
+            if(PhotonNetwork.InRoom)disconnected=false;
+            wasNetworkRoom=PhotonNetwork.InRoom;
+            if(!HasMapAccess){if(IsExpanded||mapVisible){CloseExpandedMap();mapVisible=false;if(mapRoot!=null)mapRoot.SetActive(false);SetMarkersVisible(false);}return;}
+            if(smallGraphic==null || !mapVisible){RefreshDungeonMap();return;}
+            var item=CarriedMapItem;
+            // Keep the last supported floor throughout a jump. Surface Y, not sprite
+            // height or a momentary airborne body position, determines the floor.
+            if(GetComponent<PlayerJumpAbility>()?.IsJumping!=true){
+                Vector3 feet=transform.position;
+                var hits=Physics.RaycastAll(feet+Vector3.up*.2f,Vector3.down,1.2f,~0,QueryTriggerInteraction.Ignore);
+                float nearest=float.MaxValue;
+                foreach(var hit in hits) if(!hit.transform.IsChildOf(transform)&&hit.normal.y>.65f&&hit.distance<nearest){feet=hit.point;nearest=hit.distance;}
+                if(nearest<float.MaxValue)CurrentFloor=DungeonDefinition.FloorAt(feet);
+            }
+            if(item!=lastMapItem){lastMapItem=item;nextDiscoveryRequest=0;}
+            var room=DungeonDefinition.RoomAt(transform.position);
+            CurrentMapRoomId=room!=null?room.id:null;
+            if(requestedRoom!=CurrentMapRoomId){requestedRoom=CurrentMapRoomId;nextDiscoveryRequest=0;}
+            if(room!=null&&!IsRoomDiscovered(room.id)&&Time.unscaledTime>=nextDiscoveryRequest){
+                nextDiscoveryRequest=Time.unscaledTime+1;
+                item.RequestMapDiscovery(toolHolder,room.id);
+            }
+            if(Time.unscaledTime>=nextConnectionRequest){
+                nextConnectionRequest=Time.unscaledTime+1;
+                var connection=DungeonDefinition.ConnectionAt(transform.position);
+                if(connection!=null&&!IsRoomDiscovered(DungeonMapDefinition.ConnectionId(connection)))item.RequestMapDiscovery(toolHolder,DungeonMapDefinition.ConnectionId(connection));
+            }
+            var router=GetComponent<GameplayInputRouter>();
+            if(IsExpanded&&router!=null){int step=router.MapFloorStep();if(step!=0){var floors=DungeonDefinition.logicalFloors;int i=System.Array.IndexOf(floors,SelectedFloor);SelectFloor(floors[(i+step+floors.Length)%floors.Length]);}}
+            string binding=router!=null?router.GetPrompt(GameplayAction.Radar):"T";
+            closeLabel.text="[ "+(router!=null?router.GetPrompt(GameplayAction.Sword):"F")+" ]  SCAN     •     [ "+binding+" ]  CLOSE MAP";
+            smallHint.text="[ "+binding+" ]  MAP";
+            roomLabel.text=room!=null&&CanShowRoom(room)?room.name.ToUpperInvariant():"PASSAGE";
+            if(floorLabel!=null)floorLabel.text="‹   "+SelectedFloor+"F   ›    PgUp / PgDn · LB / RB";
+            LayoutDungeonUI();
+            PositionDungeonMarkers();
+            if(Time.unscaledTime<nextMarkerRefresh)return;
+            nextMarkerRefresh=Time.unscaledTime+markerRefreshInterval;
+            foreach(var enemy in Unoth.DemoGameplay.Enemies.EnemyAIController.ActiveEnemies)
+                if(enemy!=null&&enemy.IsAlive&&!IsHiddenMapPosition(enemy.transform.position)){
+                    var delta=enemy.transform.position-transform.position;float range=GetComponent<PlayerRadarAbility>()?.DetectionRadius??8;
+                    if(new Vector2(delta.x,delta.z).sqrMagnitude<=range*range&&Mathf.Abs(delta.y)<=5)item.RequestEnemyTracking(toolHolder,enemy);
+                }
+            RefreshWorldMarkers();PositionDungeonMarkers();
+            smallGraphic.SetVerticesDirty();expandedGraphic.SetVerticesDirty();
+        }
+
+        public bool IsHiddenMapPosition(Vector3 position)
+        {
+            return HiddenConnectionAt(position)||IsSecretHidden(DungeonDefinition.RoomAt(position));
+        }
+        private bool HiddenConnectionAt(Vector3 position)
+        {
+            foreach(var connection in DungeonDefinition.connections)
+            {
+                if(!IsSecretHidden(DungeonDefinition.FindRoom(connection.from)) && !IsSecretHidden(DungeonDefinition.FindRoom(connection.to)))continue;
+                var p=new Vector2(position.x,position.z);
+                for(int i=1;i<connection.points.Length;i++){
+                    Vector2 a=connection.points[i-1], segment=connection.points[i]-a;
+                    float t=Mathf.Clamp01(Vector2.Dot(p-a,segment)/Mathf.Max(.001f,segment.sqrMagnitude));
+                    if(Vector2.Distance(p,a+t*segment)<connection.width*.5f+1)return true;
+                }
+            }
+            return false;
+        }
+
+        private readonly System.Collections.Generic.Dictionary<Transform,int> markerFloorCache=new System.Collections.Generic.Dictionary<Transform,int>();
+        private int markerFloorFrame=-1;
+        private readonly System.Collections.Generic.List<Unoth.DemoGameplay.Interactables.ChestInteractable> dungeonChests =
+            new System.Collections.Generic.List<Unoth.DemoGameplay.Interactables.ChestInteractable>();
+        private float nextChestInventory;
+        private System.Collections.Generic.IEnumerable<Unoth.DemoGameplay.Interactables.ChestInteractable> DungeonChests()
+        {
+            // Treasure knowledge belongs to the physical Map, not the interaction registry.
+            // Include inactive room hierarchies; keep the real component's Photon open state.
+            if (Time.unscaledTime >= nextChestInventory)
+            {
+                nextChestInventory = Time.unscaledTime + 1f;
+                dungeonChests.Clear();
+                foreach (var root in gameObject.scene.GetRootGameObjects())
+                    dungeonChests.AddRange(root.GetComponentsInChildren<Unoth.DemoGameplay.Interactables.ChestInteractable>(true));
+            }
+            return dungeonChests;
+        }
+        private int MarkerFloor(Transform target)
+        {
+            if(markerFloorFrame!=Time.frameCount){markerFloorFrame=Time.frameCount;markerFloorCache.Clear();}
+            if(markerFloorCache.TryGetValue(target,out int cached))return cached;
+            Vector3 supported=target.position;float nearest=float.MaxValue;
+            foreach(var hit in Physics.RaycastAll(target.position+Vector3.up*.1f,Vector3.down,3f,~0,QueryTriggerInteraction.Ignore)){
+                if(hit.normal.y<.7f||hit.transform.IsChildOf(target)||hit.collider.GetComponentInParent<PlayerHealth>()!=null||hit.collider.GetComponentInParent<Unoth.DemoGameplay.Enemies.EnemyAIController>()!=null||hit.collider.GetComponentInParent<ToolPickup>()!=null||hit.distance>=nearest)continue;
+                nearest=hit.distance;supported=hit.point;
+            }
+            int result=DungeonDefinition.FloorAt(supported);markerFloorCache[target]=result;return result;
+        }
+        private bool CanShowMapMarker(Transform target, MarkerKind kind)
+        {
+            int targetFloor=kind==MarkerKind.LocalPlayer?CurrentFloor:MarkerFloor(target);
+            if(targetFloor!=DisplayFloor)return false;
+            if(kind==MarkerKind.LocalPlayer)return true;
+            if(IsHiddenMapPosition(target.position))return false;
+            // Normal treasure does not require an explored (or even outlined) room.
+            if(kind==MarkerKind.Chest)return target.gameObject.scene==gameObject.scene;
+            var room=DungeonDefinition.RoomAt(target.position);
+            // Positions outside authored space are not an information leak at dungeon edges.
+            if(room==null&&kind!=MarkerKind.LocalPlayer&&kind!=MarkerKind.Teammate)return false;
+            if(kind==MarkerKind.LocalPlayer||kind==MarkerKind.Teammate)return true;
+            var enemy=target.GetComponent<Unoth.DemoGameplay.Enemies.EnemyAIController>();
+            if(enemy!=null)return CarriedMapItem!=null&&CarriedMapItem.TracksEnemy(enemy);
+            float radius=GetComponent<PlayerRadarAbility>()?.DetectionRadius??8f;
+            Vector3 delta=target.position-transform.position;
+            return new Vector2(delta.x,delta.z).sqrMagnitude<=radius*radius && Mathf.Abs(delta.y)<=5;
+        }
+
+        private void PositionDungeonMarkers()
+        {
+            var graphic=IsExpanded?expandedGraphic:smallGraphic;
+            if(graphic==null)return;
+            foreach(var marker in markers.Values){
+                bool visible=HasMapAccess&&marker.Target!=null&&CanShowMapMarker(marker.Target,marker.Kind);
+                Vector2 position=visible?graphic.Project(new Vector2(marker.Target.position.x,marker.Target.position.z)):Vector2.zero;
+                visible&=graphic.rectTransform.rect.Contains(position);
+                marker.Image.enabled=visible;
+                if(!visible)continue;
+                marker.Rect.anchoredPosition=position;
+                marker.Rect.sizeDelta=Vector2.one*(marker.Kind==MarkerKind.LocalPlayer?16:14);
+                if(marker.Kind==MarkerKind.LocalPlayer||marker.Kind==MarkerKind.Teammate){
+                    Vector3 facing=MarkerFacing(marker.Target);
+                    marker.Rect.localRotation=Quaternion.Euler(0,0,Mathf.Atan2(facing.z,facing.x)*Mathf.Rad2Deg-90);
+                }else marker.Rect.localRotation=Quaternion.identity;
+            }
+            // Keep the local arrow above nearby chest/item markers.
+            foreach(var marker in markers.Values)if(marker.Kind==MarkerKind.LocalPlayer)marker.Rect.SetAsLastSibling();
+        }
+
+        private void ReparentMarkers(RectTransform parent)
+        {
+            markerRoot.SetParent(parent,false);
+            markerRoot.anchorMin=Vector2.zero;markerRoot.anchorMax=Vector2.one;
+            markerRoot.offsetMin=markerRoot.offsetMax=Vector2.zero;
+            markerRoot.localRotation=Quaternion.identity;markerRoot.localScale=Vector3.one;
+        }
+
+        private void EnsureDungeonUI()
+        {
+            if(smallGraphic!=null)return;
+            EnsureMarkerOverlay();
+            if(mapImage==null||markerRoot==null)return;
+            Canvas canvas=mapRoot.GetComponentInParent<Canvas>();
+            if(canvas==null)return;
+            mapCanvas=canvas;mapCanvasSortingOrder=canvas.sortingOrder;
+            // Cancel inherited scale AND rotation in reverse order. A single inverse
+            // scale cannot cancel the shear caused by Naika's non-uniform ancestors.
+            Transform projectionParent=canvas.transform;
+            for(Transform ancestor=canvas.transform;ancestor!=null;ancestor=ancestor.parent){
+                projectionAncestors.Add(ancestor);
+                var inverseScale=MakeRect(projectionParent,"MapInverseScale");inverseScales.Add(inverseScale);
+                var inverseRotation=MakeRect(inverseScale,"MapInverseRotation");inverseRotations.Add(inverseRotation);
+                projectionParent=inverseRotation;
+            }
+            projectionRoot=(RectTransform)projectionParent;
+            if(!healthSubscribed){mapHealth=GetComponent<PlayerHealth>();if(mapHealth!=null){mapHealth.Died+=CloseExpandedMap;healthSubscribed=true;}}
+            mapImage.enabled=false;
+            // Existing minimap used a tiny, tilted, inherited transform. Normalize only its UI root.
+            var root=(RectTransform)mapRoot.transform;
+            root.SetParent(projectionRoot,false);
+            root.anchorMin=root.anchorMax=new Vector2(1,1);root.pivot=new Vector2(1,1);
+            root.localScale=Vector3.one;root.localRotation=Quaternion.identity;
+            root.sizeDelta=new Vector2(190,210);root.anchoredPosition=new Vector2(-24,-24);
+            var border=mapRoot.GetComponent<Image>();if(border!=null){border.sprite=null;border.color=new Color(.09f,.10f,.10f,.96f);}
+            var rect=mapImage.rectTransform;rect.localRotation=Quaternion.identity;rect.localScale=Vector3.one;
+            rect.anchorMin=Vector2.zero;rect.anchorMax=Vector2.one;rect.offsetMin=new Vector2(8,30);rect.offsetMax=new Vector2(-8,-8);
+            smallGraphic=MakeGraphic(rect,"DungeonSmall",false);
+            smallHint=MakeText(root,"MapHint",13,TextAnchor.MiddleCenter,new Color(.80f,.74f,.57f));
+            Place(smallHint.rectTransform,new Vector2(0,0),new Vector2(1,0),new Vector2(0,0),new Vector2(0,28));
+
+            expandedPanel=MakeRect(projectionRoot,"DungeonMapExpanded");
+            expandedPanel.anchorMin=new Vector2(.12f,.12f);expandedPanel.anchorMax=new Vector2(.88f,.88f);
+            expandedPanel.offsetMin=expandedPanel.offsetMax=Vector2.zero;
+            var background=expandedPanel.gameObject.AddComponent<Image>();background.color=new Color(.055f,.065f,.065f,.98f);
+            background.raycastTarget=true;
+            var edge=expandedPanel.gameObject.AddComponent<Outline>();edge.effectColor=new Color(.66f,.55f,.32f);edge.effectDistance=new Vector2(2,-2);
+            var title=MakeText(expandedPanel,"Title",25,TextAnchor.MiddleLeft,new Color(.87f,.79f,.59f));
+            title.text=DungeonDefinition.title.ToUpperInvariant();
+            Place(title.rectTransform,new Vector2(0,1),new Vector2(.5f,1),new Vector2(24,-52),new Vector2(0,-8));
+            roomLabel=MakeText(expandedPanel,"Room",14,TextAnchor.MiddleRight,new Color(.63f,.78f,.72f));
+            Place(roomLabel.rectTransform,new Vector2(.5f,1),Vector2.one,new Vector2(0,-52),new Vector2(-24,-8));
+            floorLabel=MakeText(expandedPanel,"FloorSelector",13,TextAnchor.MiddleCenter,new Color(.87f,.79f,.59f));
+            Place(floorLabel.rectTransform,new Vector2(.25f,1),new Vector2(.75f,1),new Vector2(0,-78),new Vector2(0,-48));
+            foreach(int floor in DungeonDefinition.logicalFloors){
+                int choice=floor;var buttonRect=MakeRect(expandedPanel,"Floor"+floor);
+                Place(buttonRect,new Vector2(0,1),new Vector2(0,1),new Vector2(24+(floor-1)*45,-82),new Vector2(64+(floor-1)*45,-54));
+                buttonRect.gameObject.AddComponent<Image>().color=new Color(.2f,.25f,.23f);
+                var button=buttonRect.gameObject.AddComponent<Button>();button.onClick.AddListener(()=>SelectFloor(choice));
+                var label=MakeText(buttonRect,"Label",13,TextAnchor.MiddleCenter,Color.white);label.text=floor+"F";
+                Place(label.rectTransform,Vector2.zero,Vector2.one,Vector2.zero,Vector2.zero);
+            }
+            var field=MakeRect(expandedPanel,"Floorplan");field.anchorMin=Vector2.zero;field.anchorMax=Vector2.one;
+            field.offsetMin=new Vector2(24,76);field.offsetMax=new Vector2(-24,-88);
+            expandedGraphic=MakeGraphic(field,"DungeonPlan",true);
+            var legend=MakeText(expandedPanel,"Legend",13,TextAnchor.MiddleCenter,new Color(.75f,.72f,.63f));
+            legend.text="<color=#50CDFF>▲ YOU</color>     <color=#41DC9B>● ALLY</color>     <color=#F55055>ENEMY</color>     <color=#F5BE41>CHEST</color>     <color=#50DFFF>ITEM</color>     <color=#C570FF>LOOT CARRIER</color>";
+            Place(legend.rectTransform,Vector2.zero,new Vector2(1,0),new Vector2(20,38),new Vector2(-20,66));
+            closeLabel=MakeText(expandedPanel,"Close",14,TextAnchor.MiddleCenter,new Color(.87f,.79f,.59f));
+            Place(closeLabel.rectTransform,Vector2.zero,new Vector2(1,0),new Vector2(20,8),new Vector2(-20,36));
+            expandedPanel.gameObject.SetActive(false);
+            ReparentMarkers(smallGraphic.rectTransform);
+            LayoutDungeonUI();
+            Canvas.preWillRenderCanvases+=SyncDungeonCanvas;
+        }
+
+        private void SyncDungeonCanvas(){if(isActiveAndEnabled&&HasMapAccess&&expandedPanel!=null){LayoutDungeonUI();PositionDungeonMarkers();}}
+
+        private void LayoutDungeonUI()
+        {
+            if(expandedPanel==null)return;
+            var canvas=expandedPanel.GetComponentInParent<Canvas>();
+            for(int i=0;i<projectionAncestors.Count;i++){
+                Vector3 s=projectionAncestors[i].localScale;
+                inverseScales[i].localScale=new Vector3(Mathf.Abs(s.x)>.000001f?1/s.x:1,Mathf.Abs(s.y)>.000001f?1/s.y:1,Mathf.Abs(s.z)>.000001f?1/s.z:1);
+                inverseRotations[i].localRotation=Quaternion.Inverse(projectionAncestors[i].localRotation);
+            }
+            var parent=projectionRoot;
+            Camera uiCamera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
+            float width=uiCamera!=null?uiCamera.pixelWidth:Screen.width,height=uiCamera!=null?uiCamera.pixelHeight:Screen.height;
+            float scale=Mathf.Clamp(height/1080f,.65f,1.5f);
+            expandedPanel.anchorMin=expandedPanel.anchorMax=new Vector2(.5f,.5f);
+            expandedPanel.pivot=new Vector2(.5f,.5f);
+            expandedPanel.sizeDelta=new Vector2(width*.76f/scale,height*.76f/scale);
+            AlignMapRect(expandedPanel,parent,uiCamera,new Vector2(width*.5f,height*.5f),scale,canvas.planeDistance);
+            var small=(RectTransform)mapRoot.transform;
+            small.anchorMin=small.anchorMax=new Vector2(.5f,.5f);small.pivot=new Vector2(1,1);
+            AlignMapRect(small,parent,uiCamera,new Vector2(width-24*scale,height-24*scale),scale,canvas.planeDistance);
+        }
+
+        private static void AlignMapRect(RectTransform rect,RectTransform parent,Camera camera,Vector2 screen,float scale,float depth)
+        {
+            rect.localScale=Vector3.one;
+            if(camera!=null){
+                rect.rotation=camera.transform.rotation;
+                rect.position=camera.ScreenToWorldPoint(new Vector3(screen.x,screen.y,Mathf.Max(depth,camera.nearClipPlane+.01f)));
+            }else{
+                rect.localRotation=Quaternion.identity;
+                if(RectTransformUtility.ScreenPointToLocalPointInRectangle(parent,screen,null,out Vector2 local))rect.anchoredPosition=local;
+            }
+            Vector2 origin=RectTransformUtility.WorldToScreenPoint(camera,rect.position);
+            float x=Vector2.Distance(origin,RectTransformUtility.WorldToScreenPoint(camera,rect.TransformPoint(Vector3.right)));
+            float y=Vector2.Distance(origin,RectTransformUtility.WorldToScreenPoint(camera,rect.TransformPoint(Vector3.up)));
+            if(x>.0001f&&y>.0001f)rect.localScale=new Vector3(scale/x,scale/y,1);
+        }
+
+        private DungeonMapGraphic MakeGraphic(RectTransform parent,string label,bool expanded)
+        {
+            if(parent.GetComponent<RectMask2D>()==null)parent.gameObject.AddComponent<RectMask2D>();
+            var rect=MakeRect(parent,label);rect.anchorMin=Vector2.zero;rect.anchorMax=Vector2.one;rect.offsetMin=rect.offsetMax=Vector2.zero;
+            rect.gameObject.SetActive(false);
+            rect.gameObject.AddComponent<RectMask2D>();
+            var graphic=rect.gameObject.AddComponent<DungeonMapGraphic>();graphic.Owner=this;graphic.Expanded=expanded;graphic.raycastTarget=false;
+            rect.gameObject.SetActive(true);
+            return graphic;
+        }
+        private static RectTransform MakeRect(Transform parent,string label){var rect=new GameObject(label,typeof(RectTransform)).GetComponent<RectTransform>();rect.SetParent(parent,false);rect.gameObject.layer=parent.gameObject.layer;return rect;}
+        private static Text MakeText(Transform parent,string label,int size,TextAnchor alignment,Color color){var rect=MakeRect(parent,label);var text=rect.gameObject.AddComponent<Text>();text.font=Resources.GetBuiltinResource<Font>("Arial.ttf");text.fontSize=size;text.alignment=alignment;text.color=color;text.raycastTarget=false;return text;}
+        private static void Place(RectTransform rect,Vector2 min,Vector2 max,Vector2 offsetMin,Vector2 offsetMax){rect.anchorMin=min;rect.anchorMax=max;rect.offsetMin=offsetMin;rect.offsetMax=offsetMax;}
+    }
+}

@@ -1,0 +1,6 @@
+MAP 2.4 CHECKPOINT — 2026-11-22
+User redirected work explicitly to stairs and enemy lighting before final Map 2.4 verification.
+Production changes saved: ToolPickup.Map.cs (authored levels/radii 24/32/44/56), PlayerMapDisplay.Dungeon.cs (player-centered viewport, range filtering, cached Canvas reference), PlayerMapDisplay.cs (eligible registry independent of range), DungeonMapGraphic.cs (affine cached stream reprojection).
+58 local checks passed, screenshots reviewed. Photon principal run completed 40 (22 peer in A, 18 Master in B); see logs. Supplementary Map24LifecyclePhoton tests written but NOT run. No final claim of Map 2.4 completion.
+Eight profile phases saved in Profile/*.csv: expanded update .0535 ms, total 28.85 KiB/frame; movement .1409 ms map update, 2.6546 ms geometry, 256.79 KiB/frame. Movement comparison against Map 2.3 still pending. Static profile has no repeated geometry callbacks.
+Outstanding Map 2.4: supplementary lifecycle/range Photon run, comparable moving profile, weapon/inventory regression, final report. Physical keys/controllers remain manual. No commit/push.
