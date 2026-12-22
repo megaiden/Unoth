@@ -1,0 +1,93 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using Unoth.DemoGameplay.Player;
+
+namespace Unoth.DemoGameplay.Radar
+{
+    [RequireComponent(typeof(CanvasRenderer))]
+    public sealed class DungeonMapGraphic : MaskableGraphic
+    {
+        public PlayerMapDisplay Owner { get; set; }
+        public bool Expanded { get; set; }
+        private int boundsFrame=-1,boundsFloor;
+        private Rect projectionBounds;
+        public Vector2 Project(Vector2 world)
+        {
+            if(boundsFrame!=Time.frameCount||boundsFloor!=Owner.DisplayFloor){projectionBounds=Owner.MapWorldBounds(Expanded);boundsFrame=Time.frameCount;boundsFloor=Owner.DisplayFloor;}
+            Rect bounds=projectionBounds, canvas=rectTransform.rect;
+            float scale=Mathf.Min((canvas.width-16)/bounds.width,(canvas.height-16)/bounds.height);
+            return canvas.center+(world-bounds.center)*scale;
+        }
+        protected override void OnPopulateMesh(VertexHelper vh)
+        {
+            vh.Clear();
+            if(Owner==null || !Owner.HasMapAccess || Owner.DungeonDefinition==null)return;
+            var map=Owner.DungeonDefinition;
+            foreach(var connection in map.connections){
+                if(connection.logicalFloor!=Owner.DisplayFloor)continue;
+                if(!Owner.CanShowConnection(connection))continue;
+                for(int i=1;i<connection.points.Length;i++){
+                    Vector2 a=Project(connection.points[i-1]),b=Project(connection.points[i]);
+                    float scale=Vector2.Distance(Project(Vector2.zero),Project(Vector2.right));
+                    Line(vh,a,b,Mathf.Max(2,connection.width*scale),new Color(.37f,.35f,.29f));
+                    if(connection.stairs){
+                        Vector2 normal=new Vector2(-(b-a).y,(b-a).x).normalized*3;
+                        for(int j=1;j<5;j++){Vector2 c=Vector2.Lerp(a,b,j/5f);Line(vh,c-normal,c+normal,1.1f,new Color(.72f,.66f,.47f));}
+                    }
+                    else if(connection.doorway && Expanded){
+                        Vector2 center=(a+b)*.5f, normal=new Vector2(-(b-a).y,(b-a).x).normalized*4;
+                        Line(vh,center-normal,center+normal,3,new Color(.72f,.61f,.39f));
+                    }
+                }
+            }
+            foreach(var room in map.rooms){
+                if(!Owner.CanShowRoom(room))continue;
+                bool visited=Owner.IsRoomDiscovered(room.id), current=Owner.CurrentMapRoomId==room.id;
+                if(Owner.DisplayFloor==1)Polygon(vh,room.outline,new Color(.075f,.085f,.085f));
+                foreach(var floor in room.floors)
+                    if(Owner.CanShowFloor(room,floor))Polygon(vh,floor.points,current?new Color(.30f,.37f,.34f):new Color(.35f,.34f,.29f));
+                Color edge=current?new Color(.61f,.77f,.68f):visited?new Color(.66f,.62f,.49f):new Color(.37f,.38f,.33f);
+                if(Owner.DisplayFloor==1)for(int i=0;i<room.outline.Length;i++)Line(vh,Project(room.outline[i]),Project(room.outline[(i+1)%room.outline.Length]),Expanded?2:1,edge);
+                foreach(var floor in room.floors)if(floor.raised && Owner.CanShowFloor(room,floor) && Owner.DisplayFloor==1)
+                    for(int i=0;i<floor.points.Length;i++)Line(vh,Project(floor.points[i]),Project(floor.points[(i+1)%floor.points.Length]),1,new Color(.55f,.53f,.42f));
+                if(room.stairs!=null)foreach(var stair in room.stairs){
+                    Vector2 center=Project(stair);
+                    for(int j=-2;j<=2;j++)Line(vh,center+new Vector2(-4,j*2),center+new Vector2(4,j*2),1,new Color(.8f,.72f,.52f));
+                }
+            }
+        }
+        static void Line(VertexHelper vh,Vector2 a,Vector2 b,float width,Color color)
+        {
+            Vector2 normal=new Vector2(-(b-a).y,(b-a).x).normalized*width*.5f;
+            int start=vh.currentVertCount;
+            vh.AddVert(a-normal,color,Vector2.zero);vh.AddVert(a+normal,color,Vector2.zero);
+            vh.AddVert(b+normal,color,Vector2.zero);vh.AddVert(b-normal,color,Vector2.zero);
+            vh.AddTriangle(start,start+1,start+2);vh.AddTriangle(start,start+2,start+3);
+        }
+        void Polygon(VertexHelper vh,Vector2[] world,Color color)
+        {
+            if(world==null || world.Length<3)return;
+            var points=new List<Vector2>();foreach(var p in world)points.Add(Project(p));
+            float area=0;for(int i=0;i<points.Count;i++){var a=points[i];var b=points[(i+1)%points.Count];area+=a.x*b.y-b.x*a.y;}
+            if(area<0)points.Reverse();
+            int offset=vh.currentVertCount;foreach(var p in points)vh.AddVert(p,color,Vector2.zero);
+            var indices=new List<int>();for(int i=0;i<points.Count;i++)indices.Add(i);
+            int budget=points.Count*points.Count;
+            while(indices.Count>2 && budget-->0){
+                bool removed=false;
+                for(int i=0;i<indices.Count;i++){
+                    int a=indices[(i+indices.Count-1)%indices.Count],b=indices[i],c=indices[(i+1)%indices.Count];
+                    if(Cross(points[b]-points[a],points[c]-points[b])<=.0001f)continue;
+                    bool contains=false;
+                    foreach(int p in indices)if(p!=a&&p!=b&&p!=c&&InTriangle(points[p],points[a],points[b],points[c])){contains=true;break;}
+                    if(contains)continue;
+                    vh.AddTriangle(offset+a,offset+b,offset+c);indices.RemoveAt(i);removed=true;break;
+                }
+                if(!removed)break;
+            }
+        }
+        static float Cross(Vector2 a,Vector2 b)=>a.x*b.y-a.y*b.x;
+        static bool InTriangle(Vector2 p,Vector2 a,Vector2 b,Vector2 c)=>Cross(b-a,p-a)>=0&&Cross(c-b,p-b)>=0&&Cross(a-c,p-c)>=0;
+    }
+}

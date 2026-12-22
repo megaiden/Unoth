@@ -1,0 +1,76 @@
+UNOTH - Final verification continuation - 2026-10-28
+
+Scope of this continuation
+- Preserved all existing gameplay code, Glove artwork/prefabs, audio, spider tuning,
+  animation assets and unrelated dirty working-tree changes. No commit or push.
+- Restored missing saved Naika.prefab wiring: ActionVisual sampling Animator,
+  GripFeet renderer/Animator, ActionLamp renderer with existing item sprite,
+  presentation renderer references, compatible four NaikaReach clips, and HUD owner.
+- Sampling Animators intentionally have no controller: existing clips are sampled
+  explicitly. Root motion is disabled; the gameplay root is not animated by them.
+- Added VerifyReleaseAndRender to the existing integration harness for focused
+  release checks without repeating the previously passing full integration suite.
+- Removed two trailing spaces in the presentation prefab block. Final diff check clean.
+
+Already present and retained
+- Selected Lamp eligibility, shared contextual dispatch/HUD resolver, per-frame
+  interaction press consumption, nested-player HUD owner binding.
+- E toggles grip; walking into an ungripped cube does not push it. Coordinated
+  push/pull/lateral collision and support checks; stationary/blocked grip retained.
+- Procedural directional jump and grip presentation, compatible NaikaReach clips,
+  weapon-free (no sword) Lamp action and handle-relative lamp sprite attachment.
+- Existing KeyDoor automatic behavior remains independent of the contextual E path.
+
+Previous rejected operation
+- ValidateGameplayPolish.py already contained the final saved checks when resumed:
+  visual renderer/Animator references, HUD owner, unified toggle dispatch and
+  compatible NaikaReach sprite references. No validator edit was needed this turn.
+- The previous test execution was rejected because automatic approval review could
+  not run after workspace credits ran out, not because the change was unsafe.
+- This continuation requested ordinary approval again; no review bypass was used.
+
+Executed checks in this continuation
+1. RunGameplayPolishChecks.ps1 -Suites Integration
+   - 12/12 static checks passed.
+   - Current gameplay assembly compiled successfully with three existing warnings:
+     PlayerActionsBehaviour.camera and MinigameManager.camera hide Component.camera;
+     DropdownPropertyDrawer has an unused exception variable.
+   - UNOTH_INTEGRATION_TESTS_PASS 145.
+   - Covers real pickup-backed Lamp/Glove inventory, selected-item eligibility,
+     matching HUD E prompts under a nested player hierarchy, toggle/reacquire,
+     no automatic push, push/pull in cardinal directions, lateral pair offsets,
+     blocked movement/recovery, item switch/drop, pressure plates and imported
+     Orgate floor/edge meshes (20 colliders), real directional animation sampling.
+   - Isolated Unity import logged API-updater failures for copied dependency DLLs;
+     these did not prevent compilation/execution or the 145 passing assertions.
+2. VerifyReleaseAndRender in the same isolated Unity project, with graphics enabled
+   - UNOTH_RELEASE_CHECKS_PASS 7.
+   - Active grip releases on Stunned, Webbed, Dead, disconnect, simulated competing
+     lease, and unanswered authority request timeout; real Glove fixture validated.
+   - UNOTH_VISUAL_PREVIEW generated DirectionalPresentation.png; inspected manually.
+   - Four facing directions, jump phases, push/pull/blocked poses and Lamp gesture.
+     Correct Naika hair/clothes now render; separate visual sprites/feet are visible.
+3. git diff --check passed after whitespace cleanup.
+4. Orgate remained byte-identical to this continuation's initial snapshot:
+   SHA256 D5355BD4FE647A66B3E8D5C1D807214C31B0B16F53BA00123E255C209B24D49E.
+
+Evidence (temporary Unity output, may be cleared by the editor)
+- Temp/GameplayPolish/IntegrationTests.log
+- Temp/GameplayPolish/VisualPreview.log
+- Temp/GameplayPolish/DirectionalPresentation.png
+
+Limits / remaining manual verification
+- No full Orgate Play Mode playthrough or real keyboard/gamepad injection ran.
+  Interaction tests invoke actual dispatch; press de-duplication is source-checked.
+- Pressure plates use geometric overlaps plus explicit trigger callback invocation,
+  not a full native Play Mode trigger lifecycle. Existing latching behavior retained.
+- Prefab references were statically verified; the isolated runtime harness constructs
+  equivalent visual objects and imports the actual clips, not the full player prefab.
+- The render is an isolated front-facing grid, not Orgate camera/lighting or video.
+  Depth somersaults remain flat-sprite rotations; convincing foreshortened/tucked
+  animation needs dedicated artwork. Grip effort remains procedural existing art.
+- No two-client Photon connection, latency, simultaneous-grab, host migration or
+  late-join transport test ran. Competing ownership above is simulated lease state.
+  Review of authority guards is not proof of live multiplayer behavior.
+- Therefore automated verification is finished, but final visual acceptance and
+  live multiplayer acceptance remain pending; do not call the entire polish complete.
