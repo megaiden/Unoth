@@ -1,0 +1,11 @@
+MAP_PHOTON_PASS Actual Orgate and actual Naika map reference on independent client
+MAP_PHOTON_PASS Non-carrier has no UI access
+MAP_PHOTON_PASS Master assigns physical network Map
+MAP_PHOTON_PASS Owner discovers entry on item
+MAP_PHOTON_PASS Owner opens local overlay
+MAP_PHOTON_PASS Owner opens discovered map before transfer
+MAP_PHOTON_PASS Drop open map uses authoritative inventory path
+MAP_PHOTON_PASS Former owner loses UI and map lock
+MAP_PHOTON_PASS Transfer retains discoveries without granting former owner UI
+MAP_PHOTON_PASS No Play Mode exceptions on network client
+MAP_PHOTON_COMPLETE 10

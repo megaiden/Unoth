@@ -1,0 +1,1 @@
+PASS: all 16 authored GameObjects and their complete components are byte-equivalent to the pre-feature snapshot. All 16 baked footprints reference the original colliders. Exactly one map-only bridge component; no old world-reveal setting.

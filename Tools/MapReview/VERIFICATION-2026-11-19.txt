@@ -1,0 +1,161 @@
+UNOTH — Dungeon Map 2.0: corrección de UI y verificación
+19 de noviembre de 2026
+
+RESULTADO
+Se corrigió MissingComponentException en DungeonSmall/DungeonPlan y se terminó
+el ajuste de proyección del mapa sobre el Canvas existente de Naika.
+Las capturas finales proceden de Unity 2021.2.0f1 en Play Mode, con la escena
+Orgate y el prefab Naika reales copiados a la infraestructura de pruebas existente.
+Se abrieron e inspeccionaron las imágenes, no solo las aserciones.
+
+CAUSA EXACTA
+En com.unity.ugui@1.0.0, Graphic exige RectTransform, pero MaskableGraphic no exige
+CanvasRenderer. Image sí declara esa dependencia explícitamente. DungeonMapGraphic
+heredaba de MaskableGraphic sin declararla y se añadía a un GameObject que solo
+tenía RectTransform y RectMask2D. Al ejecutar el recorte, SetClipRect intentaba usar
+un CanvasRenderer inexistente.
+
+DungeonMapGraphic ahora declara RequireComponent(typeof(CanvasRenderer)).
+La fábrica crea el gráfico inactivo, asigna Owner/Expanded y lo activa después.
+Unity añade exactamente un renderer; no se deshabilitó el clipping.
+Las pruebas inspeccionan los Graphic reales del prefab y la jerarquía generada,
+incluidos DungeonSmall y DungeonPlan, y exigen un único CanvasRenderer por gráfico.
+
+ESCALA Y CICLO DE VIDA
+La escala desigual de los ancestros de Naika combinada con su rotación producía
+deformación de perspectiva. Compensar únicamente la escala vertical no corregía
+el trapecio. Los contenedores del mapa cancelan las escalas y rotaciones heredadas
+en orden inverso dentro del mismo Canvas. No se crea ningún Canvas adicional.
+Después se alinea cada modo con la cámara y se mide su proyección horizontal y
+vertical real. El CanvasScaler existente permanece configurado como estaba.
+La proyección también se actualiza antes de renderizar el Canvas para los cambios
+de resolución/cámara. El evento se desregistra al destruir el componente.
+
+Abrir el panel eleva temporalmente el orden del Canvas y cerrarlo restaura el valor
+anterior. El comando de silueta de oclusión, que se dibuja después de transparencias,
+omite únicamente la silueta mientras el mapa local está ampliado. La detección y
+el desvanecimiento de paredes continúan; la silueta vuelve al cerrar el mapa.
+Los marcadores se recolocan al cambiar de modo y antes del render, evitando una
+flecha momentáneamente centrada al abrir desde otra habitación.
+
+MEDIDAS DE CAPTURAS FINALES
+1920x1080: panel 1459.20 x 820.80 px (76% de ancho y alto).
+1280x720: panel 972.80 x 547.20 px (76% de ancho y alto).
+Transferencia a otro jugador offline, 1920x1080: 1459.21 x 820.81 px.
+Las diferencias centesimales son precisión de proyección.
+Minimapa a 1080p: contenedor 190x210 px; flecha y tipografía compactas.
+
+CAPTURAS INSPECCIONADAS (misma carpeta que este informe)
+A-Small-Map.png: minimapa dentro de su contenedor, sin etiquetas gigantes.
+B-Expanded-Map.png: plano ampliado con márgenes, leyenda y controles.
+C-Distant-Room.png: habitación noreste resaltada y flecha en esa habitación;
+  la silueta de Naika ya no tapa el plano.
+C-Distant-1280.png: versión 1280x720 sin deformación ni recortes de textos.
+D-Secret-Hidden.png: no aparece la habitación secreta del sur ni su conexión.
+E-Secret-Discovered.png: habitación y conexión descubiertas; cofre cercano visible.
+F-No-Map.png: no hay minimapa ni panel para un jugador sin el objeto.
+G-Transferred-Map-Offline.png: segundo portador conserva el secreto descubierto.
+G es transferencia offline; no se presenta como captura de la prueba Photon.
+
+DATOS Y POSESIÓN CONSERVADOS
+No se regeneraron las 13 zonas ni sus 14 conexiones en esta continuación.
+Se comprobaron IDs únicos, referencias de conexiones válidas y exactamente una
+zona secreta. La definición permanece asignada al componente del prefab Naika.
+OrgateMap.json SHA256:
+0A6CFFCA7E919378A21A5237093996EFD0D2B724CA1507FF975ECC0AF0F90E60
+
+La posesión de ToolType.Radar, independiente del slot seleccionado, determina el
+acceso local. La entrada física en la habitación secreta registra el descubrimiento
+en el ToolPickup; acercarse por el pasillo no la revela anticipadamente.
+El secreto no contribuye al encuadre ampliado hasta descubrirse. Sus marcadores y
+conexión se filtran con la misma visibilidad. El cofre cercano aparece después.
+
+Se verificaron 20 ciclos de abrir/soltar/recoger sin bloqueo de controles restante,
+transferencia del MISMO objeto conservando descubrimientos, pérdida de acceso del
+antiguo dueño y cierre por muerte. Cerrar el mapa conserva el bloqueo de stun
+independiente. El tiempo de simulación no se pausa.
+
+CONTROLES
+T / Xbox VIEW / PlayStation SHARE: abrir/cerrar con el router existente.
+Rewired usa center1 para el botón del mapa y conserva el fallback configurado.
+Dentro del mapa, F / X / cuadrado ejecuta el escaneo existente; abrir el mapa solo
+no envía un RPC de escaneo. Se bloquean acciones de combate, selección, movimiento,
+recogida y soltar por entrada mientras el panel tiene foco. La pérdida autoritativa
+del objeto sigue pudiendo cerrar el panel. No se alteraron R de lámpara ni E de guante.
+Las etiquetas T/VIEW/SHARE y los estados de apertura/cierre se comprobaron en código
+en Play Mode. No se probaron pulsaciones físicas con hardware Xbox/PlayStation.
+
+PRUEBAS EJECUTADAS
+1. UnityOrgateMapTests.Run — 188 aserciones aprobadas, Play Mode en Orgate real.
+   Incluye jerarquía Graphic/CanvasRenderer, dimensiones en ambas resoluciones,
+   propiedad, secreto, marcadores, foco, muerte, transferencia y 20 ciclos de drop.
+   Registro: Map-PlayMode.log.
+2. UnityMapPhotonTests.Run — DOS procesos Unity independientes conectados a Photon.
+   12 aserciones en el cliente receptor + 10 en el portador inicial: 22 aprobadas.
+   La elección de MasterClient fue dinámica; los nombres A/B son nombres de archivo,
+   no garantías de quién fue MasterClient.
+   Registros: Photon-Client-A.log y Photon-Client-B.log.
+3. UnityPlayerWeaponsTests.BowMap — 37 aprobadas: orientación existente del minimapa
+   y estado de orientación transportado por el paquete PUN del arco.
+4. UnityPlayerWeaponsTests.BowUser — 181 aprobadas: regresiones de arco/inventario,
+   acciones coexistentes y uso inmediato de lámpara tras recogerla.
+5. UnityCameraOcclusionTests.VerifyFinal — 48 aprobadas: regresiones de oclusión.
+
+PHOTON, ALCANCE REAL
+Se comprobó en dos clientes: carga de Orgate/Naika, ausencia de acceso sin Map,
+asignación autoritativa del objeto, descubrimiento inicial, panel solo local,
+snapshot del secreto recibido sin otorgar UI al no-portador, drop con panel abierto,
+recogida del mismo objeto mediante RPC_RequestPickup desde el segundo cliente,
+transferencia del conjunto de descubrimientos y restauración de movimiento al cerrar.
+Ambos clientes permanecieron conectados y terminaron sin excepciones de Play Mode.
+El estado de red probado es el de esta implementación; no se sustituyó por una
+simulación de PhotonStream para afirmar que hubo transferencia real.
+
+RESULTADO DE CONSOLA Y LÍMITES
+Prueba final de mapa: 0 MissingComponentException, 0 excepciones de Play Mode y
+0 errores nuevos de UI registrados por el monitor de logs.
+Clientes Photon: 0 excepciones de Play Mode; el montaje conservó avisos de múltiples
+AudioListener de las cámaras de la escena. No se afirma que todos los avisos del
+proyecto hayan sido eliminados. El compilador mantiene cuatro avisos previos.
+Se usaron logs de los Unity Editor de pruebas. No se limpió ni se inspeccionó
+manualmente la ventana Console de la sesión interactiva del usuario.
+
+No se verificaron aún con esta prueba de mapa: entrada tardía tras cambio de master,
+reconexión, migración de anfitrión, desconexión del portador ni mandos físicos.
+El recorrido se controla mediante posiciones y acciones reproducibles en Play Mode;
+no equivale a una partida manual completa. Para estabilizar las capturas se desactivan
+bootstrap/IA de la copia de prueba y se controla el Rigidbody de los actores. No se
+modificó la escena fuente para ello. No se afirma haber repetido las pruebas antiguas
+de combate multijugador, puertas, hielo o presión en esta continuación.
+
+ARCHIVOS DE PRODUCCIÓN CORREGIDOS EN ESTA CONTINUACIÓN
+Assets/Scripts/DemoGameplay/Radar/DungeonMapGraphic.cs
+  Dependencia explícita CanvasRenderer.
+Assets/Scripts/DemoGameplay/Player/PlayerMapDisplay.Dungeon.cs
+  Inicialización inactiva, compensación de transformaciones heredadas, actualización
+  de proyección y marcadores, orden temporal del Canvas.
+Assets/Scripts/DemoGameplay/Player/PlayerMapDisplay.cs
+  Desregistro del evento de presentación al destruir el componente.
+Assets/Scripts/DemoGameplay/Player/LocalCameraOcclusion.cs
+  Evita dibujar la silueta después de la UI cuando el mapa está ampliado.
+
+PRUEBAS Y EVIDENCIA
+Tools/UnityOrgateMapTests.cs — extendido desde el checkpoint existente.
+Tools/UnityMapPhotonTests.cs — nueva prueba de transferencia/discovery entre clientes.
+Tools/MapReview/ — este informe, capturas y extractos relevantes de los logs.
+Los logs completos permanecen en Temp/CombatExpansion y Temp/Map20Before.
+
+PREFABS Y ESCENA
+No se necesitó editar ningún prefab para añadir CanvasRenderer: DungeonSmall y
+DungeonPlan son gráficos generados en ejecución, no objetos serializados del prefab.
+La referencia ya configurada en
+Assets/Scenes/Multiplayer/Resources/Characters/Resources/Naika.prefab
+se validó cargando el prefab real. No se cambió Orgate.unity ni la definición de zonas
+durante esta continuación. No hubo nuevas texturas, sprites ni meshes.
+
+REVISIÓN DE CAMBIOS
+Se revisaron los cambios de producción relevantes y sus referencias, y se ejecutó
+git diff --check sobre los archivos modificados de producción: sin fallos nuevos.
+La comprobación global continúa señalando espacios finales en prefabs ajenos ya
+modificados en el worktree; no se reformatearon ni se sobrescribieron.
+Sin commit, push ni reset de los cambios anteriores.

@@ -1,0 +1,57 @@
+UNOTH — CORRECCIÓN DE VISIBILIDAD DEL PUENTE EN EL MAPA
+2026-12-05 — Este informe sustituye el requisito de seleccionar Radar del informe 2026-12-04.
+
+RESULTADO
+El puente cian aparece cuando el jugador local tiene acceso legítimo al mapa, aunque tenga seleccionada la espada u otra herramienta. No se cambió la validación de inventario ni el acceso con T. El mundo 3D sigue ocultando los 16 bloques y sus colliders siguen sólidos.
+
+CAUSA CONFIRMADA
+CanShowRadarBridges añadía SelectedTool == ToolType.Radar a HasMapAccess. Esa restricción ocultaba solamente el trazado del puente mientras la espada estaba seleccionada, aunque el mapa ya estuviera correctamente abierto por posesión del objeto.
+Ahora CanShowRadarBridges utiliza directamente HasMapAccess. Conserva la validación existente del objeto físico, propietario local, estado de vida y desconexión.
+El color cambió de RGB (0.24, 0.66, 0.70) a (0.12, 0.90, 0.95), opaco, para obtener un cian de mayor contraste. Se dibuja después de la geometría normal.
+
+GEOMETRÍA Y CACHÉ
+Se reutilizan las 16 huellas existentes: 192 triángulos / 576 vértices derivados de los MeshColliders. No se aproximó con rectángulos ni se inventaron conexiones.
+2.793 puntos comparados contra raycasts físicos: 1.121 sólidos, 1.672 vacíos, ninguna diferencia. El giro y los espacios vacíos coinciden con la escena.
+La geometría conserva su caché. La posesión/pérdida del objeto invalida el trazado mediante el mecanismo existente. Cambiar de arma ya no oculta el camino.
+Las capturas con espada se tomaron junto al extremo sur, aproximadamente X=89.07, Z=-15.67, cerca de la posición de las capturas del usuario. El minimapa y mapa ampliado mantienen su encuadre y recorte normales: muestran el segmento que entra en su área, sin desplazar las coordenadas ni modificar el zoom.
+
+ARCHIVOS MODIFICADOS EN ESTA CORRECCIÓN
+Assets/Scripts/DemoGameplay/Player/PlayerMapDisplay.Dungeon.cs — condición CanShowRadarBridges basada exclusivamente en HasMapAccess.
+Assets/Scripts/DemoGameplay/Radar/DungeonMapGraphic.cs — color cian más brillante.
+Assets/Editor/RadarOnlyBridgeEditor.cs — texto de ayuda: llevar Radar, no seleccionarlo.
+Tools/UnityRadarBridgeTests.cs — aceptación por posesión con espada, nueva recogida tras soltar, capturas cerca del extremo sur.
+Tools/UnityRadarBridgePhotonTests.cs — dueño y receptor con espada seleccionada; comprobar reaparición según el inventario físico conservado.
+Tools/RadarBridgeReview/Ownership-2026-12-05/ — este informe, capturas y registros finales.
+No se modificaron Orgate.unity, RadarOnlyBridge.cs, prefabs, colliders, materiales 3D, inventario, RadarRevealable, movimiento ni elevadores en esta corrección.
+
+PRUEBAS EJECUTADAS
+46 comprobaciones locales aprobadas en Unity 2021.2.0f1 Play Mode, escena Orgate y prefab Naika reales copiados a un proyecto aislado.
+Incluyen adquisición mediante inventario real, espada seleccionada, trazado presente en ambos mapas, pérdida al soltar Radar, recuperación al recoger el mismo objeto nuevamente, cámara en cuatro ángulos, soporte físico y caminata por uniones de bloques invisibles, correspondencia geométrica y caché estable.
+24 comprobaciones Photon aprobadas en dos procesos Unity conectados a una sala privada real: 14 MasterClient, 10 cliente remoto.
+Incluyen ambos jugadores sobre el puente invisible, espada seleccionada con Radar en el inventario, acceso exclusivo del dueño, transferencia del mismo Radar por el RPC real de recogida, mapa del nuevo dueño con espada seleccionada, muerte y reaparición.
+La muerte existente suelta UN objeto aleatorio. Si cae la espada y el jugador conserva Radar, recupera legítimamente el acceso al mapa al reaparecer. La comprobación se ajustó a ese comportamiento existente; no se cambió la muerte ni el inventario.
+El primer intento de Photon también detectó que la recogida automática de espada había ocurrido antes de la asignación explícita del test. Se corrigió el test para aceptar la recogida real ya realizada. Ninguno de esos ajustes necesitó cambios de producción.
+
+COMPILACIÓN Y LOGS
+Compilación de fuentes de producción correcta, sin errores nuevos. Persisten cuatro advertencias anteriores: dos campos camera que ocultan Component.camera, una variable no utilizada y postRespawnPickupGrace no utilizado.
+Prueba local final: cero errores/excepciones nuevos registrados. Photon final: cero excepciones de ejecución registradas. Los proyectos aislados mantienen advertencias anteriores de importación y AudioListeners.
+Registros: Local-final.log, Photon-master.log, Photon-peer.log.
+Se verificó además que los 16 GameObjects/componentes originales siguen coincidiendo con sus hashes previos.
+
+CAPTURAS REALES DE UNITY REVISADAS
+Sword-selected-expanded-cyan.png — mapa ampliado con espada seleccionada y camino cian visible.
+Sword-selected-minimap-cyan.png — minimapa con espada seleccionada y camino cian, mundo 3D invisible.
+Dropped-radar-no-map-invisible-world.png — Radar soltado, interfaz del mapa cerrada y puente todavía invisible.
+Photon-peer-transferred-map.png — nuevo dueño remoto con espada seleccionada, camino cian y marcador del compañero.
+También se guardaron Local-expanded-radar.png, Local-small-radar.png, Photon-master-radar.png y Photon-peer-no-radar.png.
+No existe una captura legítima de mapa ampliado abierto SIN Radar: el juego impide abrirlo. Se comprobó ese rechazo y se capturó el estado sin mapa, preservando la regla indicada por el usuario.
+
+LÍMITES
+Las pruebas ejecutaron el método real de apertura/cierre usado por T y los flujos reales de inventario/RPC. No se inyectó la tecla T física ni se controló la ventana del usuario. Las imágenes provienen del render de Unity durante Play Mode, no de una recreación gráfica.
+La escena aislada desactiva enemigos y otros controladores no pertinentes para reproducir el caso de forma controlada. No se afirma haber realizado una partida manual completa desde el menú.
+No se ejecutaron cuatro clientes, reconexión ni una regresión completa de combate/elevadores. No se encontró un defecto bloqueante en esta corrección.
+
+AL VOLVER A UNITY
+No requiere asignaciones ni cambios en el Inspector. Si el Editor sigue en Play Mode con el código anterior, salir y volver a entrar tras la recompilación. Llevar Radar en el inventario basta; se puede mantener la espada seleccionada.
+
+Sin commit. Sin push. Cambios anteriores preservados.

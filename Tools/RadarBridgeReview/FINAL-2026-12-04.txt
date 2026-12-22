@@ -1,0 +1,111 @@
+UNOTH — RADAR INVISIBLE BRIDGE / MAP-ONLY NAVIGATION
+Final verification — 2026-12-04
+
+RESULT
+Implemented the corrected mechanic in the actual Orgate scene. The 16 authored bridge blocks ALWAYS remain invisible in the 3D world during gameplay, including for Radar owners. Their original solid MeshColliders remain enabled. Only the local physical Radar holder with Radar selected sees the bridge on the existing small/expanded map. Switching equipment, dropping, transfer and death remove that local map information. No bridge visibility RPC, PhotonView, room property or permanent discovery state was added.
+
+SCENE AND INSPECTOR
+Scene: Assets/Scenes/Multiplayer/Orgate.unity
+Parent: Dungeon/DynamicDungeon/InvisibleBridge (GameObject fileID 188859993).
+Added RadarOnlyBridge component fileID 9100000000000000241.
+Bridge Renderers: the 16 existing MeshRenderers on wall_box (9) through wall_box (24).
+Map Footprints: 16 original MeshCollider references; 576 projected vertices / 192 upward support triangles baked from the actual FBX meshes and world transforms.
+The obsolete Require Radar Selected/world-reveal option was removed. Selection is mandatory for map visibility under the corrected requirement.
+No child transforms, meshes, materials, layers, colliders, Rigidbody settings or active flags were changed. All 16 complete child GameObjects/components match their pre-feature SHA-256 snapshots.
+Renderers stay visible while authoring the scene; Awake hides them before gameplay rendering. LateUpdate enforces hidden world presentation. No collider/state activation is tied to visibility.
+No shared materials were changed. Authored blocks have no static baking flags. LocalCameraOcclusion skips only registered bridge MeshRenderers.
+
+IMPLEMENTATION
+RadarOnlyBridge registers its map surfaces and suppresses world rendering. It never chooses a remote player or synchronizes presentation.
+PlayerMapDisplay uses its existing physical-item access and local Photon ownership checks, plus SelectedTool == Radar. Existing inventory events invalidate the map immediately. Lifecycle/ownership checks also refresh before map updates.
+DungeonMapGraphic adds the actual support triangles to its existing retained geometry stream. It draws no invented connectors or rectangular hulls. Existing viewport clipping and player-centered zoom remain in place; small-map framing may show only the nearby portion of the path.
+The overlay is separate from room discovery. Visiting the bridge does not permanently reveal its path when another item is selected.
+Static room/bridge triangulation remains cached. Moving map projection reuses the retained stream; changing equipment invalidates it once. No runtime FBX reads, recurring hierarchy searches, marker raycasts or new network traffic were introduced for the bridge.
+The editor baker uses non-convex MeshCollider surface triangles, not renderer bounds or a convex approximation. Rebuild after editing the bridge's transforms/meshes. Unsupported convex colliders produce an explicit authoring error rather than an inaccurate map.
+
+PRODUCTION FILES CREATED
+Assets/Scripts/DemoGameplay/Radar/RadarOnlyBridge.cs
+Assets/Scripts/DemoGameplay/Radar/RadarOnlyBridge.cs.meta
+Assets/Editor/RadarOnlyBridgeEditor.cs
+Assets/Editor/RadarOnlyBridgeEditor.cs.meta
+
+EXISTING PRODUCTION FILES MODIFIED
+Assets/Scenes/Multiplayer/Orgate.unity — parent component and serialized renderer/footprint references only for this feature.
+Assets/Scripts/DemoGameplay/Player/PlayerMapDisplay.Dungeon.cs — local selected-Radar gate and cache invalidation.
+Assets/Scripts/DemoGameplay/Radar/DungeonMapGraphic.cs — footprint triangles in existing map rendering/cache.
+Assets/Scripts/DemoGameplay/Player/LocalCameraOcclusion.cs — narrowly exclude bridge renderers.
+These files already included extensive uncommitted work. It was preserved. No player prefab, global RadarRevealable, inventory, movement, elevator or Photon architecture was rewritten for this feature.
+
+TOOLS CREATED
+Tools/ConfigureRadarBridge.py
+Tools/VerifyRadarBridgeScene.py
+Tools/UnityRadarBridgeTests.cs
+Tools/UnityRadarBridgePhotonTests.cs
+Tools/RadarBridgeReview/ — this report, scene snapshot/check, baked footprints, world inventory, final logs and six Unity-rendered screenshots.
+
+ACTUAL LOCAL UNITY PLAY MODE RESULTS
+43 passing checks in Unity 2021.2.0f1, actual copied Orgate scene, actual Naika and inventory prefabs, real Rigidbody physics and D3D11 rendering.
+- All 16 collider-derived map footprints serialized and loaded.
+- Without Radar: invisible world blocks, solid support, no map access.
+- Actual Naika stands on hidden bridge without Radar.
+- Actual physical Radar pickup, selected Radar small map and expanded map.
+- Expanded mesh contains all 576 projected triangle vertices, without invented connections.
+- Stationary geometry revision remains stable/cached.
+- Actual SwordPickup and normal selection remove the path immediately from both map modes.
+- Returning to Radar restores only the map path.
+- Four camera angles never reveal/fade the hidden blocks.
+- Normal inventory drop removes access and preserves physical support.
+- Actual movement controller walks across hidden block seams without falling.
+- Original visual/collider mesh references match for every block.
+- 2,793 sampled map/collider comparisons: 1,121 solid and 1,672 empty; zero mismatches. This checks the turn and empty space instead of assuming a continuous rectangular bridge.
+- Existing Map no-manual-scan policy retained.
+- Zero newly introduced runtime errors/exceptions in final local run.
+Evidence: Local-final.log, Scene-preservation.txt, Scene-inventory.json.
+
+ACTUAL TWO-CLIENT PHOTON RESULTS
+22 passing checks: 12 on MasterClient, 10 on non-master; two independent Unity processes connected through real Photon in a private test room.
+- Both begin with invisible world blocks and solid colliders.
+- Master physically acquires/selects Radar and sees only the map path.
+- Joining peer receives no Radar access/path from the Master's state.
+- Both simultaneously stand on the invisible bridge; peer standing height synchronizes to Master.
+- Master drops the real item through the normal network drop path.
+- Non-master acquires the same physical item using the actual pickup RPC and selects it.
+- Only the new owner sees the path, including in the existing expanded map.
+- Original owner loses access; no duplicate Radar is spawned.
+- Authoritative death clears the peer's map access; actual respawn has no stale access.
+- No new Photon runtime exceptions recorded.
+Evidence: Photon-master.log, Photon-peer.log.
+The test harness uses room properties only to coordinate test stages; production bridge code has no network presentation messages/properties.
+
+COMPILATION / CONSOLE
+Current production runtime sources compiled successfully. New editor baker/test scripts compiled in Unity. No new compiler errors.
+Four pre-existing compiler warnings remain: PlayerActionsBehaviour.camera, MinigameManager.camera, unused variable in DropdownPropertyDrawer, unused postRespawnPickupGrace.
+Final local run recorded zero new errors/exceptions; Photon runs recorded zero runtime exceptions. No MissingComponentException or NullReferenceException appears in these final logs.
+Isolated test startup still reports existing fixture/import/audio-listener warnings (including duplicate AudioListeners with two spawned characters). The user's open Editor Console was not operated or claimed clear.
+git diff --check reports pre-existing Unity scene trailing whitespace throughout the dirty scene; unrelated serialization was not reformatted. New bridge component lines contain no trailing whitespace.
+
+VISUAL INSPECTION
+Inspected actual Unity-generated 1920x1080 captures:
+Local-small-radar.png — Naika stands over empty-looking world space; existing minimap shows cyan path.
+Local-expanded-radar.png — actual L-shaped path overlays the existing Eastern chasm map.
+Local-expanded-sword.png — same room/map with Sword selected; cyan bridge is absent.
+Photon-peer-no-radar.png — both players over invisible solid bridge; non-owner has no map access.
+Photon-peer-transferred-map.png — non-master new owner sees path and teammate marker; world bridge remains invisible.
+Photon-master-radar.png also saved as evidence of initial ownership.
+No external window focus, physical keyboard injection or external screenshot automation was used.
+
+TREASURE AND EXISTING SCENE OBSERVATIONS
+No chest is attached to InvisibleBridge or located directly at its northern endpoint, approximately (89.07, -0.01, 11.08) at the surface edge. No chest was created or moved. Four existing Orgate chests were found; the nearest northern chest is Chest_Interactable (1) at approximately (87.99, 2.00, 31.54), about 20.5 XZ units beyond that edge. The authored destination and intervening route were not redesigned.
+The CURRENT supplied scene has eight active elevators, not six. Three existing components share EastPit01: fileIDs 328510398, 1743876237 and 1786432177. They were present before this bridge work and remain untouched. The first local run's old six-elevator assertion was therefore obsolete; the final test checks preservation of the current eight outside the static bridge. Whether the extra copies are intended to share state requires separate review. No claim that all elevator behavior was revalidated here.
+
+LIMITS / MANUAL CHECKS
+Not executed: four-client session, disconnect/rejoin after transfer, physical keyboard/controller input, complete human-guided end-to-end crossing/jumps/knockback, full combat/elevator regression suite. The two-client test includes a late-arriving peer, actual transfer, death and respawn, but not a full reconnect scenario.
+No blocking defect in the corrected bridge mechanic was reproduced in the tests above. Existing EastPit01 duplicates and audio-listener warnings are separate observations, not silently repaired by this feature.
+
+WHEN RETURNING TO UNITY
+Let Unity import the scripts and reload Orgate from disk if it prompts. No manual component assignment is required.
+During gameplay, carry/select Radar to see the route in the minimap; T opens the existing expanded map. The physical bridge always stays invisible.
+After future bridge layout edits, use InvisibleBridge > RadarOnlyBridge > Rebuild map footprints from colliders, then save Orgate. This is not necessary for the currently saved layout.
+For manual co-op validation, have one player select Radar while the other uses another item, cross the invisible route, then drop/transfer Radar and reverse the navigator role.
+
+No commit. No push.
