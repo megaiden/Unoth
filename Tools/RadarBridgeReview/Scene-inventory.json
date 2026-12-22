@@ -1,0 +1,130 @@
+[
+  {
+    "name": "wall_box (9)",
+    "transform": "53497810",
+    "renderer": "53497812",
+    "collider": "53497811",
+    "position": "{x: 62.436, y: -25.651234, z: -3.242}",
+    "sha256": "93d8eda3e0c069a96ebd81a06ae094467719e3e89a33e081676e076378ce845a"
+  },
+  {
+    "name": "wall_box (10)",
+    "transform": "966863714",
+    "renderer": "966863716",
+    "collider": "966863715",
+    "position": "{x: 64.395004, y: -25.651234, z: -3.242002}",
+    "sha256": "0d85758d72a5cbb1f79026a42b77c38eda9909d9c8d89fd53ef8a103b1564c02"
+  },
+  {
+    "name": "wall_box (11)",
+    "transform": "977555773",
+    "renderer": "977555775",
+    "collider": "977555774",
+    "position": "{x: 64.395004, y: -25.651234, z: -1.242002}",
+    "sha256": "20c252f63545647ac13bbea494a346caa87e9224f7e2ed0ca24dc885e5b9f3f9"
+  },
+  {
+    "name": "wall_box (12)",
+    "transform": "1157206031",
+    "renderer": "1157206033",
+    "collider": "1157206032",
+    "position": "{x: 64.395004, y: -25.651234, z: 0.757998}",
+    "sha256": "e6e9361dd97422b85b57569b8acc91fd2c73a71a097193a6cfe60679bacd6f8d"
+  },
+  {
+    "name": "wall_box (13)",
+    "transform": "1936275549",
+    "renderer": "1936275551",
+    "collider": "1936275550",
+    "position": "{x: 64.39501, y: -25.651234, z: 2.757998}",
+    "sha256": "1e7d2832d19bbef0379e3ad8bf881613bf300857997b9a24e46f6ee0e064f22c"
+  },
+  {
+    "name": "wall_box (14)",
+    "transform": "1883138831",
+    "renderer": "1883138833",
+    "collider": "1883138832",
+    "position": "{x: 64.39501, y: -25.651234, z: 4.757998}",
+    "sha256": "3f645955a69572283ac58a8b53776b52115dc51a7165ed1ff616bbebf688204a"
+  },
+  {
+    "name": "wall_box (15)",
+    "transform": "1867653688",
+    "renderer": "1867653690",
+    "collider": "1867653689",
+    "position": "{x: 64.39501, y: -25.651234, z: 6.757997}",
+    "sha256": "57bcc6bc24155f6ed3240be1770fb0fbd3654f82efaae4e53a527f80d721aa94"
+  },
+  {
+    "name": "wall_box (16)",
+    "transform": "1688891839",
+    "renderer": "1688891841",
+    "collider": "1688891840",
+    "position": "{x: 64.39501, y: -25.651234, z: 8.7579975}",
+    "sha256": "c1e154d8f224767197ed0a3fd73a25b3e67c2170245adbc3833bd7c34d3bcfb5"
+  },
+  {
+    "name": "wall_box (17)",
+    "transform": "1948182877",
+    "renderer": "1948182879",
+    "collider": "1948182878",
+    "position": "{x: 64.39502, y: -25.651234, z: 10.7579975}",
+    "sha256": "400ee661c373b51cc35f85db8a5b375e878f5e8e43bd06e30219fcf2ad4ade05"
+  },
+  {
+    "name": "wall_box (18)",
+    "transform": "2144081893",
+    "renderer": "2144081895",
+    "collider": "2144081894",
+    "position": "{x: 64.39502, y: -25.651234, z: 12.7579975}",
+    "sha256": "e6d2272460695ead2d6b32ba3d7698224cd5ba6a93b41a77d5e3b2247292c7b5"
+  },
+  {
+    "name": "wall_box (19)",
+    "transform": "445791265",
+    "renderer": "445791267",
+    "collider": "445791266",
+    "position": "{x: 64.39502, y: -25.651234, z: 14.7579975}",
+    "sha256": "d9beb2f1d1c552c435c04a0d2838d7ff8e11c822344c80fa040c9a7335f9ad0f"
+  },
+  {
+    "name": "wall_box (20)",
+    "transform": "561396292",
+    "renderer": "561396294",
+    "collider": "561396293",
+    "position": "{x: 64.39502, y: -25.651234, z: 16.757998}",
+    "sha256": "557050ccfedf08a1b19bc451fb77b5205ccebe6c402804bc85903d0834748a24"
+  },
+  {
+    "name": "wall_box (21)",
+    "transform": "2086592746",
+    "renderer": "2086592748",
+    "collider": "2086592747",
+    "position": "{x: 64.39503, y: -25.651234, z: 18.757998}",
+    "sha256": "b0c23f883a0f6f419daf41d34e625a6400a8d6cbb2f5f816d711cc46c7741163"
+  },
+  {
+    "name": "wall_box (22)",
+    "transform": "1558657926",
+    "renderer": "1558657928",
+    "collider": "1558657927",
+    "position": "{x: 64.39503, y: -25.651234, z: 20.757998}",
+    "sha256": "017d7d6e51770a4efcf8d058a91f40037683d1cfd530c2a016cb6a3062489fa5"
+  },
+  {
+    "name": "wall_box (23)",
+    "transform": "20401409",
+    "renderer": "20401411",
+    "collider": "20401410",
+    "position": "{x: 64.395035, y: -25.651234, z: 22.507998}",
+    "sha256": "37128102fdae876982cbd8d87d3b028216e58d6e62d9e0c3aa9d997e12541f18"
+  },
+  {
+    "name": "wall_box (24)",
+    "transform": "1958029314",
+    "renderer": "1958029316",
+    "collider": "1958029315",
+    "position": "{x: 64.395035, y: -25.651234, z: 24.507998}",
+    "sha256": "31957e05ba2319f66fc831522bd70e06735c723fc59805969be3f174165205f5"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "component": "81289006",
+    "go": "81289003",
+    "path": "Dungeon/DynamicDungeon/Bridge/wall_box (7)"
+  },
+  {
+    "component": "135984804",
+    "go": "135984799",
+    "path": "Dungeon/DynamicDungeon/SinkingPlatforms/wall_box (2)"
+  },
+  {
+    "component": "142583667",
+    "go": "142583664",
+    "path": "Dungeon/DynamicDungeon/Bridge/wall_box (8)"
+  },
+  {
+    "component": "154054816",
+    "go": "154054813",
+    "path": "Dungeon/DynamicDungeon/Bridge/wall_box (12)"
+  },
+  {
+    "component": "416454388",
+    "go": "416454385",
+    "path": "Dungeon/DynamicDungeon/SinkingPlatforms/wall_box (3)"
+  },
+  {
+    "component": "620321110",
+    "go": "620321107",
+    "path": "Dungeon/DynamicDungeon/Bridge/wall_box (13)"
+  },
+  {
+    "component": "750790473",
+    "go": "750790470",
+    "path": "Dungeon/DynamicDungeon/Bridge/wall_box (20)"
+  },
+  {
+    "component": "786658008",
+    "go": "786658005",
+    "path": "Dungeon/DynamicDungeon/SinkingPlatforms/wall_box (7)"
+  },
+  {
+    "component": "812775163",
+    "go": "812775160",
+    "path": "Dungeon/DynamicDungeon/SinkingPlatforms/wall_box (5)"
+  },
+  {
+    "component": "994358809",
+    "go": "994358806",
+    "path": "Dungeon/DynamicDungeon/Bridge/wall_box (6)"
+  },
+  {
+    "component": "1115948874",
+    "go": "1115948871",
+    "path": "Dungeon/DynamicDungeon/Bridge/wall_box (25)"
+  },
+  {
+    "component": "1145421036",
+    "go": "1145421033",
+    "path": "Dungeon/DynamicDungeon/Bridge/wall_box (14)"
+  },
+  {
+    "component": "1477382667",
+    "go": "1477382664",
+    "path": "Dungeon/DynamicDungeon/SinkingPlatforms/wall_box (4)"
+  },
+  {
+    "component": "1600278507",
+    "go": "1600278504",
+    "path": "Dungeon/DynamicDungeon/Bridge/wall_box (24)"
+  },
+  {
+    "component": "1700624154",
+    "go": "1700624151",
+    "path": "Dungeon/DynamicDungeon/Bridge/wall_box (23)"
+  },
+  {
+    "component": "1933566601",
+    "go": "1933566598",
+    "path": "Dungeon/DynamicDungeon/Bridge/wall_box (11)"
+  },
+  {
+    "component": "1957255971",
+    "go": "1957255968",
+    "path": "Dungeon/DynamicDungeon/Bridge/wall_box (9)"
+  },
+  {
+    "component": "1989396412",
+    "go": "1989396409",
+    "path": "Dungeon/DynamicDungeon/SinkingPlatforms/wall_box (6)"
+  }
+]

@@ -1,0 +1,5 @@
+﻿Assets\Scripts\Behaviors\PlayerActionsBehaviour.cs(29,40): warning CS0108: 'PlayerActionsBehaviour.camera' hides inherited member 'Component.camera'. Use the new keyword if hiding was intended.
+Assets\Scripts\Microgame\PlatformMinigame\MinigameManager.cs(11,27): warning CS0108: 'MinigameManager.camera' hides inherited member 'Component.camera'. Use the new keyword if hiding was intended.
+Assets\DropdownAttributes\Core\Scripts\DropdownPropertyDrawer.cs(167,26): warning CS0168: The variable 'e' is declared but never used
+Assets\Scripts\DemoGameplay\Player\PlayerDeathRespawn.cs(25,50): warning CS0414: The field 'PlayerDeathRespawn.postRespawnPickupGrace' is assigned but its value is never used
+﻿

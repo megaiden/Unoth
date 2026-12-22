@@ -1,0 +1,86 @@
+UNOTH — Stone identity and prefab persistence fix — 2026-12-06
+
+RESULT
+Completed the requested identity/persistence repair. No commit or push.
+Use the configured asset:
+Assets/Scenes/Multiplayer/Resources/Characters/Resources/Prefabs/DynamicItems/DestructibleStoneColumn.prefab
+No custom Structure ID, GUID field, ID generator, or Inspector reference assignment is required. The installed PUN PhotonViewHandler assigns scene identities after placing/duplicating objects.
+
+CONFIRMED CAUSES
+The saved Medieval_Chimney_Small prefab already contained DestructibleStoneStructure, inherited by all six intended Orgate stones. The scene did not contain removed-component overrides for those instances. There is no evidence that duplicate identities physically removed components, nor that this was an FBX restriction: the source is a regular prefab.
+However, the saved component held two null renderer references, a null collider reference, and a null LODGroup. The old Awake checked array length, not null elements, and then dereferenced the null renderer. These malformed prefab references explain initialization failure; the edit/apply history that produced them cannot be established from the current file alone.
+The five copied stones also inherited a Default-layer collision child. Only the original scene instance had the Damageable override, so the existing sword target mask excluded the copies.
+All inherited the same custom structureId, which conflated their network state. That could share damage/destruction, but did not remove components.
+
+IMPLEMENTATION
+DestructibleStoneStructure requires PhotonView and uses its ViewID for sword target identity. Removed structureId, StateKey and stone room-property synchronization entirely.
+MasterClient still resolves damage. Each damage event sends one reliable, unbuffered PhotonView RPC with absolute health, monotonic revision, effect kind and position. The receiver verifies the current MasterClient and rejects already-seen revisions, preventing replayed damage presentation/audio/debris.
+Late join, component startup and re-enable request a silent snapshot. The master also sends snapshots to arriving peers. Every peer retains the current state, and a promoted master republishes its snapshot without resetting health or replaying effects. There are zero buffered state RPCs and no per-frame state serialization.
+Reference validation repairs null/foreign references using the same instance's hierarchy. The dedicated regular prefab serializes its own two LODs, original collider, LODGroup, shader, FX group and all six existing audio assets. Its root contains both DestructibleStoneStructure and PhotonView, so the component is part of the reusable prefab rather than a fragile scene-only addition.
+The source shared prefab is also used by unrelated demo scenes/buildings. It was preserved byte-for-byte; only the six existing intended Orgate instances were relinked to the dedicated prefab. No decorative objects were converted.
+Crack projection follows the root when a damaged stone moves/falls. This is a material-matrix update only, with no physics or network operations. Existing crack shader, sounds, debris and damage values are unchanged.
+
+SCENE / PHYSICS PRESERVATION
+Six existing scene instances were changed, and only their source-prefab references and PUN-generated sceneViewId overrides differ:
+Medieval_Chimney_Small       (77.07, -3.86, 1.17)    PhotonView 84
+Medieval_Chimney_Small (1)   (77.07, -1.6099999,1.17) PhotonView 85
+Medieval_Chimney_Small (2)   (86.07, -1.6099999,5.92) PhotonView 87
+Medieval_Chimney_Small (3)   (86.07, -3.86,5.92)      PhotonView 88
+Medieval_Chimney_Small (4)   (86.07, -3.86,-2.58)     PhotonView 89
+Medieval_Chimney_Small (5)   (86.07, -1.6099999,-2.58) PhotonView 86
+These IDs were assigned by the installed PUN editor workflow, not a custom allocator. The prefab asset has ID zero, as PUN requires; each placed scene copy obtains its own identity.
+All original Transform, Rigidbody and MeshCollider serialized documents match the new prefab after newline normalization. Mass 15, gravity, interpolation, constraints, collision detection, collider mesh/shape and scene poses are untouched. The collider object's layer is Damageable for sword queries; the project's collision matrix enables every layer pair, so this does not change collision pair behavior.
+See Preservation.txt, Scene.diff, Prefab.diff and Runtime.diff.
+
+FOCUSED TESTS ACTUALLY PERFORMED
+Unity 2021.2.0f1, isolated copies of actual Orgate and production assets, real physics and installed PUN editor code; no external keyboard/window automation.
+126 passing local assertions: 108 Editor assertions plus 18 Play Mode assertions (the counter resets on Play Mode domain reload).
+- Six intended stones found and configured.
+- Placed/duplicated 20 additional test stones, saved Orgate and fully reopened it.
+- All 26 retained their component/settings and independent nonzero PUN identities.
+- All retained their own LOD/collider references, shader/audio and disabled per-frame network serialization.
+- Actual Naika sword overlap hit the lower stone four times; repeated overlap callbacks within the same swing did not count twice; other stones stayed intact.
+- Original upper Rigidbody fell from approximately Y=-1.558587 to Y=-3.895007 after lower destruction. During a subsequent 1.2-second sampling window it remained supported between Y=-3.979673 and -3.895007. Existing contact motion was left untouched.
+- Four real sword overlap hits destroyed the fallen stone independently.
+- Charge damage entry point still applies two structural health per impact; two impacts destroy another stone. This focused session did not rerun the boss's entire AI/charging sequence.
+- No new Play Mode errors or exceptions.
+Earlier test attempts incorrectly required instantaneous vertical velocity below 0.1 after landing. The final test measures supported landing height over time instead; no production physics was changed to satisfy the test. Earlier logs retained separately.
+
+28 passing checks across TWO REAL PHOTON CLIENTS (14 host + 14 peer):
+- Independent valid scene ViewIDs and authoritative damage.
+- A damaged stone restored on late join, while another remained intact.
+- Non-master direct damage rejected.
+- Replayed RPC revision produced one presentation only.
+- Independent mixed damage, crack/destruction state and collider disable synchronized.
+- Explicit MasterClient switch preserved damaged and destroyed stones.
+- Promoted master continued the remaining hits.
+- Former master left, reloaded a fresh scene and rejoined; silent snapshots reconstructed destroyed stones and disabled colliders without replaying audio/debris.
+- Remaining four stones stayed intact.
+- No custom stone identity room properties; no new Photon errors/exceptions.
+Logs: Local-passed.log, Photon-host-passed.log, Photon-peer-passed.log.
+
+COMPILATION / DIFF REVIEW
+Production C# compilation succeeded with zero errors. Four pre-existing warnings remain: PlayerActionsBehaviour.camera, MinigameManager.camera, DropdownPropertyDrawer unused e, PlayerDeathRespawn.postRespawnPickupGrace unused. Compilation.log records them.
+The final compiled gameplay DLL SHA-256 exactly matches the DLL used by the passing Unity tests:
+7674AF63DA24D858B8A379C82C95D6F159191CB3C525AEFBDBED15150BA09797
+Reviewed task-specific diffs against the pre-task working files. Whole-worktree git diff --check reports existing Unity YAML trailing whitespace; unrelated scene formatting was not rewritten.
+
+EXACT FILE CHANGES FOR THIS FIX
+Modified:
+Assets/Scripts/DemoGameplay/Combat/DestructibleStoneStructure.cs
+Assets/Scenes/Multiplayer/Orgate.unity
+Tools/RunCombatExpansionChecks.ps1 (disable Unity's incompatible assembly updater in isolated precompiled test projects)
+Added:
+Assets/Scenes/Multiplayer/Resources/Characters/Resources/Prefabs/DynamicItems/DestructibleStoneColumn.prefab
+Assets/Scenes/Multiplayer/Resources/Characters/Resources/Prefabs/DynamicItems/DestructibleStoneColumn.prefab.meta
+Tools/UnityStoneIdentityTests.cs
+Tools/UnityStoneIdentityPhotonTests.cs
+Removed obsolete installer:
+Tools/ConfigureStoneColumn.py (installed the old custom scene identity and scene-only component; no replacement ID-generation tool)
+Evidence/report files under Tools/StoneReview/IdentityFix, including snapshots of pre-task files, passing/earlier logs, the PUN ID inventory, preservation checks and task-specific diffs.
+The original shared Medieval_Chimney_Small.prefab, BreakableWall.cs, sword/boss code, player/enemy physics, shader and audio assets were NOT changed by this fix.
+
+LIMITS
+No blocking defect reproduced in the requested identity/persistence paths after repair.
+Physical keyboard/controller gameplay, four-client play and abrupt transport-loss stress testing were not performed. Two-client Photon state tests used automated authoritative damage entry points; local tests exercised actual Naika sword overlap and real falling physics. No claim of a complete unrelated combat/visual/audio re-audit.
+No Inspector configuration or manual ID tools required. Drag/duplicate the configured DestructibleStoneColumn prefab for additional stones.
