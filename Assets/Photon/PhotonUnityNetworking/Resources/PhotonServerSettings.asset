@@ -94,6 +94,33 @@ MonoBehaviour:
   - RPC_SetWeakPoint
   - RPC_TeleportVisual
   - RPC_PlayLockedRattle
+  - RPC_ControlState
+  - RPC_ReleaseControl
+  - RPC_RequestControl
+  - RPC_PlayLampGesture
+  - RPC_RequestLight
+  - RPC_PlayChestEmergence
+  - RPC_PlayDamageReaction
+  - RPC_OwnerTeleportToCheckpoint
+  - RPC_PlayProceduralActionPose
+  - RPC_RequestCheckpoint
+  - RPC_RestoreDeathVisual
+  - RPC_SetChargeVisual
+  - RPC_SetCheckpoint
+  - RPC_BeginDraw
+  - RPC_CancelBow
+  - RPC_ReleaseBow
+  - RPC_BowReaction
+  - RPC_PlayPlateOpenSound
+  - RPC_CarrierState
+  - RPC_MapDiscoverySnapshot
+  - RPC_RequestMapDiscovery
+  - RPC_EnemyLife
+  - RPC_EnemyTrackingSnapshot
+  - RPC_RequestEnemyTracking
+  - RPC_WebImpact
+  - RPC_RequestStoneState
+  - RPC_StoneState
   DisableAutoOpenWizard: 1
   ShowSettings: 1
   DevRegionSetOnce: 1
