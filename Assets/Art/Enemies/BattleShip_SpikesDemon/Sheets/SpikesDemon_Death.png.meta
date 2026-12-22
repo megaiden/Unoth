@@ -1,0 +1,428 @@
+fileFormatVersion: 2
+guid: d3ca1125832e37b4789c2780008eccf6
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 275
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SpikesDemon_Death_Down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 657
+        width: 325
+        height: 315
+      alignment: 9
+      pivot: {x: 0.5, y: 0.06031746}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 991d77a58e66c1b4b9568e59356e490b
+      internalID: 1207445753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Death_Down_01
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 657
+        width: 314
+        height: 315
+      alignment: 9
+      pivot: {x: 0.5, y: 0.06031746}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7570c9197de6b1543b5860a9acfb8a45
+      internalID: -1889323271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Death_Down_02
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 657
+        width: 307
+        height: 315
+      alignment: 9
+      pivot: {x: 0.5, y: 0.06031746}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66779728193809240bd3c117eef936cf
+      internalID: 907692489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Death_Down_03
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 657
+        width: 324
+        height: 315
+      alignment: 9
+      pivot: {x: 0.5, y: 0.06031746}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77bdee05ad724284b92ba4d54ace8df2
+      internalID: 265580778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Death_Down_04
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 657
+        width: 349
+        height: 315
+      alignment: 9
+      pivot: {x: 0.5, y: 0.06031746}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d79ad324f6cac1f42888204a1ac0e98c
+      internalID: 955390765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Death_Up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 327
+        width: 330
+        height: 330
+      alignment: 9
+      pivot: {x: 0.5, y: 0.048484847}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fca9f88c480db249991ec45b9f22f8a
+      internalID: -1371630010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Death_Up_01
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 327
+        width: 311
+        height: 330
+      alignment: 9
+      pivot: {x: 0.5, y: 0.048484847}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 406150b747a8cb64d95433855ec63ac0
+      internalID: 1464389212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Death_Up_02
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 327
+        width: 310
+        height: 330
+      alignment: 9
+      pivot: {x: 0.5, y: 0.048484847}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0759e2802b9e5140a5cbaff6c899d8d
+      internalID: -63664361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Death_Up_03
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 327
+        width: 326
+        height: 330
+      alignment: 9
+      pivot: {x: 0.5, y: 0.048484847}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2507c96557ede734fa0df65e27b7eedb
+      internalID: -309887554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Death_Up_04
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 327
+        width: 342
+        height: 330
+      alignment: 9
+      pivot: {x: 0.5, y: 0.048484847}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4143705bb634704d9335dbf13228e4b
+      internalID: 183371999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Death_Left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 322
+        height: 327
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13455658}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5be69d2a616f7049a8cde248872f0ef
+      internalID: 621216526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Death_Left_01
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 0
+        width: 304
+        height: 327
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13455658}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83996a1dcae268d498c759b8e95133f7
+      internalID: -1888226153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Death_Left_02
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 0
+        width: 320
+        height: 327
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13455658}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77f1c0b66420ab04c9764cf7db6f6f16
+      internalID: 1271345356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Death_Left_03
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 0
+        width: 321
+        height: 327
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13455658}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d3e1d74efcdfba449816dd2723c4966
+      internalID: -1636951600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Death_Left_04
+      rect:
+        serializedVersion: 2
+        x: 1267
+        y: 0
+        width: 352
+        height: 327
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13455658}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2041350852a401c4eb5c2756dec8a2e7
+      internalID: -1626809404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: cc2dedbc4f5c4d4438a529eccb0caed7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      SpikesDemon_Death_Up_02: -63664361
+      SpikesDemon_Death_Down_04: 955390765
+      SpikesDemon_Death_Up_00: -1371630010
+      SpikesDemon_Death_Down_01: -1889323271
+      SpikesDemon_Death_Up_03: -309887554
+      SpikesDemon_Death_Left_00: 621216526
+      SpikesDemon_Death_Left_02: 1271345356
+      SpikesDemon_Death_Left_03: -1636951600
+      SpikesDemon_Death_Left_01: -1888226153
+      SpikesDemon_Death_Down_02: 907692489
+      SpikesDemon_Death_Down_00: 1207445753
+      SpikesDemon_Death_Up_04: 183371999
+      SpikesDemon_Death_Down_03: 265580778
+      SpikesDemon_Death_Left_04: -1626809404
+      SpikesDemon_Death_Up_01: 1464389212
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,428 @@
+fileFormatVersion: 2
+guid: e1c571f8cb63659489928f7b9ba52232
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 277
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GoblinBow_Death_Down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 632
+        width: 318
+        height: 339
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03539823}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 886e858752399df418954482c946f281
+      internalID: -543076652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Death_Down_01
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 632
+        width: 315
+        height: 339
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03539823}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dad7566c9c40ca74ab3978caa0a1a793
+      internalID: -384375816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Death_Down_02
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 632
+        width: 328
+        height: 339
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03539823}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f9b08b5508459546b5c21d01da9b591
+      internalID: 1915210720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Death_Down_03
+      rect:
+        serializedVersion: 2
+        x: 961
+        y: 632
+        width: 316
+        height: 339
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03539823}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f3da0a146e1c594fbe432feca1030b2
+      internalID: 1514430355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Death_Down_04
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 632
+        width: 342
+        height: 339
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03539823}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 682b620b4e3058b45b8c9b46492ea23b
+      internalID: -941642817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Death_Up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 321
+        width: 302
+        height: 311
+      alignment: 9
+      pivot: {x: 0.5, y: 0.048231512}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: deba772a01e06c7418cc2012e7621bf5
+      internalID: -1019819382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Death_Up_01
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 321
+        width: 307
+        height: 311
+      alignment: 9
+      pivot: {x: 0.5, y: 0.048231512}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70c2ebfb3e0af1149880396372154bf9
+      internalID: -954185542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Death_Up_02
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 321
+        width: 324
+        height: 311
+      alignment: 9
+      pivot: {x: 0.5, y: 0.048231512}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38739e7bf38cb1742bfd5bacb1b38a5a
+      internalID: -170344167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Death_Up_03
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 321
+        width: 329
+        height: 311
+      alignment: 9
+      pivot: {x: 0.5, y: 0.048231512}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1736188c1808f4244af592515c881da6
+      internalID: -1636569907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Death_Up_04
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 321
+        width: 357
+        height: 311
+      alignment: 9
+      pivot: {x: 0.5, y: 0.048231512}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebba2ec63472be74a866adfb13a67159
+      internalID: 128922142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Death_Left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 297
+        height: 321
+      alignment: 9
+      pivot: {x: 0.5, y: 0.056074765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c98173ba1a22f24a9e4e9d557f20cc8
+      internalID: -914648504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Death_Left_01
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 0
+        width: 294
+        height: 321
+      alignment: 9
+      pivot: {x: 0.5, y: 0.056074765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23f2d328deae74a438a5451e3e79af74
+      internalID: -992128453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Death_Left_02
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 0
+        width: 307
+        height: 321
+      alignment: 9
+      pivot: {x: 0.5, y: 0.056074765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84612d68c5c0aa745876757eb8b43606
+      internalID: -635439258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Death_Left_03
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 0
+        width: 357
+        height: 321
+      alignment: 9
+      pivot: {x: 0.5, y: 0.056074765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe8ebe3b4538d5f4dbd18d717a5567ea
+      internalID: -1160254823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Death_Left_04
+      rect:
+        serializedVersion: 2
+        x: 1255
+        y: 0
+        width: 364
+        height: 321
+      alignment: 9
+      pivot: {x: 0.5, y: 0.056074765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 738a929ad61a32d4eb7db44a5b627b99
+      internalID: -1936441435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5fc1b2b0e08a91741a1fe2282b47a706
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GoblinBow_Death_Left_02: -635439258
+      GoblinBow_Death_Left_01: -992128453
+      GoblinBow_Death_Up_02: -170344167
+      GoblinBow_Death_Left_00: -914648504
+      GoblinBow_Death_Down_01: -384375816
+      GoblinBow_Death_Down_03: 1514430355
+      GoblinBow_Death_Up_03: -1636569907
+      GoblinBow_Death_Down_04: -941642817
+      GoblinBow_Death_Up_04: 128922142
+      GoblinBow_Death_Down_00: -543076652
+      GoblinBow_Death_Down_02: 1915210720
+      GoblinBow_Death_Up_01: -954185542
+      GoblinBow_Death_Left_03: -1160254823
+      GoblinBow_Death_Up_00: -1019819382
+      GoblinBow_Death_Left_04: -1936441435
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

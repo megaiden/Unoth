@@ -1,0 +1,494 @@
+fileFormatVersion: 2
+guid: 65331fa9cf0a53e47909be13a672a511
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 276
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Cyclops_Walk_Down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 590
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.033898305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b0a3c539b609674aae72103d695918b
+      internalID: -249076272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Walk_Down_01
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 590
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.033898305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4600eecb06d702849a203e41cfbbd8a0
+      internalID: 517227925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Walk_Down_02
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 590
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.033898305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d045ca4b36e9b84db436f6559b7cad4
+      internalID: 1101462306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Walk_Down_03
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 590
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.033898305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb3e29b50bcda654c874f92ad62ea1af
+      internalID: -944156435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Walk_Down_04
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 590
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.033898305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b576499e9af5144eab004cc714720bd
+      internalID: 1191584975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Walk_Down_05
+      rect:
+        serializedVersion: 2
+        x: 1475
+        y: 590
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.033898305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb11cb3f655f7bb4abdf38be50a0001b
+      internalID: 1542296327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Walk_Up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 295
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.033898305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 324c0e06462babb4994d181b5ead3785
+      internalID: 2097451171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Walk_Up_01
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 295
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.033898305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd2cf4025d9f9b946808154df2cc741f
+      internalID: -1926510329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Walk_Up_02
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 295
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.033898305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 184ad40430563c14eadd06724a5faf9d
+      internalID: 307959196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Walk_Up_03
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 295
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.033898305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3f33a624b19efc4abddfc17372cb2e2
+      internalID: -1759515945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Walk_Up_04
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 295
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.033898305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85aa38c1d67322f4ea48341e3b4165de
+      internalID: 1792200192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Walk_Up_05
+      rect:
+        serializedVersion: 2
+        x: 1475
+        y: 295
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.033898305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5743c5f649e66941a6f4728022750c8
+      internalID: -1568784048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Walk_Left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.033898305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abe8d174530af52449a45e5033923fbe
+      internalID: -1520540944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Walk_Left_01
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 0
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.033898305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac4b3e20ffb6aa84895371871b658462
+      internalID: -478220100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Walk_Left_02
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 0
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.033898305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8cfd84ca837d9b40b76ddf520372c1d
+      internalID: 1429344579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Walk_Left_03
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 0
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.033898305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53c638e0d05a01b4f883408181d68cee
+      internalID: -323698113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Walk_Left_04
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 0
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.033898305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0448e630c40a0324ab32431caf74e627
+      internalID: -1000970476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Walk_Left_05
+      rect:
+        serializedVersion: 2
+        x: 1475
+        y: 0
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.033898305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37b1b0e054e75304c9e846d2d12fbb9d
+      internalID: 655807715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: e0758875ba8570646b9f95abfa296c7c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Cyclops_Walk_Left_03: -323698113
+      Cyclops_Walk_Left_04: -1000970476
+      Cyclops_Walk_Up_04: 1792200192
+      Cyclops_Walk_Down_04: 1191584975
+      Cyclops_Walk_Down_02: 1101462306
+      Cyclops_Walk_Down_05: 1542296327
+      Cyclops_Walk_Down_03: -944156435
+      Cyclops_Walk_Up_02: 307959196
+      Cyclops_Walk_Left_01: -478220100
+      Cyclops_Walk_Down_01: 517227925
+      Cyclops_Walk_Down_00: -249076272
+      Cyclops_Walk_Up_05: -1568784048
+      Cyclops_Walk_Left_05: 655807715
+      Cyclops_Walk_Up_01: -1926510329
+      Cyclops_Walk_Left_00: -1520540944
+      Cyclops_Walk_Up_00: 2097451171
+      Cyclops_Walk_Up_03: -1759515945
+      Cyclops_Walk_Left_02: 1429344579
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

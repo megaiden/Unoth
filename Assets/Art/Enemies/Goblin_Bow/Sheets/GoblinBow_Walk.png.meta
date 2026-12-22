@@ -1,0 +1,494 @@
+fileFormatVersion: 2
+guid: 4e6b905278c70674aaad6bfcf5891d6a
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 264
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GoblinBow_Walk_Down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 590
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.023728814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37794823210097845893b5c744d0559e
+      internalID: 1823983856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Walk_Down_01
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 590
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.023728814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f415d896fa60ca545801df590ba0d9f4
+      internalID: -204828331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Walk_Down_02
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 590
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.023728814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecb91b2cc35fdbd479c50c85bc47c448
+      internalID: 1679058970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Walk_Down_03
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 590
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.023728814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5c7556347f5c6943a9aacdd1f09bcb6
+      internalID: 549015305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Walk_Down_04
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 590
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.023728814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f445c972672ca04db90a380403eeb56
+      internalID: 133525446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Walk_Down_05
+      rect:
+        serializedVersion: 2
+        x: 1475
+        y: 590
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.023728814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd6a208794c170b4e87dbf891a2ac2a7
+      internalID: 97224455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Walk_Up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 295
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.023728814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb8494235c39f0b4c9187fef30931d9a
+      internalID: 157693333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Walk_Up_01
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 295
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.023728814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c579f5c35d22a0f4bb525da0c2312041
+      internalID: 1421144746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Walk_Up_02
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 295
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.023728814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a639eb7028bae6b4ea25d079f15c23fa
+      internalID: 2091532649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Walk_Up_03
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 295
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.023728814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a22128bd8e006b43a47dc398729fc20
+      internalID: 1355361410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Walk_Up_04
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 295
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.023728814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0daf144f1e2423f4797223dd7406f7e2
+      internalID: 491661797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Walk_Up_05
+      rect:
+        serializedVersion: 2
+        x: 1475
+        y: 295
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.023728814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 815a804dceeb4cd459fccb4da4088c00
+      internalID: -451796777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Walk_Left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.023728814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2b5cc032a8659a4aa810f1f0dd34abc
+      internalID: 1789283180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Walk_Left_01
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 0
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.023728814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70d7da1cd2a0f2b47a6c0fc3fe45bab4
+      internalID: -1053556630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Walk_Left_02
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 0
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.023728814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f1053714eed1e04589430685dd5a35a
+      internalID: -658865310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Walk_Left_03
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 0
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.023728814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 458f0c5657099f1458f7aa65241a39de
+      internalID: 1200743770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Walk_Left_04
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 0
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.023728814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c53333e41915814ca23d73c31777fff
+      internalID: -1751257765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Walk_Left_05
+      rect:
+        serializedVersion: 2
+        x: 1475
+        y: 0
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.023728814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a36ab6e6d8169f747929bcf90c361a49
+      internalID: 480630996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 00ee51daf4ee13349bb5ccdc8e4b5701
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GoblinBow_Walk_Left_03: 1200743770
+      GoblinBow_Walk_Up_05: -451796777
+      GoblinBow_Walk_Down_02: 1679058970
+      GoblinBow_Walk_Up_00: 157693333
+      GoblinBow_Walk_Left_01: -1053556630
+      GoblinBow_Walk_Left_05: 480630996
+      GoblinBow_Walk_Up_02: 2091532649
+      GoblinBow_Walk_Left_00: 1789283180
+      GoblinBow_Walk_Up_03: 1355361410
+      GoblinBow_Walk_Down_00: 1823983856
+      GoblinBow_Walk_Down_01: -204828331
+      GoblinBow_Walk_Left_02: -658865310
+      GoblinBow_Walk_Left_04: -1751257765
+      GoblinBow_Walk_Up_04: 491661797
+      GoblinBow_Walk_Up_01: 1421144746
+      GoblinBow_Walk_Down_05: 97224455
+      GoblinBow_Walk_Down_03: 549015305
+      GoblinBow_Walk_Down_04: 133525446
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

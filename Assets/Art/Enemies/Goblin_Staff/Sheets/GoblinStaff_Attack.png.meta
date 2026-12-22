@@ -1,0 +1,494 @@
+fileFormatVersion: 2
+guid: 0c5580460a4fc804cad03287a7f66a3d
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 216
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GoblinStaff_Attack_Down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 604
+        width: 304
+        height: 283
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024734983}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9e6f78610cfb0a49863b8a4644f274a
+      internalID: -1166332517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Attack_Down_01
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 604
+        width: 280
+        height: 283
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024734983}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80bc01859e527b2458933bb6a3dafa02
+      internalID: -233484078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Attack_Down_02
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 604
+        width: 296
+        height: 283
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024734983}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50b11249ad5c6044c8516891ca891a0f
+      internalID: 486324507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Attack_Down_03
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 604
+        width: 294
+        height: 283
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024734983}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2e6912d3bfdbfe46af65c6b487ecec2
+      internalID: -730997189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Attack_Down_04
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 604
+        width: 307
+        height: 283
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024734983}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5280f01055852bf4d814e2fc6452b131
+      internalID: -732248365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Attack_Down_05
+      rect:
+        serializedVersion: 2
+        x: 1481
+        y: 604
+        width: 293
+        height: 283
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024734983}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1baa2335bc54f148af779abc51d4254
+      internalID: 1388330607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Attack_Up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 304
+        width: 311
+        height: 300
+      alignment: 9
+      pivot: {x: 0.5, y: 0.026666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a848950fff7fca24ebb9e877d9507515
+      internalID: -489218650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Attack_Up_01
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 304
+        width: 287
+        height: 300
+      alignment: 9
+      pivot: {x: 0.5, y: 0.026666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eddc2f9cc1945dc4d94dad0b3eacf92f
+      internalID: 363419808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Attack_Up_02
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 304
+        width: 296
+        height: 300
+      alignment: 9
+      pivot: {x: 0.5, y: 0.026666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18423756287c8ca4890c828a184327f3
+      internalID: 447720862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Attack_Up_03
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 304
+        width: 295
+        height: 300
+      alignment: 9
+      pivot: {x: 0.5, y: 0.026666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b375494088c61954da57ce7c15462e80
+      internalID: -905731777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Attack_Up_04
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 304
+        width: 299
+        height: 300
+      alignment: 9
+      pivot: {x: 0.5, y: 0.026666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f131220a46b78e540ba731d5483ca17b
+      internalID: 349086459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Attack_Up_05
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 304
+        width: 286
+        height: 300
+      alignment: 9
+      pivot: {x: 0.5, y: 0.026666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91f61d8318797674681e63790ecd34e3
+      internalID: 888254890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Attack_Left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 285
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.059210528}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f84858410eae1047b61cbf454aa7476
+      internalID: 351911985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Attack_Left_01
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 0
+        width: 291
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.059210528}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ffb17128d99a1441b6cc1b503ab0521
+      internalID: -895307627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Attack_Left_02
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 295
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.059210528}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c618afac1c73d7142849ade787172cf8
+      internalID: 1961531687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Attack_Left_03
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 0
+        width: 291
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.059210528}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9db1bfa3dc1997d43b5e6d04cfef41eb
+      internalID: 1057531683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Attack_Left_04
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 0
+        width: 296
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.059210528}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d7b37744bd070c4e8b1cfb08142c4ef
+      internalID: 392587553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Attack_Left_05
+      rect:
+        serializedVersion: 2
+        x: 1458
+        y: 0
+        width: 316
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.059210528}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6168b127bf946d409ccb53c5930b8f4
+      internalID: 1117738950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 202dfe7e53c6d9749a05277b594176dd
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GoblinStaff_Attack_Up_00: -489218650
+      GoblinStaff_Attack_Up_03: -905731777
+      GoblinStaff_Attack_Down_02: 486324507
+      GoblinStaff_Attack_Up_02: 447720862
+      GoblinStaff_Attack_Left_03: 1057531683
+      GoblinStaff_Attack_Left_01: -895307627
+      GoblinStaff_Attack_Left_00: 351911985
+      GoblinStaff_Attack_Down_00: -1166332517
+      GoblinStaff_Attack_Left_02: 1961531687
+      GoblinStaff_Attack_Down_01: -233484078
+      GoblinStaff_Attack_Up_01: 363419808
+      GoblinStaff_Attack_Down_03: -730997189
+      GoblinStaff_Attack_Up_05: 888254890
+      GoblinStaff_Attack_Left_05: 1117738950
+      GoblinStaff_Attack_Left_04: 392587553
+      GoblinStaff_Attack_Down_05: 1388330607
+      GoblinStaff_Attack_Down_04: -732248365
+      GoblinStaff_Attack_Up_04: 349086459
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

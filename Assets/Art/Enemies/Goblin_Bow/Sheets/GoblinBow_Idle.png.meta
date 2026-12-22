@@ -1,0 +1,296 @@
+fileFormatVersion: 2
+guid: 7725e8332edfed544a9267cf736b895d
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 385
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GoblinBow_Idle_Down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 861
+        width: 421
+        height: 431
+      alignment: 9
+      pivot: {x: 0.5, y: 0.013921114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7835323a44d56b24a8461aaceabe559d
+      internalID: 1838474731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Idle_Down_01
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 861
+        width: 388
+        height: 431
+      alignment: 9
+      pivot: {x: 0.5, y: 0.013921114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a52ad31ec158ea428e3de97f98f2238
+      internalID: -1767901338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Idle_Down_02
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 861
+        width: 408
+        height: 431
+      alignment: 9
+      pivot: {x: 0.5, y: 0.013921114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2eb2b28e91f0b3b47ae3dc3de9e2eb34
+      internalID: -1237912514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Idle_Up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 465
+        width: 406
+        height: 396
+      alignment: 9
+      pivot: {x: 0.5, y: 0.06818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af293f9c17eb4804aad764bb3d6e0921
+      internalID: -733408454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Idle_Up_01
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 465
+        width: 390
+        height: 396
+      alignment: 9
+      pivot: {x: 0.5, y: 0.06818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 988afb886743a154c87a92db42e3743f
+      internalID: 1433505675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Idle_Up_02
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 465
+        width: 421
+        height: 396
+      alignment: 9
+      pivot: {x: 0.5, y: 0.06818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fb7eabf0d7fe8547bb64122d7f2fa1a
+      internalID: -742098175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Idle_Left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 405
+        height: 465
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09247312}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d11c28dba61c134eaf6f54e93f7663f
+      internalID: -1830239313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Idle_Left_01
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 0
+        width: 409
+        height: 465
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09247312}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08005dfd3c79c5e4abbc148c2d077b03
+      internalID: 1012458475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinBow_Idle_Left_02
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 0
+        width: 403
+        height: 465
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09247312}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2253eee84ab82aa4db764e9308f26e9e
+      internalID: -792228353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: c3982d639d565cb4d945a007296c8715
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GoblinBow_Idle_Up_00: -733408454
+      GoblinBow_Idle_Up_02: -742098175
+      GoblinBow_Idle_Down_00: 1838474731
+      GoblinBow_Idle_Down_01: -1767901338
+      GoblinBow_Idle_Up_01: 1433505675
+      GoblinBow_Idle_Down_02: -1237912514
+      GoblinBow_Idle_Left_00: -1830239313
+      GoblinBow_Idle_Left_01: 1012458475
+      GoblinBow_Idle_Left_02: -792228353
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

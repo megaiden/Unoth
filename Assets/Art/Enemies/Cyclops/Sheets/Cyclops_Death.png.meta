@@ -1,0 +1,428 @@
+fileFormatVersion: 2
+guid: 94648be053f26584dada052fd58395a6
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 249
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Cyclops_Death_Down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 644
+        width: 327
+        height: 327
+      alignment: 9
+      pivot: {x: 0.5, y: 0.070336394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd149e5ce7cb6dc4bbd0a1b4ef6a9e23
+      internalID: 959121588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Death_Down_01
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 644
+        width: 320
+        height: 327
+      alignment: 9
+      pivot: {x: 0.5, y: 0.070336394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30047c212664a6a4e9cf9783d5258eb8
+      internalID: 1479584078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Death_Down_02
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 644
+        width: 306
+        height: 327
+      alignment: 9
+      pivot: {x: 0.5, y: 0.070336394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 229872abcb44bf846a58614b89eca2bb
+      internalID: -1303585712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Death_Down_03
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 644
+        width: 316
+        height: 327
+      alignment: 9
+      pivot: {x: 0.5, y: 0.070336394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 769195b9550209b48a80a2d1e6248860
+      internalID: -1877676600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Death_Down_04
+      rect:
+        serializedVersion: 2
+        x: 1269
+        y: 644
+        width: 350
+        height: 327
+      alignment: 9
+      pivot: {x: 0.5, y: 0.070336394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f64d1541cddbea4c9144f0460a6d598
+      internalID: 1767778880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Death_Up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 331
+        width: 322
+        height: 313
+      alignment: 9
+      pivot: {x: 0.5, y: 0.063897766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f286f97dc31749a4da020ab56645cee6
+      internalID: -2079808256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Death_Up_01
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 331
+        width: 331
+        height: 313
+      alignment: 9
+      pivot: {x: 0.5, y: 0.063897766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fc78b1abdc550a4cbae657a4d369f29
+      internalID: -2000957929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Death_Up_02
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 331
+        width: 312
+        height: 313
+      alignment: 9
+      pivot: {x: 0.5, y: 0.063897766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0abf62153b421a4bb8ab43e1c98919f
+      internalID: 1399272215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Death_Up_03
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 331
+        width: 319
+        height: 313
+      alignment: 9
+      pivot: {x: 0.5, y: 0.063897766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f18a9fc29b9438d4dac24b906471bc11
+      internalID: -1880569851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Death_Up_04
+      rect:
+        serializedVersion: 2
+        x: 1284
+        y: 331
+        width: 335
+        height: 313
+      alignment: 9
+      pivot: {x: 0.5, y: 0.063897766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05b437c635c1fbc45a63ff3b2e156538
+      internalID: 797027256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Death_Left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 303
+        height: 331
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1570997}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e54d2a543d73aaa4386eb1cb4d16ad1d
+      internalID: -241269186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Death_Left_01
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 0
+        width: 317
+        height: 331
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1570997}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acc1e58d63962f54a90ece4f3df5fca8
+      internalID: -799065675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Death_Left_02
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 0
+        width: 325
+        height: 331
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1570997}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9f3987cae7da934c9f4ffb34c4e9ad3
+      internalID: 888998561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Death_Left_03
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 0
+        width: 344
+        height: 331
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1570997}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e3c2e292f7bf654cbe282b884f8df8b
+      internalID: 2085612115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Death_Left_04
+      rect:
+        serializedVersion: 2
+        x: 1289
+        y: 0
+        width: 330
+        height: 331
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1570997}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9fd6800b61448148b83c9d9af88e9e1
+      internalID: 1065797978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: d0c24b1f8adaabb45a44afc0d20c8547
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Cyclops_Death_Left_04: 1065797978
+      Cyclops_Death_Up_04: 797027256
+      Cyclops_Death_Up_03: -1880569851
+      Cyclops_Death_Down_04: 1767778880
+      Cyclops_Death_Down_00: 959121588
+      Cyclops_Death_Left_01: -799065675
+      Cyclops_Death_Down_02: -1303585712
+      Cyclops_Death_Up_00: -2079808256
+      Cyclops_Death_Down_03: -1877676600
+      Cyclops_Death_Up_01: -2000957929
+      Cyclops_Death_Left_03: 2085612115
+      Cyclops_Death_Down_01: 1479584078
+      Cyclops_Death_Left_00: -241269186
+      Cyclops_Death_Left_02: 888998561
+      Cyclops_Death_Up_02: 1399272215
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

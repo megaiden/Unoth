@@ -1,0 +1,494 @@
+fileFormatVersion: 2
+guid: 808093326b7f5604d9d7186fff0eeeda
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 219
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Cyclops_Attack_Down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 593
+        width: 310
+        height: 294
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12ad035abad3c374289b3279d7695f18
+      internalID: 1615637921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Attack_Down_01
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 593
+        width: 281
+        height: 294
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f489371e8e5c8684e80e8e3507ef048a
+      internalID: 785012765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Attack_Down_02
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 593
+        width: 301
+        height: 294
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b648f921b5907a4428d1bf8c7f4e4086
+      internalID: -832235623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Attack_Down_03
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 593
+        width: 282
+        height: 294
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7ab9aada67c40f4b9e70ee925eaa538
+      internalID: 25118224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Attack_Down_04
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 593
+        width: 293
+        height: 294
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e595c810b217614ab04ea8f6854499f
+      internalID: 87871504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Attack_Down_05
+      rect:
+        serializedVersion: 2
+        x: 1467
+        y: 593
+        width: 307
+        height: 294
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82c6890f48fd2f340aa0772335107fc9
+      internalID: 1987891935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Attack_Up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 304
+        width: 310
+        height: 289
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0034602077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb12db03ae4c38b459b48c3eb8e89667
+      internalID: 406803903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Attack_Up_01
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 304
+        width: 300
+        height: 289
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0034602077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4c651a444e71d846a62197ef8e6e344
+      internalID: -816180173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Attack_Up_02
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 304
+        width: 274
+        height: 289
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0034602077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2641ff87d4768d4439caf9363f0e12b0
+      internalID: -1552730229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Attack_Up_03
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 304
+        width: 285
+        height: 289
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0034602077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e892f5b3abb0cdb41bb2041503dd2c13
+      internalID: 796750201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Attack_Up_04
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 304
+        width: 309
+        height: 289
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0034602077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 831360a60fcd5d540b77aba701927f1e
+      internalID: 1654665800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Attack_Up_05
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 304
+        width: 296
+        height: 289
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0034602077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f60485de7075ad4085370e1f3a11935
+      internalID: 206750187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Attack_Left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 278
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dd3ce2ce596bfd4987a085c5dd157a6
+      internalID: 1691134958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Attack_Left_01
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 0
+        width: 298
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd70c87ac8db09049b9d08d17c29c8c7
+      internalID: 1006769445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Attack_Left_02
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 308
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ae366859cccc7e4ba074b4436a122a6
+      internalID: -739829340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Attack_Left_03
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 0
+        width: 247
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bc3a9990a8b5a943ad36b2763bd91a4
+      internalID: 817215998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Attack_Left_04
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 0
+        width: 337
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3da3e68316c8c5448910132d525b35fe
+      internalID: -648099029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Attack_Left_05
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 0
+        width: 306
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32e467860e2379845a6180d47e666049
+      internalID: 1431761185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: d5b20a05c82f2b4458d3919d5020678a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Cyclops_Attack_Down_01: 785012765
+      Cyclops_Attack_Down_03: 25118224
+      Cyclops_Attack_Up_03: 796750201
+      Cyclops_Attack_Up_04: 1654665800
+      Cyclops_Attack_Down_04: 87871504
+      Cyclops_Attack_Left_03: 817215998
+      Cyclops_Attack_Down_02: -832235623
+      Cyclops_Attack_Left_05: 1431761185
+      Cyclops_Attack_Up_05: 206750187
+      Cyclops_Attack_Left_01: 1006769445
+      Cyclops_Attack_Left_00: 1691134958
+      Cyclops_Attack_Up_01: -816180173
+      Cyclops_Attack_Up_02: -1552730229
+      Cyclops_Attack_Left_02: -739829340
+      Cyclops_Attack_Down_00: 1615637921
+      Cyclops_Attack_Down_05: 1987891935
+      Cyclops_Attack_Up_00: 406803903
+      Cyclops_Attack_Left_04: -648099029
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

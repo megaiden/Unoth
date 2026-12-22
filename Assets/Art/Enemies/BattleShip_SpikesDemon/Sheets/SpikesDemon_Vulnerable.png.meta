@@ -1,0 +1,296 @@
+fileFormatVersion: 2
+guid: 6ffd30fcccd500e4ca1c34fef455074c
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 400
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SpikesDemon_Vulnerable_Down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 872
+        width: 424
+        height: 374
+      alignment: 9
+      pivot: {x: 0.5, y: 0.02406417}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d557bfceb64fdad4598778df423b7707
+      internalID: -1710021865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Vulnerable_Down_01
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 872
+        width: 414
+        height: 374
+      alignment: 9
+      pivot: {x: 0.5, y: 0.02406417}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93fe150d0e62900438a3c94689bb6eb0
+      internalID: -1519518142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Vulnerable_Down_02
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 872
+        width: 424
+        height: 374
+      alignment: 9
+      pivot: {x: 0.5, y: 0.02406417}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a66828ecb740ef647bb0672629e87063
+      internalID: -474669736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Vulnerable_Up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 496
+        width: 420
+        height: 376
+      alignment: 9
+      pivot: {x: 0.5, y: 0.02925532}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e377c410879b09a4bbf1f4ba3e5aed74
+      internalID: -1877626822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Vulnerable_Up_01
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 496
+        width: 402
+        height: 376
+      alignment: 9
+      pivot: {x: 0.5, y: 0.02925532}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 745828a15c75a7c429dbe708f25eee80
+      internalID: 1659327723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Vulnerable_Up_02
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 496
+        width: 440
+        height: 376
+      alignment: 9
+      pivot: {x: 0.5, y: 0.02925532}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2282f7a723deca449adc4f3e19d60641
+      internalID: -1391824036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Vulnerable_Left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 429
+        height: 496
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16129032}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: baf1959c4953cea4287552161d6630ee
+      internalID: 501991432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Vulnerable_Left_01
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 0
+        width: 400
+        height: 496
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16129032}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2b7e54b6addef94f953699b1f3299a0
+      internalID: -648888585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Vulnerable_Left_02
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 0
+        width: 433
+        height: 496
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16129032}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6e85236e96230b4a9f0225de7ebe937
+      internalID: 1753709342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: de5627b5df8b7fc47a81b419e416d5fd
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      SpikesDemon_Vulnerable_Down_01: -1519518142
+      SpikesDemon_Vulnerable_Down_00: -1710021865
+      SpikesDemon_Vulnerable_Up_02: -1391824036
+      SpikesDemon_Vulnerable_Down_02: -474669736
+      SpikesDemon_Vulnerable_Up_00: -1877626822
+      SpikesDemon_Vulnerable_Up_01: 1659327723
+      SpikesDemon_Vulnerable_Left_01: -648888585
+      SpikesDemon_Vulnerable_Left_02: 1753709342
+      SpikesDemon_Vulnerable_Left_00: 501991432
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

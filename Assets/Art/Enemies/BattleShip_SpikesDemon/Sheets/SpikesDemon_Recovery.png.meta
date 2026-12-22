@@ -1,0 +1,296 @@
+fileFormatVersion: 2
+guid: af23a3af53759e84e98ba3f855a46abf
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 374
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SpikesDemon_Recovery_Down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 854
+        width: 424
+        height: 400
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 180c7c5e7284f5d4ea529f3dcd255797
+      internalID: 2039283648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Recovery_Down_01
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 854
+        width: 406
+        height: 400
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e53675ad8c12024fa2aa01991fe23d1
+      internalID: 278191351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Recovery_Down_02
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 854
+        width: 424
+        height: 400
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 948ec640bc203ab44a20904b0275ee8f
+      internalID: -2136817798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Recovery_Up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 458
+        width: 426
+        height: 396
+      alignment: 9
+      pivot: {x: 0.5, y: 0.025252525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9e633a7f18bd5a4393143c1a3d7bfb3
+      internalID: -205517063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Recovery_Up_01
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 458
+        width: 407
+        height: 396
+      alignment: 9
+      pivot: {x: 0.5, y: 0.025252525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6418592e4d79e4549abe49e813af0658
+      internalID: -1933842610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Recovery_Up_02
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 458
+        width: 421
+        height: 396
+      alignment: 9
+      pivot: {x: 0.5, y: 0.025252525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 375457558ecd5a043a853c20b302b79e
+      internalID: -511674773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Recovery_Left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 437
+        height: 458
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08733624}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a07ca9d6dd67ed45bbc745f1ef80f2c
+      internalID: -2008319827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Recovery_Left_01
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 0
+        width: 405
+        height: 458
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08733624}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8684af23bba8e1d4f9b3743b46c25380
+      internalID: 932917196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Recovery_Left_02
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 0
+        width: 412
+        height: 458
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08733624}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a01074cdba5224c42880da7b44c4bc6d
+      internalID: -601418769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: d2105864ce625c24b99994cfacc67509
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      SpikesDemon_Recovery_Up_01: -1933842610
+      SpikesDemon_Recovery_Down_01: 278191351
+      SpikesDemon_Recovery_Up_00: -205517063
+      SpikesDemon_Recovery_Left_01: 932917196
+      SpikesDemon_Recovery_Left_02: -601418769
+      SpikesDemon_Recovery_Up_02: -511674773
+      SpikesDemon_Recovery_Down_02: -2136817798
+      SpikesDemon_Recovery_Left_00: -2008319827
+      SpikesDemon_Recovery_Down_00: 2039283648
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

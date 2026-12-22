@@ -1,0 +1,494 @@
+fileFormatVersion: 2
+guid: e577dec52a269cf4faabeda875cbcb7f
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 257
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GoblinStaff_Walk_Down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 590
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.050847456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 327622c96c55df34dbb2659f0b55116e
+      internalID: -301593024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Walk_Down_01
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 590
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.050847456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b4c693d823565d4083bedcf643bb153
+      internalID: 117103926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Walk_Down_02
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 590
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.050847456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eacc0bd41116a1143adb8f5937ce1771
+      internalID: -1256034389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Walk_Down_03
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 590
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.050847456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffcf0b0a4c2333242ae063b0ebd46fdf
+      internalID: -875503253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Walk_Down_04
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 590
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.050847456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 370ad628c7b622448a6b9d4c497e63f3
+      internalID: 1059389519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Walk_Down_05
+      rect:
+        serializedVersion: 2
+        x: 1475
+        y: 590
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.050847456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4890ffa70dc274449293c70d1973a6c
+      internalID: 1997766540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Walk_Up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 295
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.050847456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 299febe47b6aba64f9670d94941af8fc
+      internalID: -1254552921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Walk_Up_01
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 295
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.050847456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6f9219d8c7876649b6496083ab83e1e
+      internalID: -1092989360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Walk_Up_02
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 295
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.050847456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99ce169534a7ad2438c90f99b2c76a74
+      internalID: -1582934590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Walk_Up_03
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 295
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.050847456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc7bdde368460a0489473cc9ad50db33
+      internalID: -800150637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Walk_Up_04
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 295
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.050847456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6c5536089ff1274c9ba31f3ed6a491c
+      internalID: -1694317991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Walk_Up_05
+      rect:
+        serializedVersion: 2
+        x: 1475
+        y: 295
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.050847456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5affe7e8d76ea14a93880c9e957b1df
+      internalID: 1692243686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Walk_Left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.050847456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c223d128c38a755419d96fd4a356ef9b
+      internalID: -2084498713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Walk_Left_01
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 0
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.050847456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aafe3433221ef464ab219331a231022e
+      internalID: -1885460520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Walk_Left_02
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 0
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.050847456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d03cb5450a716d64b8b3d111be94fc4f
+      internalID: -935972595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Walk_Left_03
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 0
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.050847456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0779f383bf32e9c4bbb1cff2b80ee550
+      internalID: -137829649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Walk_Left_04
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 0
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.050847456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74899dfdab563a04ca1f04af44f9a91f
+      internalID: 1860092361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Walk_Left_05
+      rect:
+        serializedVersion: 2
+        x: 1475
+        y: 0
+        width: 295
+        height: 295
+      alignment: 9
+      pivot: {x: 0.5, y: 0.050847456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57423c014e7e95547ae927b0835ea26a
+      internalID: 119194630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: b9781483de05ef340992e6fe1451e5f6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GoblinStaff_Walk_Up_02: -1582934590
+      GoblinStaff_Walk_Left_03: -137829649
+      GoblinStaff_Walk_Left_04: 1860092361
+      GoblinStaff_Walk_Up_05: 1692243686
+      GoblinStaff_Walk_Up_03: -800150637
+      GoblinStaff_Walk_Up_04: -1694317991
+      GoblinStaff_Walk_Down_04: 1059389519
+      GoblinStaff_Walk_Down_01: 117103926
+      GoblinStaff_Walk_Down_05: 1997766540
+      GoblinStaff_Walk_Down_00: -301593024
+      GoblinStaff_Walk_Left_02: -935972595
+      GoblinStaff_Walk_Left_01: -1885460520
+      GoblinStaff_Walk_Left_00: -2084498713
+      GoblinStaff_Walk_Down_02: -1256034389
+      GoblinStaff_Walk_Up_01: -1092989360
+      GoblinStaff_Walk_Down_03: -875503253
+      GoblinStaff_Walk_Up_00: -1254552921
+      GoblinStaff_Walk_Left_05: 119194630
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,296 @@
+fileFormatVersion: 2
+guid: 9549e628dea385148827f21ebb40f1e3
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 414
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Cyclops_Idle_Down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 872
+        width: 414
+        height: 415
+      alignment: 9
+      pivot: {x: 0.5, y: 0.026506023}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 258716eb4dde85b4a85fcaa39bc420e5
+      internalID: 208720325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Idle_Down_01
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 872
+        width: 398
+        height: 415
+      alignment: 9
+      pivot: {x: 0.5, y: 0.026506023}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 078283068e3297347af69430e98f0aff
+      internalID: 718501453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Idle_Down_02
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 872
+        width: 410
+        height: 415
+      alignment: 9
+      pivot: {x: 0.5, y: 0.026506023}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9afb93cc402e60c4cb2bc278d076c9c9
+      internalID: 354487520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Idle_Up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 470
+        width: 408
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03233831}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0efa03e2da92e0409d61879ca4508f6
+      internalID: -589192763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Idle_Up_01
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 470
+        width: 398
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03233831}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4f894e73bc421c42ac1ebd45e7b31c2
+      internalID: -1248324785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Idle_Up_02
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 470
+        width: 416
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03233831}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5de7861fbcb8a724ba9bb3adafd29bf4
+      internalID: -1240509857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Idle_Left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 395
+        height: 470
+      alignment: 9
+      pivot: {x: 0.5, y: 0.031914894}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3597acd575c30d746b1f495069762fb9
+      internalID: -556462264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Idle_Left_01
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 0
+        width: 400
+        height: 470
+      alignment: 9
+      pivot: {x: 0.5, y: 0.031914894}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14a24ee311d72554993d9895e0971a49
+      internalID: 102124223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cyclops_Idle_Left_02
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 0
+        width: 427
+        height: 470
+      alignment: 9
+      pivot: {x: 0.5, y: 0.031914894}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc5712d946b37f149b9ff455b5a365bd
+      internalID: -1738820031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 239b3915b6cfb5f438df73c539180bee
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Cyclops_Idle_Up_01: -1248324785
+      Cyclops_Idle_Left_02: -1738820031
+      Cyclops_Idle_Up_02: -1240509857
+      Cyclops_Idle_Down_00: 208720325
+      Cyclops_Idle_Left_01: 102124223
+      Cyclops_Idle_Up_00: -589192763
+      Cyclops_Idle_Down_01: 718501453
+      Cyclops_Idle_Down_02: 354487520
+      Cyclops_Idle_Left_00: -556462264
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

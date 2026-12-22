@@ -1,0 +1,428 @@
+fileFormatVersion: 2
+guid: ae4712ec8a3dd204baf79516f29c532a
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 279
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GoblinStaff_Death_Down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 653
+        width: 332
+        height: 318
+      alignment: 9
+      pivot: {x: 0.5, y: 0.025157232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f02aa51d37b9bf469e0a4615e996db5
+      internalID: 1538338471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Death_Down_01
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 653
+        width: 308
+        height: 318
+      alignment: 9
+      pivot: {x: 0.5, y: 0.025157232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7a470825cfe61f46abc1530b3c2c9f4
+      internalID: 2069859158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Death_Down_02
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 653
+        width: 316
+        height: 318
+      alignment: 9
+      pivot: {x: 0.5, y: 0.025157232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e74291e05ba847740b8675aa94f4c60f
+      internalID: 1338938898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Death_Down_03
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 653
+        width: 316
+        height: 318
+      alignment: 9
+      pivot: {x: 0.5, y: 0.025157232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f511a753d538cac4b9b97bac726359e3
+      internalID: -1812633874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Death_Down_04
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 653
+        width: 348
+        height: 318
+      alignment: 9
+      pivot: {x: 0.5, y: 0.025157232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc1330ec9eba9e94e854b542fa57bf53
+      internalID: -2022405860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Death_Up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 338
+        height: 317
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04416404}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fafcce7ea4bf56e40b988ff84396080c
+      internalID: 912087893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Death_Up_01
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 336
+        width: 310
+        height: 317
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04416404}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbb38890769c1f6478329730d2ff59de
+      internalID: -131575222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Death_Up_02
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 336
+        width: 305
+        height: 317
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04416404}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11f3943dee7090b478b0987d0799da36
+      internalID: -1666228832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Death_Up_03
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 336
+        width: 321
+        height: 317
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04416404}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77afc24f6d454e44399abe449e8358d5
+      internalID: -964615605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Death_Up_04
+      rect:
+        serializedVersion: 2
+        x: 1274
+        y: 336
+        width: 346
+        height: 317
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04416404}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38601c97c7314944985fc9301e6f744c
+      internalID: 783576191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Death_Left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 319
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0922619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae416188daac5094d9d6171dc2ec2e99
+      internalID: -461751382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Death_Left_01
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 0
+        width: 306
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0922619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f301d9c78deb23443b5cf23ae154f0ff
+      internalID: -1238986062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Death_Left_02
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 0
+        width: 318
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0922619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ce12bef3f024594da3a08cf4e673f2d
+      internalID: -485642692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Death_Left_03
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 0
+        width: 322
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0922619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9df6f0ea4af38924cadd06a995e730ec
+      internalID: -1852896172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoblinStaff_Death_Left_04
+      rect:
+        serializedVersion: 2
+        x: 1265
+        y: 0
+        width: 355
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0922619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab96fd2e89530d043b5b7742d535e7f0
+      internalID: -1552727104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: ebb69be9542422b408138d0ef1a38565
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      GoblinStaff_Death_Up_04: 783576191
+      GoblinStaff_Death_Down_04: -2022405860
+      GoblinStaff_Death_Down_01: 2069859158
+      GoblinStaff_Death_Up_03: -964615605
+      GoblinStaff_Death_Left_01: -1238986062
+      GoblinStaff_Death_Down_02: 1338938898
+      GoblinStaff_Death_Up_00: 912087893
+      GoblinStaff_Death_Down_00: 1538338471
+      GoblinStaff_Death_Left_04: -1552727104
+      GoblinStaff_Death_Left_03: -1852896172
+      GoblinStaff_Death_Up_01: -131575222
+      GoblinStaff_Death_Left_00: -461751382
+      GoblinStaff_Death_Up_02: -1666228832
+      GoblinStaff_Death_Left_02: -485642692
+      GoblinStaff_Death_Down_03: -1812633874
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

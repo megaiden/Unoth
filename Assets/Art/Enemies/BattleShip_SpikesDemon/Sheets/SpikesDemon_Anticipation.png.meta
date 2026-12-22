@@ -1,0 +1,296 @@
+fileFormatVersion: 2
+guid: b26167ca59a2d6d48a73b16f6fef073e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 376
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SpikesDemon_Anticipation_Down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 855
+        width: 421
+        height: 407
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03685504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be5e821f4cc68644a9ffb57f7e319480
+      internalID: -921166250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Anticipation_Down_01
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 855
+        width: 403
+        height: 407
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03685504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8613ea8db6036324198d5a1b2aa7a670
+      internalID: 2038396284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Anticipation_Down_02
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 855
+        width: 422
+        height: 407
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03685504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5671277b26bd274f83c3cbc8abd44a9
+      internalID: -499141757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Anticipation_Up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 441
+        width: 420
+        height: 414
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04589372}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0b5bc56ef5fe5847a9204359b4ef541
+      internalID: -1498800149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Anticipation_Up_01
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 441
+        width: 397
+        height: 414
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04589372}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6b7cc57998ad7d4483cd1d3fee76e2d
+      internalID: -979065635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Anticipation_Up_02
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 441
+        width: 429
+        height: 414
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04589372}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cb17697f3991cb4c9a8ab5b7ec00486
+      internalID: -205735403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Anticipation_Left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 396
+        height: 441
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14285715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38e55445dc697b44498e216f67b0d579
+      internalID: 520877192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Anticipation_Left_01
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 0
+        width: 389
+        height: 441
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14285715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa2e3359e1f85714c8ea08f46e846ec1
+      internalID: -759708698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Anticipation_Left_02
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 0
+        width: 461
+        height: 441
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14285715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca122314489c56649ae0edcd3f05f632
+      internalID: 456550862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 1c9cd606b1b4ad24e8875aad10c1fbe0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      SpikesDemon_Anticipation_Left_00: 520877192
+      SpikesDemon_Anticipation_Up_02: -205735403
+      SpikesDemon_Anticipation_Left_02: 456550862
+      SpikesDemon_Anticipation_Up_01: -979065635
+      SpikesDemon_Anticipation_Down_01: 2038396284
+      SpikesDemon_Anticipation_Down_00: -921166250
+      SpikesDemon_Anticipation_Down_02: -499141757
+      SpikesDemon_Anticipation_Up_00: -1498800149
+      SpikesDemon_Anticipation_Left_01: -759708698
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

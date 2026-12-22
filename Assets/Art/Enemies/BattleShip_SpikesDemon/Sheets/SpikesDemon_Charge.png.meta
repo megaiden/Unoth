@@ -1,0 +1,494 @@
+fileFormatVersion: 2
+guid: 7ee272c479ffbc440a0723ee15396318
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 257
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SpikesDemon_Charge_Down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 594
+        width: 308
+        height: 293
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058020476}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 850c944b4a2de4048ada097d69c44843
+      internalID: -1727299038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Charge_Down_01
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 594
+        width: 300
+        height: 293
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058020476}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04f0a29b801ebd94097ea4c22a992221
+      internalID: 1455539834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Charge_Down_02
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 594
+        width: 290
+        height: 293
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058020476}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30926ab9857c28a46970b92a255a982a
+      internalID: -2021235597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Charge_Down_03
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 594
+        width: 298
+        height: 293
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058020476}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84aa68a69a5ab814f9f93cd0913f75c9
+      internalID: -1707049229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Charge_Down_04
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 594
+        width: 302
+        height: 293
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058020476}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5a6a56002134764ba185b0880fb6e00
+      internalID: 1123068976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Charge_Down_05
+      rect:
+        serializedVersion: 2
+        x: 1498
+        y: 594
+        width: 276
+        height: 293
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058020476}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 649ff711bac9fbe4d8f83714859b0859
+      internalID: 1951485860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Charge_Up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 283
+        width: 304
+        height: 311
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08681672}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 730eb47ded5b8a54a95429e463081c21
+      internalID: 1730515385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Charge_Up_01
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 283
+        width: 303
+        height: 311
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08681672}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d2d0732fee2f2b468803b74f03a4baa
+      internalID: 664793477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Charge_Up_02
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 283
+        width: 290
+        height: 311
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08681672}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8767897e1585ec4994561f6cc63bd3c
+      internalID: 1519127613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Charge_Up_03
+      rect:
+        serializedVersion: 2
+        x: 897
+        y: 283
+        width: 292
+        height: 311
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08681672}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56c27034de6c73e46862eb905c37e0bf
+      internalID: -1070516393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Charge_Up_04
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 283
+        width: 304
+        height: 311
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08681672}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0dc19a761784f9448794c196a66198f
+      internalID: 1703529067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Charge_Up_05
+      rect:
+        serializedVersion: 2
+        x: 1493
+        y: 283
+        width: 281
+        height: 311
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08681672}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcfb42fe9e823594cb4ddc3dd755df1d
+      internalID: -663586985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Charge_Left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 306
+        height: 283
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113074206}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ff3edf78d4a4534ab93a0c86b5dc547
+      internalID: 1057921796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Charge_Left_01
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 0
+        width: 294
+        height: 283
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113074206}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf332d3709bab8e4ca4b252f24e5b9d0
+      internalID: 1445202241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Charge_Left_02
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 0
+        width: 292
+        height: 283
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113074206}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2732cbcd9068aca4c821dbcbaadb5d5d
+      internalID: 525053125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Charge_Left_03
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 0
+        width: 300
+        height: 283
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113074206}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff37436616dec204fa3b615d3b944055
+      internalID: 707509682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Charge_Left_04
+      rect:
+        serializedVersion: 2
+        x: 1192
+        y: 0
+        width: 294
+        height: 283
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113074206}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44e4ceba688bd26458a79edd1fc95893
+      internalID: 2087777778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpikesDemon_Charge_Left_05
+      rect:
+        serializedVersion: 2
+        x: 1486
+        y: 0
+        width: 288
+        height: 283
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113074206}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ccf67655b03fb6488aa856007b794a0
+      internalID: -1156475397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 234b663617c551a4bb648099d2aeb647
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      SpikesDemon_Charge_Left_03: 707509682
+      SpikesDemon_Charge_Down_00: -1727299038
+      SpikesDemon_Charge_Down_02: -2021235597
+      SpikesDemon_Charge_Left_00: 1057921796
+      SpikesDemon_Charge_Down_03: -1707049229
+      SpikesDemon_Charge_Up_00: 1730515385
+      SpikesDemon_Charge_Left_02: 525053125
+      SpikesDemon_Charge_Down_01: 1455539834
+      SpikesDemon_Charge_Left_04: 2087777778
+      SpikesDemon_Charge_Up_04: 1703529067
+      SpikesDemon_Charge_Up_01: 664793477
+      SpikesDemon_Charge_Left_01: 1445202241
+      SpikesDemon_Charge_Down_04: 1123068976
+      SpikesDemon_Charge_Up_05: -663586985
+      SpikesDemon_Charge_Up_03: -1070516393
+      SpikesDemon_Charge_Left_05: -1156475397
+      SpikesDemon_Charge_Down_05: 1951485860
+      SpikesDemon_Charge_Up_02: 1519127613
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
